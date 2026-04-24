@@ -16,9 +16,6 @@ GIT_COMMIT := $(shell git rev-parse --short HEAD 2>/dev/null || echo "unknown")
 GIT_BRANCH := $(shell git rev-parse --abbrev-ref HEAD 2>/dev/null || echo "unknown")
 BUILD_TIME := $(shell date -u '+%Y-%m-%dT%H:%M:%SZ')
 
-# Pass OTP=123456 for npm accounts with 2FA enabled
-NPM_OTP_FLAG := $(if $(OTP),--otp $(OTP),)
-
 # Packages in publish order (umbrella first)
 PACKAGES := mycl mycl-html
 
@@ -57,12 +54,10 @@ help:
 	@echo "$(GREEN)Cleaning:$(RESET)"
 	@echo "  $(YELLOW)make clean$(RESET)            - Remove compiled .js output and dist/"
 	@echo ""
-	@echo "$(GREEN)Publishing:$(RESET)"
+	@echo "$(GREEN)Publishing (via lykn publish):$(RESET)"
 	@echo "  $(YELLOW)make publish$(RESET)          - Publish all packages to JSR and npm"
 	@echo "  $(YELLOW)make publish-jsr$(RESET)      - Publish all packages to JSR"
 	@echo "  $(YELLOW)make publish-npm$(RESET)      - Publish all packages to npm"
-	@echo "  $(YELLOW)make publish-one PKG=mycl$(RESET) - Publish a single package"
-	@echo "  $(YELLOW)make publish-npm OTP=123456$(RESET) - Publish with 2FA one-time password"
 	@echo "  $(YELLOW)make publish-dry-run$(RESET)  - Verify packages can be published"
 	@echo ""
 	@echo "$(GREEN)Utilities:$(RESET)"
@@ -186,131 +181,33 @@ clean:
 	@echo "$(GREEN)✓ Clean complete$(RESET)"
 
 # ─────────────────────────────────────────────────────────
-# Publishing
+# Publishing — uses lykn publish (wraps deno publish / npm)
 # ─────────────────────────────────────────────────────────
 
 .PHONY: publish
-publish: publish-npm publish-jsr
+publish: publish-jsr publish-npm
 
 .PHONY: publish-jsr
-publish-jsr: dist
-	@echo ""
-	@echo "$(CYAN)╔══════════════════════════════════════════════════════════╗$(RESET)"
-	@echo "$(CYAN)║$(RESET) $(BLUE)Publishing $(PROJECT_NAME) Packages to JSR$(RESET)                      $(CYAN)║$(RESET)"
-	@echo "$(CYAN)╚══════════════════════════════════════════════════════════╝$(RESET)"
-	@echo ""
-	@for pkg in $(PACKAGES); do \
-		echo "$(CYAN)• Publishing @lykn/$$pkg...$(RESET)"; \
-		cd packages/$$pkg && deno publish --allow-slow-types && cd ../..; \
-		if [ $$? -eq 0 ]; then \
-			echo "  $(GREEN)✓$(RESET) @lykn/$$pkg published to JSR"; \
-		else \
-			echo "  $(RED)✗$(RESET) Failed to publish @lykn/$$pkg"; \
-			exit 1; \
-		fi; \
-	done
-	@echo ""
-	@echo "$(GREEN)✓ All packages published to JSR$(RESET)"
-	@echo ""
+publish-jsr:
+	@echo "$(BLUE)Publishing to JSR...$(RESET)"
+	@$(LYKN) publish --jsr
+	@echo "$(GREEN)✓ Published to JSR$(RESET)"
 
-# IMPORTANT: NPM_TOKEN must be an Automation token scoped to the entire
-# @lykn org, NOT a single package. A token scoped to @lykn/lykn (or any
-# individual package) returns 404 on other @lykn/* packages.
 .PHONY: publish-npm
-publish-npm: dist
-	@echo ""
-	@echo "$(CYAN)╔══════════════════════════════════════════════════════════╗$(RESET)"
-	@echo "$(CYAN)║$(RESET) $(BLUE)Publishing $(PROJECT_NAME) Packages to npm$(RESET)                      $(CYAN)║$(RESET)"
-	@echo "$(CYAN)╚══════════════════════════════════════════════════════════╝$(RESET)"
-	@echo ""
-	@echo "$(YELLOW)⚠ Ensure NPM_TOKEN is set and scoped to the @lykn org$(RESET)"
-	@echo ""
-	@for pkg in $(PACKAGES); do \
-		echo "$(CYAN)• Publishing @lykn/$$pkg...$(RESET)"; \
-		output=$$(cd packages/$$pkg && npm publish --access public $(NPM_OTP_FLAG) 2>&1); \
-		result=$$?; \
-		cd .; \
-		if [ $$result -eq 0 ]; then \
-			echo "  $(GREEN)✓$(RESET) @lykn/$$pkg published to npm"; \
-		elif echo "$$output" | grep -q "previously published versions\|You cannot publish over"; then \
-			echo "  $(YELLOW)⊙$(RESET) @lykn/$$pkg already published, skipping"; \
-		elif echo "$$output" | grep -q "404"; then \
-			echo "  $(RED)✗$(RESET) Failed to publish @lykn/$$pkg to npm"; \
-			echo "  $(YELLOW)→ Check that NPM_TOKEN is scoped to @lykn org$(RESET)"; \
-			echo "$$output"; \
-			exit 1; \
-		else \
-			echo "  $(RED)✗$(RESET) Failed to publish @lykn/$$pkg to npm"; \
-			echo "$$output"; \
-			exit 1; \
-		fi; \
-	done
-	@echo ""
-	@echo "$(GREEN)✓ All packages published to npm$(RESET)"
-	@echo ""
-
-.PHONY: publish-one
-publish-one: dist
-	@if [ -z "$(PKG)" ]; then \
-		echo "$(RED)Error: PKG variable not set$(RESET)"; \
-		echo "Usage: make publish-one PKG=mycl"; \
-		echo "       make publish-one PKG=mycl-html"; \
-		exit 1; \
-	fi
-	@echo ""
-	@echo "$(CYAN)Publishing @lykn/$(PKG) to npm and JSR...$(RESET)"
-	@echo ""
-	@echo "$(CYAN)• npm$(RESET)"
-	@output=$$(cd packages/$(PKG) && npm publish --access public $(NPM_OTP_FLAG) 2>&1); \
-	result=$$?; \
-	if [ $$result -eq 0 ]; then \
-		echo "  $(GREEN)✓$(RESET) npm"; \
-	elif echo "$$output" | grep -q "previously published versions\|You cannot publish over"; then \
-		echo "  $(YELLOW)⊙$(RESET) already published to npm, skipping"; \
-	else \
-		echo "  $(RED)✗$(RESET) npm publish failed"; \
-		echo "$$output"; \
-		exit 1; \
-	fi
-	@echo "$(CYAN)• JSR$(RESET)"
-	@cd packages/$(PKG) && deno publish --allow-slow-types
-	@echo "  $(GREEN)✓$(RESET) JSR"
-	@echo ""
-	@echo "$(GREEN)✓ @lykn/$(PKG) published$(RESET)"
-	@echo ""
+publish-npm:
+	@echo "$(BLUE)Publishing to npm...$(RESET)"
+	@$(LYKN) publish --npm
+	@echo "$(GREEN)✓ Published to npm$(RESET)"
 
 .PHONY: publish-dry-run
-publish-dry-run: dist
+publish-dry-run:
+	@echo "$(BLUE)Dry run (JSR)...$(RESET)"
+	@$(LYKN) publish --jsr --dry-run
 	@echo ""
-	@echo "$(CYAN)╔══════════════════════════════════════════════════════════╗$(RESET)"
-	@echo "$(CYAN)║$(RESET) $(BLUE)Dry Run: Publishing $(PROJECT_NAME) Packages$(RESET)                   $(CYAN)║$(RESET)"
-	@echo "$(CYAN)╚══════════════════════════════════════════════════════════╝$(RESET)"
+	@echo "$(BLUE)Dry run (npm)...$(RESET)"
+	@$(LYKN) publish --npm --dry-run
 	@echo ""
-	@echo "$(BLUE)Packages in publish order:$(RESET)"
-	@i=1; \
-	for pkg in $(PACKAGES); do \
-		ver=$$(grep '"version"' packages/$$pkg/deno.json | head -1 | sed 's/.*: *"\(.*\)".*/\1/'); \
-		echo "  $(YELLOW)$$i.$(RESET) @lykn/$$pkg v$$ver"; \
-		i=$$((i+1)); \
-	done
-	@echo ""
-	@echo "$(BLUE)Verifying dist/ contents...$(RESET)"
-	@for pkg in $(PACKAGES); do \
-		echo "$(CYAN)• @lykn/$$pkg$(RESET)"; \
-		if [ -d dist/$$pkg ]; then \
-			count=$$(find dist/$$pkg -name '*.js' | wc -l | tr -d ' '); \
-			size=$$(cat dist/$$pkg/*.js 2>/dev/null | wc -c | tr -d ' '); \
-			echo "  $(GREEN)✓$(RESET) dist/$$pkg/ has $$count file(s), $$size bytes"; \
-		else \
-			echo "  $(RED)✗$(RESET) dist/$$pkg/ not found — run 'make dist' first"; \
-			exit 1; \
-		fi; \
-	done
-	@echo ""
-	@echo "$(GREEN)✓ All packages ready for publishing$(RESET)"
-	@echo "$(CYAN)→ Run 'make publish' to publish to npm and JSR$(RESET)"
-	@echo "$(CYAN)→ Or 'make publish-one PKG=mycl' for a single package$(RESET)"
-	@echo ""
+	@echo "$(GREEN)✓ Dry run complete$(RESET)"
 
 # ─────────────────────────────────────────────────────────
 # Git utilities

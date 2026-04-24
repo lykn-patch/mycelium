@@ -12,7 +12,7 @@ dist
 deno.lock
 
 # Compiled JS output (in-place alongside .lykn source)
-# Not gitignored — JSR publish reads from the working tree and
-# treats gitignored files as excluded modules.
-# packages/*/mod.js
-# packages/*/src/*.js
+# Gitignored because we publish via lykn publish (which runs
+# lykn build --dist), not deno publish from the source tree.
+packages/*/*.js
+packages/*/*.d.ts
