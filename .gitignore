@@ -9,3 +9,8 @@ target/
 /assets/ai/ai-*
 /dist
 /.npmrc
+deno.lock
+
+# Compiled JS output (in-place alongside .lykn source)
+packages/*/mod.js
+packages/*/src/*.js

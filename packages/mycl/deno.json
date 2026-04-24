@@ -1,6 +1,6 @@
 {
-    "name": "@mycelium/mycelium",
-    "version": "0.1.0",
+    "name": "@lykn/mycl",
+    "version": "0.0.1",
     "exports": "./mod.js",
     "lykn": {
         "kind": "runtime"

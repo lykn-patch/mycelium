@@ -1,0 +1,35 @@
+(import-macros "testing" (test is-equal))
+(import "../src/escape.js" (escape-text escape-attr))
+
+(test "escape-text: ampersand"
+  (is-equal (escape-text "Tom & Jerry") "Tom &amp; Jerry"))
+
+(test "escape-text: less-than"
+  (is-equal (escape-text "a < b") "a &lt; b"))
+
+(test "escape-text: greater-than"
+  (is-equal (escape-text "a > b") "a &gt; b"))
+
+(test "escape-text: all characters"
+  (is-equal (escape-text "<b>Tom & Jerry</b>") "&lt;b&gt;Tom &amp; Jerry&lt;/b&gt;"))
+
+(test "escape-text: no escaping needed"
+  (is-equal (escape-text "hello world") "hello world"))
+
+(test "escape-text: empty string"
+  (is-equal (escape-text "") ""))
+
+(test "escape-attr: ampersand"
+  (is-equal (escape-attr "a&b") "a&amp;b"))
+
+(test "escape-attr: double quote"
+  (is-equal (escape-attr "say \"hi\"") "say &quot;hi&quot;"))
+
+(test "escape-attr: single quote"
+  (is-equal (escape-attr "it's") "it&#39;s"))
+
+(test "escape-attr: angle brackets"
+  (is-equal (escape-attr "<script>") "&lt;script&gt;"))
+
+(test "escape-attr: all characters"
+  (is-equal (escape-attr "<a href=\"x's&y\">") "&lt;a href=&quot;x&#39;s&amp;y&quot;&gt;"))

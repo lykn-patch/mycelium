@@ -1,0 +1,137 @@
+(import-macros "testing" (test is-equal is-thrown))
+(import "../src/render.js" (html))
+
+;; --- Basic elements ---
+
+(test "empty element"
+  (is-equal (html #a(:div)) "<div></div>"))
+
+(test "children only"
+  (is-equal (html #a(:p "Hello, " "world.")) "<p>Hello, world.</p>"))
+
+(test "attrs and children"
+  (is-equal
+    (html #a(:a (obj :href "/about") "About"))
+    "<a href=\"/about\">About</a>"))
+
+(test "nested elements"
+  (is-equal
+    (html #a(:ul #a(:li "one") #a(:li "two")))
+    "<ul><li>one</li><li>two</li></ul>"))
+
+;; --- Nil/null handling ---
+
+(test "nil children dropped"
+  (is-equal (html #a(:p "before" null "after")) "<p>beforeafter</p>"))
+
+(test "undefined children dropped"
+  (is-equal (html #a(:p "a" undefined "b")) "<p>ab</p>"))
+
+;; --- Boolean attributes ---
+
+(test "boolean attr true renders bare name"
+  (is-equal
+    (html #a(:input (obj :type "checkbox" :checked true)))
+    "<input type=\"checkbox\" checked>"))
+
+(test "boolean attr false omits attribute"
+  (is-equal
+    (html #a(:input (obj :type "checkbox" :checked false)))
+    "<input type=\"checkbox\">"))
+
+(test "null attr value omits attribute"
+  (is-equal
+    (html #a(:input (obj :type "text" :value null)))
+    "<input type=\"text\">"))
+
+;; --- Number children ---
+
+(test "number as text child"
+  (is-equal (html #a(:span 42)) "<span>42</span>"))
+
+(test "number zero as text child"
+  (is-equal (html #a(:span 0)) "<span>0</span>"))
+
+;; --- Number attribute values ---
+
+(test "number attribute value"
+  (is-equal
+    (html #a(:input (obj :type "range" :min 0 :max 100)))
+    "<input type=\"range\" min=\"0\" max=\"100\">"))
+
+;; --- Escaping ---
+
+(test "text content escaping: XSS prevention"
+  (is-equal
+    (html #a(:p "<script>alert('xss')</script>"))
+    "<p>&lt;script&gt;alert('xss')&lt;/script&gt;</p>"))
+
+(test "ampersand in text"
+  (is-equal (html #a(:p "Tom & Jerry")) "<p>Tom &amp; Jerry</p>"))
+
+(test "attribute value escaping"
+  (is-equal
+    (html #a(:a (obj :href "?q=<script>") "x"))
+    "<a href=\"?q=&lt;script&gt;\">x</a>"))
+
+;; --- Error cases ---
+
+(test "invalid tag name throws"
+  (is-thrown (html #a("div><script" "x")) Error))
+
+(test "invalid tag name starting with number throws"
+  (is-thrown (html #a("1div")) Error))
+
+(test "invalid attribute name throws"
+  (bind bad-attrs (Object:fromEntries #a(#a("on>click" "bad"))))
+  (is-thrown (html #a(:div bad-attrs)) Error))
+
+(test "invalid attribute value type throws"
+  (is-thrown (html #a(:div (obj :class #a(1 2 3)))) Error))
+
+;; --- Deep nesting ---
+
+(test "deeply nested structure (5 levels)"
+  (is-equal
+    (html #a(:div #a(:section #a(:article #a(:div #a(:p "deep"))))))
+    "<div><section><article><div><p>deep</p></div></article></section></div>"))
+
+;; --- Attribute map sizes ---
+
+(test "element with empty attrs"
+  (is-equal (html #a(:div (obj))) "<div></div>"))
+
+(test "element with single attr"
+  (is-equal (html #a(:div (obj :id "main"))) "<div id=\"main\"></div>"))
+
+(test "element with many attrs"
+  (is-equal
+    (html #a(:div (obj :id "main" :class "container" :role "main")))
+    "<div id=\"main\" class=\"container\" role=\"main\"></div>"))
+
+;; --- Flat child sequences ---
+
+(test "flat sequence of children"
+  (bind items #a(#a(:li "one") #a(:li "two") #a(:li "three")))
+  (is-equal
+    (html #a(:ul items))
+    "<ul><li>one</li><li>two</li><li>three</li></ul>"))
+
+;; --- Mixed content ---
+
+(test "mixed text and element children"
+  (is-equal
+    (html #a(:p "Visit " #a(:a (obj :href "/") "home") " page."))
+    "<p>Visit <a href=\"/\">home</a> page.</p>"))
+
+(test "element with only attrs and no children"
+  (is-equal
+    (html #a(:div (obj :class "empty")))
+    "<div class=\"empty\"></div>"))
+
+;; --- String children with special characters ---
+
+(test "multiple special characters in text"
+  (is-equal
+    (html #a(:p "1 < 2 & 3 > 0"))
+    "<p>1 &lt; 2 &amp; 3 &gt; 0</p>"))

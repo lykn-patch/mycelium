@@ -1,0 +1,62 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Install Deno
+        uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.x
+
+      - name: Install lykn
+        run: cargo install lykn@0.5.0 --locked
+
+      # lykn test requires the JS compiler (lang/) and testing macros
+      # (testing/) at paths matching project.json imports. Clone the
+      # lykn repo as a sibling so ../lang/packages/{lang,testing}/ resolve.
+      # This is a workaround for the import-macros JSR resolution bug
+      # (see workbench/bug-import-macros-jsr-resolution.md).
+      - name: Checkout lykn (for lang/ and testing/ imports)
+        uses: actions/checkout@v4
+        with:
+          repository: oxur/lykn
+          ref: main
+          path: ../lang
+
+      - name: Check syntax — mycl
+        run: lykn check packages/mycl/mod.lykn
+
+      - name: Check syntax — mycl-html
+        run: |
+          lykn check packages/mycl-html/src/escape.lykn
+          lykn check packages/mycl-html/src/void-elements.lykn
+          lykn check packages/mycl-html/src/render.lykn
+          lykn check packages/mycl-html/src/mod.lykn
+
+      - name: Build
+        run: make build
+
+      - name: Test — mycl-html
+        run: make test-html
+
+      - name: Verify compiled artifacts
+        run: |
+          test -f packages/mycl/mod.js
+          test -f packages/mycl-html/src/mod.js
+          test -f packages/mycl-html/src/render.js
+          test -f packages/mycl-html/src/escape.js
+          test -f packages/mycl-html/src/void-elements.js
+          echo "All artifacts present."

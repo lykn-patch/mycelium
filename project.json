@@ -1,14 +1,17 @@
 {
-    "workspace": ["./packages/mycelium"],
-    "imports": {
-        "mycelium/": "./packages/mycelium/"
-    },
+    "workspace": ["./packages/mycl", "./packages/mycl-html"],
     "lint": {
         "rules": {
             "exclude": ["no-slow-types"]
         }
     },
+    "imports": {
+        "lang/": "../lang/packages/lang/",
+        "testing": "../lang/packages/testing/",
+        "testing/": "../lang/packages/testing/",
+        "astring": "npm:astring@^1.9.0"
+    },
     "tasks": {
-        "test": "deno test -A test/"
+        "test": "lykn test packages/mycl-html/tests/"
     }
 }

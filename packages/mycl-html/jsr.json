@@ -1,0 +1,5 @@
+{
+    "name": "@lykn/mycl-html",
+    "version": "0.1.0-alpha.0",
+    "exports": "./dist/mod.js"
+}

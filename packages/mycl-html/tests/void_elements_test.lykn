@@ -1,0 +1,39 @@
+(import-macros "testing" (test is is-equal is-thrown))
+(import "../src/void-elements.js" (is-void-element))
+(import "../src/render.js" (html))
+
+(test "is-void-element: recognizes all 13 void elements"
+  (is (is-void-element "area"))
+  (is (is-void-element "base"))
+  (is (is-void-element "br"))
+  (is (is-void-element "col"))
+  (is (is-void-element "embed"))
+  (is (is-void-element "hr"))
+  (is (is-void-element "img"))
+  (is (is-void-element "input"))
+  (is (is-void-element "link"))
+  (is (is-void-element "meta"))
+  (is (is-void-element "source"))
+  (is (is-void-element "track"))
+  (is (is-void-element "wbr")))
+
+(test "is-void-element: returns false for non-void elements"
+  (is (not (is-void-element "div")))
+  (is (not (is-void-element "span")))
+  (is (not (is-void-element "p")))
+  (is (not (is-void-element "a"))))
+
+(test "void element renders without closing tag"
+  (is-equal (html #a(:br)) "<br>")
+  (is-equal (html #a(:hr)) "<hr>")
+  (is-equal (html #a(:img)) "<img>"))
+
+(test "void element with attrs"
+  (is-equal
+    (html #a(:img (obj :src "photo.jpg" :alt "A photo")))
+    "<img src=\"photo.jpg\" alt=\"A photo\">"))
+
+(test "void element with children throws"
+  (is-thrown (html #a(:br "oops")) Error)
+  (is-thrown (html #a(:hr "nope")) Error)
+  (is-thrown (html #a(:input "bad")) Error))
