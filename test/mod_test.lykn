@@ -1,0 +1,4 @@
+(import-macros "jsr:@lykn/testing" (test is-equal))
+
+(test "mycelium: placeholder test"
+  (is-equal (+ 1 1) 2))

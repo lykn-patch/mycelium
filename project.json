@@ -1,0 +1,14 @@
+{
+    "workspace": ["./packages/mycelium"],
+    "imports": {
+        "mycelium/": "./packages/mycelium/"
+    },
+    "lint": {
+        "rules": {
+            "exclude": ["no-slow-types"]
+        }
+    },
+    "tasks": {
+        "test": "deno test -A test/"
+    }
+}

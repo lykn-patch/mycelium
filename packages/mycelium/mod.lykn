@@ -1,0 +1,4 @@
+;; mycelium — created with lykn new
+
+(bind greeting "Hello from mycelium!")
+(console:log greeting)
