@@ -7,10 +7,12 @@ target/
 /.claude
 /assets/images/logo/drafts
 /assets/ai/ai-*
-/dist
+dist
 /.npmrc
 deno.lock
 
 # Compiled JS output (in-place alongside .lykn source)
-packages/*/mod.js
-packages/*/src/*.js
+# Not gitignored — JSR publish reads from the working tree and
+# treats gitignored files as excluded modules.
+# packages/*/mod.js
+# packages/*/src/*.js

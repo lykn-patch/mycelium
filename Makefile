@@ -16,6 +16,9 @@ GIT_COMMIT := $(shell git rev-parse --short HEAD 2>/dev/null || echo "unknown")
 GIT_BRANCH := $(shell git rev-parse --abbrev-ref HEAD 2>/dev/null || echo "unknown")
 BUILD_TIME := $(shell date -u '+%Y-%m-%dT%H:%M:%SZ')
 
+# Pass OTP=123456 for npm accounts with 2FA enabled
+NPM_OTP_FLAG := $(if $(OTP),--otp $(OTP),)
+
 # Packages in publish order (umbrella first)
 PACKAGES := mycl mycl-html
 
@@ -66,6 +69,7 @@ help:
 	@echo "  $(YELLOW)make publish-jsr$(RESET)      - Publish all packages to JSR"
 	@echo "  $(YELLOW)make publish-npm$(RESET)      - Publish all packages to npm"
 	@echo "  $(YELLOW)make publish-one PKG=mycl$(RESET) - Publish a single package"
+	@echo "  $(YELLOW)make publish-npm OTP=123456$(RESET) - Publish with 2FA one-time password"
 	@echo "  $(YELLOW)make publish-dry-run$(RESET)  - Verify packages can be published"
 	@echo "  $(YELLOW)make dist$(RESET)             - Stage packages into dist/ for publishing"
 	@echo ""
@@ -236,12 +240,12 @@ publish: publish-npm publish-jsr
 publish-jsr: dist
 	@echo ""
 	@echo "$(CYAN)╔══════════════════════════════════════════════════════════╗$(RESET)"
-	@echo "$(CYAN)║$(RESET) $(BLUE)Publishing $(PROJECT_NAME) Packages to JSR$(RESET)                     $(CYAN)║$(RESET)"
+	@echo "$(CYAN)║$(RESET) $(BLUE)Publishing $(PROJECT_NAME) Packages to JSR$(RESET)                      $(CYAN)║$(RESET)"
 	@echo "$(CYAN)╚══════════════════════════════════════════════════════════╝$(RESET)"
 	@echo ""
 	@for pkg in $(PACKAGES); do \
 		echo "$(CYAN)• Publishing @lykn/$$pkg...$(RESET)"; \
-		cd packages/$$pkg && deno publish && cd ../..; \
+		cd packages/$$pkg && deno publish --allow-slow-types && cd ../..; \
 		if [ $$? -eq 0 ]; then \
 			echo "  $(GREEN)✓$(RESET) @lykn/$$pkg published to JSR"; \
 		else \
@@ -260,14 +264,14 @@ publish-jsr: dist
 publish-npm: dist
 	@echo ""
 	@echo "$(CYAN)╔══════════════════════════════════════════════════════════╗$(RESET)"
-	@echo "$(CYAN)║$(RESET) $(BLUE)Publishing $(PROJECT_NAME) Packages to npm$(RESET)                     $(CYAN)║$(RESET)"
+	@echo "$(CYAN)║$(RESET) $(BLUE)Publishing $(PROJECT_NAME) Packages to npm$(RESET)                      $(CYAN)║$(RESET)"
 	@echo "$(CYAN)╚══════════════════════════════════════════════════════════╝$(RESET)"
 	@echo ""
 	@echo "$(YELLOW)⚠ Ensure NPM_TOKEN is set and scoped to the @lykn org$(RESET)"
 	@echo ""
 	@for pkg in $(PACKAGES); do \
 		echo "$(CYAN)• Publishing @lykn/$$pkg...$(RESET)"; \
-		output=$$(cd packages/$$pkg && npm publish --access public 2>&1); \
+		output=$$(cd packages/$$pkg && npm publish --access public $(NPM_OTP_FLAG) 2>&1); \
 		result=$$?; \
 		cd .; \
 		if [ $$result -eq 0 ]; then \
@@ -301,7 +305,7 @@ publish-one: dist
 	@echo "$(CYAN)Publishing @lykn/$(PKG) to npm and JSR...$(RESET)"
 	@echo ""
 	@echo "$(CYAN)• npm$(RESET)"
-	@output=$$(cd packages/$(PKG) && npm publish --access public 2>&1); \
+	@output=$$(cd packages/$(PKG) && npm publish --access public $(NPM_OTP_FLAG) 2>&1); \
 	result=$$?; \
 	if [ $$result -eq 0 ]; then \
 		echo "  $(GREEN)✓$(RESET) npm"; \
@@ -313,7 +317,7 @@ publish-one: dist
 		exit 1; \
 	fi
 	@echo "$(CYAN)• JSR$(RESET)"
-	@cd packages/$(PKG) && deno publish
+	@cd packages/$(PKG) && deno publish --allow-slow-types
 	@echo "  $(GREEN)✓$(RESET) JSR"
 	@echo ""
 	@echo "$(GREEN)✓ @lykn/$(PKG) published$(RESET)"

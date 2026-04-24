@@ -1,6 +1,7 @@
 {
     "name": "@lykn/mycl",
     "version": "0.0.1",
+    "license": "Apache-2.0",
     "exports": "./mod.js",
     "lykn": {
         "kind": "runtime"
