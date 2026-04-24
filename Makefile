@@ -267,12 +267,21 @@ publish-npm: dist
 	@echo ""
 	@for pkg in $(PACKAGES); do \
 		echo "$(CYAN)• Publishing @lykn/$$pkg...$(RESET)"; \
-		cd packages/$$pkg && npm publish --access public && cd ../..; \
-		if [ $$? -eq 0 ]; then \
+		output=$$(cd packages/$$pkg && npm publish --access public 2>&1); \
+		result=$$?; \
+		cd .; \
+		if [ $$result -eq 0 ]; then \
 			echo "  $(GREEN)✓$(RESET) @lykn/$$pkg published to npm"; \
+		elif echo "$$output" | grep -q "previously published versions\|You cannot publish over"; then \
+			echo "  $(YELLOW)⊙$(RESET) @lykn/$$pkg already published, skipping"; \
+		elif echo "$$output" | grep -q "404"; then \
+			echo "  $(RED)✗$(RESET) Failed to publish @lykn/$$pkg to npm"; \
+			echo "  $(YELLOW)→ Check that NPM_TOKEN is scoped to @lykn org$(RESET)"; \
+			echo "$$output"; \
+			exit 1; \
 		else \
 			echo "  $(RED)✗$(RESET) Failed to publish @lykn/$$pkg to npm"; \
-			echo "  $(YELLOW)→ If 404, check that NPM_TOKEN is scoped to @lykn org$(RESET)"; \
+			echo "$$output"; \
 			exit 1; \
 		fi; \
 	done
@@ -292,8 +301,17 @@ publish-one: dist
 	@echo "$(CYAN)Publishing @lykn/$(PKG) to npm and JSR...$(RESET)"
 	@echo ""
 	@echo "$(CYAN)• npm$(RESET)"
-	@cd packages/$(PKG) && npm publish --access public
-	@echo "  $(GREEN)✓$(RESET) npm"
+	@output=$$(cd packages/$(PKG) && npm publish --access public 2>&1); \
+	result=$$?; \
+	if [ $$result -eq 0 ]; then \
+		echo "  $(GREEN)✓$(RESET) npm"; \
+	elif echo "$$output" | grep -q "previously published versions\|You cannot publish over"; then \
+		echo "  $(YELLOW)⊙$(RESET) already published to npm, skipping"; \
+	else \
+		echo "  $(RED)✗$(RESET) npm publish failed"; \
+		echo "$$output"; \
+		exit 1; \
+	fi
 	@echo "$(CYAN)• JSR$(RESET)"
 	@cd packages/$(PKG) && deno publish
 	@echo "  $(GREEN)✓$(RESET) JSR"

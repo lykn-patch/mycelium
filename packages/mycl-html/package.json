@@ -1,6 +1,6 @@
 {
     "name": "@lykn/mycl-html",
-    "version": "0.1.0-alpha.0",
+    "version": "0.1.0",
     "description": "Mycelium — server-side Hiccup-to-HTML renderer",
     "type": "module",
     "main": "./dist/mod.js",

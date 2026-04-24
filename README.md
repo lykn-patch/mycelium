@@ -9,7 +9,7 @@ Zero runtime dependencies. Hiccup-as-data. Routes-as-ADT. Islands architecture.
 | Package | Version | Description |
 |---------|---------|-------------|
 | `@lykn/mycl` | 0.0.1 | Umbrella package (placeholder) |
-| `@lykn/mycl-html` | 0.1.0-alpha.0 | Server-side Hiccup-to-HTML renderer |
+| `@lykn/mycl-html` | 0.1.0 | Server-side Hiccup-to-HTML renderer |
 
 ## Development
 

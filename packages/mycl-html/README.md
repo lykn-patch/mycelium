@@ -8,7 +8,7 @@ HTML strings out.
 
 ## Status
 
-**v0.1.0-alpha.0** — Minimal viable renderer.
+**v0.1.0** — Minimal viable renderer.
 
 Supported:
 
