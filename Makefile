@@ -22,13 +22,9 @@ NPM_OTP_FLAG := $(if $(OTP),--otp $(OTP),)
 # Packages in publish order (umbrella first)
 PACKAGES := mycl mycl-html
 
-# Source files
-MYCL_SRC := packages/mycl/mod.lykn
-MYCL_HTML_SRC := \
-	packages/mycl-html/src/escape.lykn \
-	packages/mycl-html/src/void-elements.lykn \
-	packages/mycl-html/src/render.lykn \
-	packages/mycl-html/src/mod.lykn
+# All .lykn source files (for lint/format)
+LYKN_SRC := $(shell find packages -name '*.lykn' -not -path '*/tests/*')
+LYKN_TESTS := $(shell find packages -name '*_test.lykn')
 
 # Git remotes to push to
 GIT_REMOTES := github codeberg
@@ -48,9 +44,8 @@ help:
 	@echo "$(CYAN)╚══════════════════════════════════════════════════════════╝$(RESET)"
 	@echo ""
 	@echo "$(GREEN)Building:$(RESET)"
-	@echo "  $(YELLOW)make build$(RESET)            - Compile all .lykn source to .js"
-	@echo "  $(YELLOW)make build-mycl$(RESET)       - Compile @lykn/mycl only"
-	@echo "  $(YELLOW)make build-html$(RESET)       - Compile @lykn/mycl-html only"
+	@echo "  $(YELLOW)make build$(RESET)            - Compile all .lykn source to .js (in-place)"
+	@echo "  $(YELLOW)make dist$(RESET)             - Stage packages into dist/ for publishing"
 	@echo ""
 	@echo "$(GREEN)Testing & Quality:$(RESET)"
 	@echo "  $(YELLOW)make test$(RESET)             - Run all tests"
@@ -60,9 +55,7 @@ help:
 	@echo "  $(YELLOW)make check$(RESET)            - Build + lint + test"
 	@echo ""
 	@echo "$(GREEN)Cleaning:$(RESET)"
-	@echo "  $(YELLOW)make clean$(RESET)            - Remove compiled .js output"
-	@echo "  $(YELLOW)make clean-dist$(RESET)       - Remove dist/ staging directories"
-	@echo "  $(YELLOW)make clean-all$(RESET)        - Remove all generated files"
+	@echo "  $(YELLOW)make clean$(RESET)            - Remove compiled .js output and dist/"
 	@echo ""
 	@echo "$(GREEN)Publishing:$(RESET)"
 	@echo "  $(YELLOW)make publish$(RESET)          - Publish all packages to JSR and npm"
@@ -71,7 +64,6 @@ help:
 	@echo "  $(YELLOW)make publish-one PKG=mycl$(RESET) - Publish a single package"
 	@echo "  $(YELLOW)make publish-npm OTP=123456$(RESET) - Publish with 2FA one-time password"
 	@echo "  $(YELLOW)make publish-dry-run$(RESET)  - Verify packages can be published"
-	@echo "  $(YELLOW)make dist$(RESET)             - Stage packages into dist/ for publishing"
 	@echo ""
 	@echo "$(GREEN)Utilities:$(RESET)"
 	@echo "  $(YELLOW)make push$(RESET)             - Push to all git remotes"
@@ -121,28 +113,29 @@ check-tools:
 # Building
 # ─────────────────────────────────────────────────────────
 
+# Compile all .lykn to .js in-place (for development and testing)
 .PHONY: build
-build: build-mycl build-html
+build:
+	@echo "$(BLUE)Compiling all packages...$(RESET)"
+	@for f in $(LYKN_SRC); do \
+		out=$${f%.lykn}.js; \
+		$(LYKN) compile $$f -o $$out; \
+		echo "  $(GREEN)✓$(RESET) $$(basename $$out)"; \
+	done
 	@echo "$(GREEN)✓ All packages compiled$(RESET)"
 
-.PHONY: build-mycl
-build-mycl:
-	@echo "$(BLUE)Compiling @lykn/mycl...$(RESET)"
-	@$(LYKN) compile packages/mycl/mod.lykn -o packages/mycl/mod.js
-	@echo "  $(GREEN)✓$(RESET) mod.js ($$(wc -c < packages/mycl/mod.js | tr -d ' ') bytes)"
-
-.PHONY: build-html
-build-html:
-	@echo "$(BLUE)Compiling @lykn/mycl-html...$(RESET)"
-	@$(LYKN) compile packages/mycl-html/src/escape.lykn -o packages/mycl-html/src/escape.js
-	@echo "  $(GREEN)✓$(RESET) escape.js"
-	@$(LYKN) compile packages/mycl-html/src/void-elements.lykn -o packages/mycl-html/src/void-elements.js
-	@echo "  $(GREEN)✓$(RESET) void-elements.js"
-	@$(LYKN) compile packages/mycl-html/src/render.lykn -o packages/mycl-html/src/render.js
-	@echo "  $(GREEN)✓$(RESET) render.js"
-	@$(LYKN) compile packages/mycl-html/src/mod.lykn -o packages/mycl-html/src/mod.js
-	@echo "  $(GREEN)✓$(RESET) mod.js"
-	@echo "$(CYAN)→ Total: $$(cat packages/mycl-html/src/*.js | wc -c | tr -d ' ') bytes raw, $$(cat packages/mycl-html/src/*.js | gzip -c | wc -c | tr -d ' ') bytes gzipped$(RESET)"
+# Stage packages into dist/ for publishing (uses lykn build --dist)
+.PHONY: dist
+dist: build
+	@echo "$(BLUE)Staging packages for publishing...$(RESET)"
+	@$(LYKN) build --dist
+	@echo "$(GREEN)✓ Dist staging complete$(RESET)"
+	@echo "$(CYAN)→ Contents:$(RESET)"
+	@for pkg in $(PACKAGES); do \
+		count=$$(find dist/$$pkg -name '*.js' 2>/dev/null | wc -l | tr -d ' '); \
+		size=$$(cat dist/$$pkg/*.js 2>/dev/null | wc -c | tr -d ' '); \
+		echo "  @lykn/$$pkg: $$count file(s), $$size bytes"; \
+	done
 
 # ─────────────────────────────────────────────────────────
 # Testing & Quality
@@ -161,29 +154,18 @@ test-html:
 .PHONY: lint
 lint:
 	@echo "$(BLUE)Checking lykn syntax...$(RESET)"
-	@echo "$(CYAN)• mycl$(RESET)"
-	@$(LYKN) check packages/mycl/mod.lykn
-	@echo "  $(GREEN)✓$(RESET) mod.lykn"
-	@echo "$(CYAN)• mycl-html$(RESET)"
-	@for f in $(MYCL_HTML_SRC); do \
+	@for f in $(LYKN_SRC); do \
 		$(LYKN) check $$f; \
-		echo "  $(GREEN)✓$(RESET) $$(basename $$f)"; \
+		echo "  $(GREEN)✓$(RESET) $$f"; \
 	done
 	@echo "$(GREEN)✓ All syntax checks passed$(RESET)"
 
 .PHONY: format
 format:
 	@echo "$(BLUE)Formatting lykn source...$(RESET)"
-	@$(LYKN) fmt -w packages/mycl/mod.lykn
-	@echo "  $(GREEN)✓$(RESET) mycl"
-	@for f in $(MYCL_HTML_SRC); do \
+	@for f in $(LYKN_SRC) $(LYKN_TESTS); do \
 		$(LYKN) fmt -w $$f; \
 	done
-	@echo "  $(GREEN)✓$(RESET) mycl-html/src"
-	@for f in packages/mycl-html/tests/*.lykn; do \
-		$(LYKN) fmt -w $$f; \
-	done
-	@echo "  $(GREEN)✓$(RESET) mycl-html/tests"
 	@echo "$(GREEN)✓ All files formatted$(RESET)"
 
 .PHONY: check
@@ -199,39 +181,13 @@ check: lint build test
 .PHONY: clean
 clean:
 	@echo "$(BLUE)Cleaning compiled output...$(RESET)"
-	@rm -f packages/mycl/mod.js
-	@rm -f packages/mycl-html/src/*.js
-	@rm -f packages/mycl-html/tests/*.js
-	@echo "$(GREEN)✓ Clean complete$(RESET)"
-
-.PHONY: clean-dist
-clean-dist:
-	@echo "$(BLUE)Cleaning dist/ directories...$(RESET)"
-	@rm -rf packages/mycl/dist
-	@rm -rf packages/mycl-html/dist
+	@find packages -name '*.js' -not -path '*/node_modules/*' -delete
 	@rm -rf dist/
-	@echo "$(GREEN)✓ Dist clean complete$(RESET)"
-
-.PHONY: clean-all
-clean-all: clean clean-dist
+	@echo "$(GREEN)✓ Clean complete$(RESET)"
 
 # ─────────────────────────────────────────────────────────
 # Publishing
 # ─────────────────────────────────────────────────────────
-
-# Stage compiled output into dist/ for each package
-.PHONY: dist
-dist: build
-	@echo "$(BLUE)Staging packages for publishing...$(RESET)"
-	@echo "$(CYAN)• mycl$(RESET)"
-	@mkdir -p packages/mycl/dist
-	@cp packages/mycl/mod.js packages/mycl/dist/mod.js
-	@echo "  $(GREEN)✓$(RESET) dist/mod.js"
-	@echo "$(CYAN)• mycl-html$(RESET)"
-	@mkdir -p packages/mycl-html/dist
-	@cp packages/mycl-html/src/*.js packages/mycl-html/dist/
-	@echo "  $(GREEN)✓$(RESET) dist/ ($$(ls packages/mycl-html/dist/*.js | wc -l | tr -d ' ') files)"
-	@echo "$(GREEN)✓ Dist staging complete$(RESET)"
 
 .PHONY: publish
 publish: publish-npm publish-jsr
@@ -341,21 +297,14 @@ publish-dry-run: dist
 	@echo "$(BLUE)Verifying dist/ contents...$(RESET)"
 	@for pkg in $(PACKAGES); do \
 		echo "$(CYAN)• @lykn/$$pkg$(RESET)"; \
-		if [ -d packages/$$pkg/dist ]; then \
-			count=$$(ls packages/$$pkg/dist/*.js 2>/dev/null | wc -l | tr -d ' '); \
-			size=$$(cat packages/$$pkg/dist/*.js 2>/dev/null | wc -c | tr -d ' '); \
-			echo "  $(GREEN)✓$(RESET) dist/ has $$count file(s), $$size bytes"; \
+		if [ -d dist/$$pkg ]; then \
+			count=$$(find dist/$$pkg -name '*.js' | wc -l | tr -d ' '); \
+			size=$$(cat dist/$$pkg/*.js 2>/dev/null | wc -c | tr -d ' '); \
+			echo "  $(GREEN)✓$(RESET) dist/$$pkg/ has $$count file(s), $$size bytes"; \
 		else \
-			echo "  $(RED)✗$(RESET) dist/ not found — run 'make dist' first"; \
+			echo "  $(RED)✗$(RESET) dist/$$pkg/ not found — run 'make dist' first"; \
 			exit 1; \
 		fi; \
-	done
-	@echo ""
-	@echo "$(BLUE)Verifying npm packaging...$(RESET)"
-	@for pkg in $(PACKAGES); do \
-		echo "$(CYAN)• @lykn/$$pkg$(RESET)"; \
-		cd packages/$$pkg && npm pack --dry-run 2>&1 | tail -1 && cd ../..; \
-		echo "  $(GREEN)✓$(RESET) npm pack OK"; \
 	done
 	@echo ""
 	@echo "$(GREEN)✓ All packages ready for publishing$(RESET)"
@@ -398,7 +347,7 @@ tag:
 	@if [ -z "$(PKG)" ] || [ -z "$(VER)" ]; then \
 		echo "$(RED)Error: PKG and VER variables required$(RESET)"; \
 		echo "Usage: make tag PKG=mycl VER=0.0.1"; \
-		echo "       make tag PKG=mycl-html VER=0.1.0-alpha.0"; \
+		echo "       make tag PKG=mycl-html VER=0.1.0"; \
 		exit 1; \
 	fi
 	@echo "$(BLUE)Tagging $(PKG)-v$(VER)...$(RESET)"

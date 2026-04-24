@@ -1,5 +1,0 @@
-{
-    "name": "@lykn/mycl",
-    "version": "0.0.1",
-    "exports": "./dist/mod.js"
-}

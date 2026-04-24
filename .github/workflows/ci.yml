@@ -36,27 +36,14 @@ jobs:
           ref: main
           path: ../lang
 
-      - name: Check syntax — mycl
-        run: lykn check packages/mycl/mod.lykn
-
-      - name: Check syntax — mycl-html
-        run: |
-          lykn check packages/mycl-html/src/escape.lykn
-          lykn check packages/mycl-html/src/void-elements.lykn
-          lykn check packages/mycl-html/src/render.lykn
-          lykn check packages/mycl-html/src/mod.lykn
+      - name: Lint
+        run: make lint
 
       - name: Build
         run: make build
 
-      - name: Test — mycl-html
+      - name: Test
         run: make test-html
 
-      - name: Verify compiled artifacts
-        run: |
-          test -f packages/mycl/mod.js
-          test -f packages/mycl-html/src/mod.js
-          test -f packages/mycl-html/src/render.js
-          test -f packages/mycl-html/src/escape.js
-          test -f packages/mycl-html/src/void-elements.js
-          echo "All artifacts present."
+      - name: Verify dist staging
+        run: make dist

@@ -1,5 +1,5 @@
 (import-macros "testing" (test is-equal is-thrown))
-(import "../src/render.js" (html))
+(import "../render.js" (html))
 
 ;; --- Basic elements ---
 
