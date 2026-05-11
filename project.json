@@ -1,14 +1,19 @@
 {
-    "workspace": ["./packages/mycl", "./packages/mycl-html"],
+    "workspace": [
+        "./packages/mycl",
+        "./packages/mycl-html"
+    ],
     "lint": {
         "rules": {
-            "exclude": ["no-slow-types"]
+            "exclude": [
+                "no-slow-types"
+            ]
         }
     },
     "imports": {
-        "lang/": "../lang/packages/lang/",
-        "testing": "../lang/packages/testing/",
-        "testing/": "../lang/packages/testing/",
+        "lang/": "jsr:@lykn/lang@0.5.2/",
+        "testing": "jsr:@lykn/testing@0.5.2",
+        "testing/": "jsr:@lykn/testing@0.5.2/",
         "astring": "npm:astring@^1.9.0"
     },
     "tasks": {

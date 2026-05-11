@@ -1,4 +1,4 @@
-(import-macros "testing" (test is-equal))
+(import-macros "jsr:@lykn/testing@0.5.2" (test is-equal))
 (import "../escape.js" (escape-text escape-attr))
 
 (test "escape-text: ampersand"

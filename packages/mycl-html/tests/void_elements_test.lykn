@@ -1,4 +1,4 @@
-(import-macros "testing" (test is is-equal is-thrown))
+(import-macros "jsr:@lykn/testing@0.5.2" (test is is-equal is-thrown))
 (import "../void-elements.js" (is-void-element))
 (import "../render.js" (html))
 
