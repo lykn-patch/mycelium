@@ -14,7 +14,8 @@
         "lang/": "jsr:@lykn/lang@0.5.2/",
         "testing": "jsr:@lykn/testing@0.5.2",
         "testing/": "jsr:@lykn/testing@0.5.2/",
-        "astring": "npm:astring@^1.9.0"
+        "astring": "npm:astring@^1.9.0",
+        "mycl-html/": "./target/lykn/build/mycl-html/"
     },
     "tasks": {
         "test": "lykn test packages/mycl-html/tests/"
