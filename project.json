@@ -9,7 +9,8 @@
         "lang/": "../lang/packages/lang/",
         "testing": "../lang/packages/testing/",
         "testing/": "../lang/packages/testing/",
-        "astring": "npm:astring@^1.9.0"
+        "astring": "npm:astring@^1.9.0",
+        "mycl-html/": "./target/lykn/build/mycl-html/"
     },
     "tasks": {
         "test": "lykn test packages/mycl-html/tests/"

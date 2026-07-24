@@ -1,5 +1,5 @@
 (import-macros "testing" (test is-equal))
-(import "../escape.js" (escape-text escape-attr))
+(import "mycl-html/escape.js" (escape-text escape-attr))
 
 (test "escape-text: ampersand"
   (is-equal (escape-text "Tom & Jerry") "Tom &amp; Jerry"))

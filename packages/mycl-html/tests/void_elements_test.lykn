@@ -1,6 +1,6 @@
 (import-macros "testing" (test is is-equal is-thrown))
-(import "../void-elements.js" (is-void-element))
-(import "../render.js" (html))
+(import "mycl-html/void-elements.js" (is-void-element))
+(import "mycl-html/render.js" (html))
 
 (test "is-void-element: recognizes all 13 void elements"
   (is (is-void-element "area"))
