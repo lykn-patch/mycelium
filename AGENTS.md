@@ -30,3 +30,25 @@ nanoseconds. Original internal paths are intentionally unchanged.
 The current effort is `project06-project-recovery`. Read its roadmap before
 starting integration, the local Lykn 0.6.0 transition or the full code audit.
 Do not treat old embedded publishing instructions as a new assignment.
+
+## Git and contributor attribution
+
+Inspect branch/status and preserve unrelated work before editing. Keep one
+mutation/index owner per worktree. Commit only task-authorized paths using
+explicit path lists and `git commit --only`; do not blanket-stage. Never merge
+this orphan planning branch into source or rewrite published history without
+explicit authorization. A local planning or implementation request does not
+authorize pushing, publication, release or remote CI.
+
+Assistant-authored commits include both contiguous trailers, matching the
+source instructions and Lykn's contributor attribution:
+
+```text
+Co-authored-by: Codex <noreply@openai.com>
+Co-authored-by: Billo AI <ai-engineering@billo.systems>
+```
+
+Keep source and toolchain identities, command exits, warnings, failures, test
+counts and acceptance limits explicit. Author self-checks are attested evidence,
+not independent verification. Preserve actual historical records without
+manufacturing missing prompts, contributor roles, review or acceptance.
