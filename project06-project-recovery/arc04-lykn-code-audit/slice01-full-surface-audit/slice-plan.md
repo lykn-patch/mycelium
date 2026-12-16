@@ -1,6 +1,7 @@
 # Full-surface diagnosis
 
-Status: issued. Source: main at e47f09e12cfde87594ed41c98645cc7bd3d8248a.
+Status: diagnosis complete, CDC-reviewed; see closing-report.md.
+Source: main at e47f09e12cfde87594ed41c98645cc7bd3d8248a.
 CDC author: Sofie. Assigned CC: fresh audit contributor, per direct user request.
 Current assignment: `cc-prompt.md`, issued 2026-12-16, initial diagnosis pass.
 
@@ -32,3 +33,7 @@ evidence distinctions rather than a favorable verdict or unsupported findings.
 - 2026-12-16: Initial `cc-prompt.md` issued under the Operator's explicit CDC+CC
   request. Complete coverage/diagnosis and original evidence are the return;
   source repair remains prohibited. No acceptance has occurred.
+- 2026-12-16: Frozen CC reports received and verified 40/40 against their
+  original checksum manifest. CDC review/reproductions recorded separately;
+  diagnosis accepted with 11 unfixed findings. S01–S07 closed as written for
+  audit delivery, not repairs or broader product acceptance.

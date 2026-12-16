@@ -1,0 +1,31 @@
+;; Bounded boundary observations, not a production workload benchmark.
+(import "mycl-html/mod.js" (html))
+
+(for-of count #a(128 512 2048 8192)
+  (bind attrs (Object:from-entries
+    (Array:from (obj :length count)
+      (fn (:any _ :number i) #a((template "a" i) "v")))))
+  (html #a(:div attrs))
+  (bind start (performance:now))
+  (bind result (html #a(:div attrs)))
+  (console:log (JSON:stringify
+    (obj :attributes count :milliseconds (- (performance:now) start)
+      :output-length result:length))))
+
+(for-of depth #a(32 256 1024 4096)
+  (bind node (Array:from (obj :length depth) (fn () 0)))
+  (bind tree (node:reduce (fn (:any child :any _) #a(:div child)) "leaf"))
+  (try
+    (bind output (html tree))
+    (console:log (JSON:stringify (obj :depth depth :length output:length)))
+    (catch error
+      (console:log (JSON:stringify
+        (obj :depth depth :error error:name :message error:message))))))
+
+(bind cyclic #a(:div))
+(cyclic:push cyclic)
+(try
+  (html cyclic)
+  (catch error
+    (console:log (JSON:stringify
+      (obj :cycle true :error error:name :message error:message)))))

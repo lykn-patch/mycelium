@@ -1,6 +1,6 @@
 # Full Lykn code and delivery audit
 
-Status: active. Version: 1.0. Operator authorization: Duncan's 2026-12-16
+Status: diagnosis complete, CDC-reviewed. Version: 1.1. Operator authorization: Duncan's 2026-12-16
 instruction to perform the full audit, record findings before fixes, and start
 CDC+CC while CDC prepares Arc 05. Htmx implementation stays outside Mycelium;
 Project 07 owns its book chapter, functional demo and feedback.
@@ -47,3 +47,9 @@ No remote publication, messaging, CI trigger or credential inspection is allowed
 - 2026-12-16 v1.0: Opened diagnosis-only CDC+CC audit and explicit mutation/
   artifact ownership; concurrent CDC Arc 05 work excludes htmx and Project 07
   chapter/demo implementation.
+- 2026-12-16 v1.1: CC's 11 findings (6 Medium, 5 Low) preserved byte-for-byte;
+  CDC reproduced significant public/format behavior and inspected artifact,
+  generator and control-flow evidence. All four arc criteria are satisfied for
+  diagnosis. Findings remain unfixed; license/API/publication decisions and
+  overall recovery acceptance remain separate. Slice closing report and
+  `artifacts/cdc-reconciliation.md` record row-level proof and limits.

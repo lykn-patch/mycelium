@@ -1,7 +1,7 @@
 ---
 project: project06-project-recovery
 status: active
-version: "1.5"
+version: "1.6"
 depends-on: []
 blocks: []
 related: [project01-framework-foundations, project02-canopy-conversion, project03-firebase-auth, project04-registry-smoke, project05-build-output-smoke]
@@ -40,8 +40,12 @@ proposals. Those historical studies have not been adopted for implementation.
 | [arc01-planning-migration](arc01-planning-migration/arc-plan.md) | Historical planning lives on orphan `planning`; obsolete source planning/ODM homes retired; future sessions can find the records | Original docs, ignored workbench files and Git history | Implemented and self-checked; formal independent/Operator acceptance not claimed |
 | [arc02-outstanding-work-integration](arc02-outstanding-work-integration/arc-plan.md) | Review every change outside migration-start `main`, reconcile overlapping work, and integrate the requested outstanding source work into local `main` | Preserved refs/stash and the migrated history | Integrated ffd935e; original build/semantic gaps subsequently resolved in Arc 03 e47f09e; independent acceptance not claimed |
 | [arc03-local-lykn-060](arc03-local-lykn-060/arc-plan.md) | Builds, tests and developer entrypoints use an identified local Lykn 0.6.0 build reproducibly | Arc 02 integration result; actual owning Lykn checkout/source/build and relevant guides | Integrated e47f09e: local source bootstrap, native semantics/lint/workspace build and 43 tests pass; clean-output tests/dist pass; independent acceptance not claimed |
-| [arc04-lykn-code-audit](arc04-lykn-code-audit/arc-plan.md) | Full severity-graded code assessment with reproducible evidence and disposition of every finding | Integrated source and actual local 0.6.0 toolchain; Lykn skill and selected guides | Active CDC+CC diagnosis; findings before source fixes |
-| arc05-reactive-vision | Trace surviving intent, assess Lykn-native reactive-app needs, research remaining design choices and propose ordered implementation/research arcs | Historical docs, actual Lykn/Mycelium source, Arc 04 findings, Project 07 feedback | CDC research/planning authorized; htmx/book/demo implementation excluded |
+| [arc04-lykn-code-audit](arc04-lykn-code-audit/arc-plan.md) | Full severity-graded code assessment with reproducible evidence and disposition of every finding | Integrated source and actual local 0.6.0 toolchain; Lykn skill and guides | CDC+CC diagnosis delivered: 11 findings (6 Medium, 5 Low), no source fixes; see original reports and CDC reconciliation |
+| [arc05-reactive-vision](arc05-reactive-vision/arc-plan.md) | Trace surviving intent, assess Lykn-native reactive-app needs, research remaining design choices and propose ordered arcs | Historical docs, actual source, Arc 04 findings, Project 07 context | Research/planning delivered and CDC self-checked; 12-assertion cell probe passes; roadmap proposed, not adopted; htmx/book/demo implementation excluded |
+| [arc06-reliable-contracts](arc06-reliable-contracts/arc-plan.md) | Reliable existing renderer, packaging and developer contracts | Recorded audit dispositions, adopted repair scope and license decision; upstream generator fixes where required | Proposed from Arc 05; no implementation assignment |
+| [arc07-first-reactive-ui](arc07-first-reactive-ui/arc-plan.md) | Small reactive kernel composed with owned browser mounting, bindings, events and disposal | Reliable package baseline, adopted cell/dynamic-site/scheduler/owner contracts, actual browser harness | Proposed; first useful interactive increment, not a signal-only library |
+| [arc08-stateful-applications](arc08-stateful-applications/arc-plan.md) | Conditional/keyed identity, forms/properties/events and async lifetimes | Accepted Arc 07 ownership/flush semantics and concrete consumer feedback | Proposed; real-browser identity, focus and stale-work tests required |
+| [arc09-server-composition-devex](arc09-server-composition-devex/arc-plan.md) | Minimal SSR/client composition and coherent consumer workflow | Arcs 06–08 contracts, explicit mount/hydration decision and Project 07 feedback | Proposed; htmx remains separate and Project 07 owns chapter/demo |
 
 Arc 02 may need Arc 03's local toolchain to verify an integration candidate. If
 so, detail the shared prerequisite and adjust the execution order openly;
@@ -119,6 +123,12 @@ been issued. Operator scope/decision authority remains with Duncan.
   findings before fixes. Htmx library work remains separate; Project 07 owns
   the book/demo/feedback deliverables and its active untracked records remain
   protected from this chat's mutations.
+
+- 2026-12-16 v1.6: Recorded the full Arc 04 diagnosis before repairs and Arc 05
+  historical/primary-source assessment plus isolated native-cell interoperability
+  experiment. Proposed Arcs 06–09 as future work with open ledgers, no issued
+  implementation prompts. Current source remains e47f09e. License intent,
+  upstream generator corrections and reactive API adoption remain explicit gates.
 
 ## Arc 02 findings carried forward
 

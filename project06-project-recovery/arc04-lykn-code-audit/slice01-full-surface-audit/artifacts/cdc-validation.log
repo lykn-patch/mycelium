@@ -1,0 +1,45 @@
+CDC reproduction at e47f09e; 2026-12-16. CC released generated-output ownership before these checks.
+Command: bin/lykn compile CC renderer-probe.lykn -o target/arc04-cdc/renderer-probe.js
+compile exit=0
+{"publicVersion":"0.1.1"}
+{"label":"empty-element","value":"<div></div>"}
+{"label":"top-null","value":""}
+{"label":"top-undefined","value":""}
+{"label":"empty-array","value":""}
+{"label":"false-node","error":"Error","message":"invalid node type: boolean"}
+{"label":"true-child","error":"Error","message":"invalid node type: boolean"}
+{"label":"object-child","error":"Error","message":"invalid node type: object"}
+{"label":"bad-tag","error":"Error","message":"invalid tag name: \"div><script\""}
+{"label":"bad-attr","error":"Error","message":"invalid attribute name: \"x\" onload\""}
+{"label":"bad-attr-object","error":"Error","message":"invalid attribute value for \"class\": expected string, number, boolean, or null"}
+{"label":"zero-empty-attrs","value":"<div value=\"0\" title=\"\"></div>"}
+{"label":"false-null-undefined-attrs","value":"<input>"}
+{"label":"text-escapes","value":"<p>&lt;&amp;&gt;\"'</p>"}
+{"label":"attribute-escapes","value":"<a title=\"&lt;&amp;&gt;&quot;&#39;\"></a>"}
+{"label":"lower-void-child","error":"Error","message":"void element `br` cannot have children"}
+{"label":"upper-void-empty","value":"<BR></BR>"}
+{"label":"upper-void-child","value":"<BR>lost</BR>"}
+{"label":"mixed-void-child","value":"<ImG src=\"/x\">lost</ImG>"}
+{"label":"void-null-child","error":"Error","message":"void element `br` cannot have children"}
+{"label":"element-sequence","value":"<ul><li>a</li><li>b</li></ul>"}
+{"label":"text-sequence","value":"<p><alpha>beta</alpha></p>"}
+{"label":"nested-sequence","value":"<ul><li>a</li></ul>"}
+{"label":"leading-null-sequence","value":"<p>alphabeta</p>"}
+{"label":"bad-numeric-tag","value":"123text"}
+{"label":"lykn-keywords","value":"<input dataId=\"x\" ariaLabel=\"name\">"}
+{"label":"explicit-dashed-keys","value":"<input data-id=\"x\" aria-label=\"name\">"}
+{"label":"script-text","value":"<script>if (a &lt; b) x = '&amp;';</script>"}
+{"label":"style-text","value":"<style>p &gt; a { color: red; }</style>"}
+{"label":"plaintext","value":"<div><plaintext>&lt;&amp;&gt;</plaintext><span>after</span></div>"}
+{"label":"url-value","value":"<a href=\"javascript:alert(1)\">click</a>"}
+{"label":"event-value","value":"<button onclick=\"alert(1)\">click</button>"}
+{"label":"textarea-leading-newline","value":"<textarea>\nfirst</textarea>"}
+{"label":"trailing-newline-tag","error":"Error","message":"invalid tag name: \"div\n\""}
+{"label":"nan-node","value":"<span>NaN</span>"}
+{"label":"infinity-attr","value":"<div value=\"Infinity\"></div>"}
+{"label":"date-attrs","value":"<div></div>"}
+{"label":"frozen-input","value":"<div title=\"x\"><span>ok</span></div>"}
+run exit=0
+packages/mycl-html/tests/escape_test.lykn: not formatted
+1 file(s) not formatted
+fmt-check exit=1

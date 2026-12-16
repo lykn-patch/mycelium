@@ -1,0 +1,35 @@
+import {assert, assertEquals, assertNotEquals, assertStrictEquals, assertExists, assertThrows, assertRejects, assertMatch, assertStringIncludes, assertArrayIncludes, assertObjectMatch} from "jsr:@std/assert";
+import {html} from "@lykn/mycl-html/render.js";
+Deno.test("empty element", () => assertEquals(html(["div"]), "<div></div>"));
+Deno.test("children only", () => assertEquals(html(["p", "Hello, ", "world."]), "<p>Hello, world.</p>"));
+Deno.test("attrs and children", () => assertEquals(html(["a", { href: "/about" }, "About"]), "<a href=\"/about\">About</a>"));
+Deno.test("nested elements", () => assertEquals(html(["ul", ["li", "one"], ["li", "two"]]), "<ul><li>one</li><li>two</li></ul>"));
+Deno.test("nil children dropped", () => assertEquals(html(["p", "before", null, "after"]), "<p>beforeafter</p>"));
+Deno.test("undefined children dropped", () => assertEquals(html(["p", "a", undefined, "b"]), "<p>ab</p>"));
+Deno.test("boolean attr true renders bare name", () => assertEquals(html(["input", { type: "checkbox", checked: true }]), "<input type=\"checkbox\" checked>"));
+Deno.test("boolean attr false omits attribute", () => assertEquals(html(["input", { type: "checkbox", checked: false }]), "<input type=\"checkbox\">"));
+Deno.test("null attr value omits attribute", () => assertEquals(html(["input", { type: "text", value: null }]), "<input type=\"text\">"));
+Deno.test("number as text child", () => assertEquals(html(["span", 42]), "<span>42</span>"));
+Deno.test("number zero as text child", () => assertEquals(html(["span", 0]), "<span>0</span>"));
+Deno.test("number attribute value", () => assertEquals(html(["input", { type: "range", min: 0, max: 100 }]), "<input type=\"range\" min=\"0\" max=\"100\">"));
+Deno.test("text content escaping: XSS prevention", () => assertEquals(html(["p", "<script>alert('xss')</script>"]), "<p>&lt;script&gt;alert('xss')&lt;/script&gt;</p>"));
+Deno.test("ampersand in text", () => assertEquals(html(["p", "Tom & Jerry"]), "<p>Tom &amp; Jerry</p>"));
+Deno.test("attribute value escaping", () => assertEquals(html(["a", { href: "?q=<script>" }, "x"]), "<a href=\"?q=&lt;script&gt;\">x</a>"));
+Deno.test("invalid tag name throws", () => assertThrows(() => html(["div><script", "x"]), Error));
+Deno.test("invalid tag name starting with number throws", () => assertThrows(() => html(["1div"]), Error));
+Deno.test("invalid attribute name throws", () => {
+  const badAttrs = Object.fromEntries([["on>click", "bad"]]);
+  assertThrows(() => html(["div", badAttrs]), Error);
+});
+Deno.test("invalid attribute value type throws", () => assertThrows(() => html(["div", { class: [1, 2, 3] }]), Error));
+Deno.test("deeply nested structure (5 levels)", () => assertEquals(html(["div", ["section", ["article", ["div", ["p", "deep"]]]]]), "<div><section><article><div><p>deep</p></div></article></section></div>"));
+Deno.test("element with empty attrs", () => assertEquals(html(["div", {}]), "<div></div>"));
+Deno.test("element with single attr", () => assertEquals(html(["div", { id: "main" }]), "<div id=\"main\"></div>"));
+Deno.test("element with many attrs", () => assertEquals(html(["div", { id: "main", class: "container", role: "main" }]), "<div id=\"main\" class=\"container\" role=\"main\"></div>"));
+Deno.test("flat sequence of children", () => {
+  const items = [["li", "one"], ["li", "two"], ["li", "three"]];
+  assertEquals(html(["ul", items]), "<ul><li>one</li><li>two</li><li>three</li></ul>");
+});
+Deno.test("mixed text and element children", () => assertEquals(html(["p", "Visit ", ["a", { href: "/" }, "home"], " page."]), "<p>Visit <a href=\"/\">home</a> page.</p>"));
+Deno.test("element with only attrs and no children", () => assertEquals(html(["div", { class: "empty" }]), "<div class=\"empty\"></div>"));
+Deno.test("multiple special characters in text", () => assertEquals(html(["p", "1 < 2 & 3 > 0"]), "<p>1 &lt; 2 &amp; 3 &gt; 0</p>"));

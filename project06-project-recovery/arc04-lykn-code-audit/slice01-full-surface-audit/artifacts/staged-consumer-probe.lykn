@@ -1,0 +1,7 @@
+(import "file:///Users/oubiwann/lab/lykn/mycelium/target/lykn/dist/mycl-html/mod.js"
+  (html VERSION))
+(import "file:///Users/oubiwann/lab/lykn/mycelium/target/lykn/dist/mycl/mod.js"
+  ((alias VERSION umbrella-version)))
+(console:log (JSON:stringify
+  (obj :html-version VERSION :umbrella-version umbrella-version
+    :rendered (html #a(:p "stage < & >")))))

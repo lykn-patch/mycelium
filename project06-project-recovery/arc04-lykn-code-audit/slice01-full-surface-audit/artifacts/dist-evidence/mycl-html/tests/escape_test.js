@@ -1,0 +1,13 @@
+import {assert, assertEquals, assertNotEquals, assertStrictEquals, assertExists, assertThrows, assertRejects, assertMatch, assertStringIncludes, assertArrayIncludes, assertObjectMatch} from "jsr:@std/assert";
+import {escapeText, escapeAttr} from "@lykn/mycl-html/escape.js";
+Deno.test("escape-text: ampersand", () => assertEquals(escapeText("Tom & Jerry"), "Tom &amp; Jerry"));
+Deno.test("escape-text: less-than", () => assertEquals(escapeText("a < b"), "a &lt; b"));
+Deno.test("escape-text: greater-than", () => assertEquals(escapeText("a > b"), "a &gt; b"));
+Deno.test("escape-text: all characters", () => assertEquals(escapeText("<b>Tom & Jerry</b>"), "&lt;b&gt;Tom &amp; Jerry&lt;/b&gt;"));
+Deno.test("escape-text: no escaping needed", () => assertEquals(escapeText("hello world"), "hello world"));
+Deno.test("escape-text: empty string", () => assertEquals(escapeText(""), ""));
+Deno.test("escape-attr: ampersand", () => assertEquals(escapeAttr("a&b"), "a&amp;b"));
+Deno.test("escape-attr: double quote", () => assertEquals(escapeAttr("say \"hi\""), "say &quot;hi&quot;"));
+Deno.test("escape-attr: single quote", () => assertEquals(escapeAttr("it's"), "it&#39;s"));
+Deno.test("escape-attr: angle brackets", () => assertEquals(escapeAttr("<script>"), "&lt;script&gt;"));
+Deno.test("escape-attr: all characters", () => assertEquals(escapeAttr("<a href=\"x's&y\">"), "&lt;a href=&quot;x&#39;s&amp;y&quot;&gt;"));

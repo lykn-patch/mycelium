@@ -1,0 +1,115 @@
+set -eu; \
+	source=$(cd "../lang/.worktrees/0.6.x" && pwd -P); \
+	test "$(git -C "$source" rev-parse HEAD)" = "c12e0da7373079be16b7f06a6cf45687a486242c" || { echo "Expected Lykn source c12e0da7373079be16b7f06a6cf45687a486242c in $source" >&2; exit 1; }; \
+	test -z "$(git -C "$source" status --porcelain --untracked-files=no)" || { echo "Lykn source has tracked changes; use a clean pinned checkout" >&2; exit 1; }; \
+	(cd "$source" && "/Users/oubiwann/.cargo/bin/cargo" build --locked --release --bin lykn --target-dir "/Users/oubiwann/lab/lykn/mycelium/target/toolchain/cargo"); \
+	test "$("/Users/oubiwann/lab/lykn/mycelium/target/toolchain/cargo/release/lykn" --version)" = "lykn 0.6.0"; \
+	mkdir -p bin target/toolchain/testing; \
+	cp "/Users/oubiwann/lab/lykn/mycelium/target/toolchain/cargo/release/lykn" bin/lykn; \
+	for file in deno.json mod.lykn macros.js helpers.js; do cp "$source/packages/testing/$file" "target/toolchain/testing/$file"; done; \
+	printf '%s\n' "c12e0da7373079be16b7f06a6cf45687a486242c" > bin/lykn-revision; \
+	printf '%s\n' "c12e0da7373079be16b7f06a6cf45687a486242c" > target/toolchain/testing/.lykn-revision; \
+	echo "Built local Lykn 0.6.0 from c12e0da7373079be16b7f06a6cf45687a486242c"
+set -eu; \
+	command -v "/private/tmp/lykn-p09-s01-tools.ehSZ5Z/deno" >/dev/null || { echo "Deno is missing; set DENO in Makefile.local" >&2; exit 1; }; \
+	test -x "/Users/oubiwann/lab/lykn/mycelium/bin/lykn" || { echo "Local Lykn is missing; run make bootstrap" >&2; exit 1; }; \
+	test "$("/Users/oubiwann/lab/lykn/mycelium/bin/lykn" --version)" = "lykn 0.6.0" || { echo "Expected Lykn 0.6.0; run make bootstrap" >&2; exit 1; }; \
+	test "$(cat bin/lykn-revision 2>/dev/null)" = "c12e0da7373079be16b7f06a6cf45687a486242c" || { echo "Local CLI revision mismatch; run make bootstrap" >&2; exit 1; }; \
+	test "$(cat target/toolchain/testing/.lykn-revision 2>/dev/null)" = "c12e0da7373079be16b7f06a6cf45687a486242c" || { echo "Local macro revision mismatch; run make bootstrap" >&2; exit 1; }; \
+	test -f target/toolchain/testing/mod.lykn; \
+	test -f target/toolchain/testing/macros.js
+"/Users/oubiwann/lab/lykn/mycelium/bin/lykn" build
+echo "\033[1;34mStaging packages for publishing...\033[0m"
+"/Users/oubiwann/lab/lykn/mycelium/bin/lykn" dist
+echo "\033[1;32m✓ Dist staging complete\033[0m"
+echo "\033[1;36m→ Contents:\033[0m"
+set -eu; for pkg in mycl mycl-html; do \
+		count=$(find target/lykn/dist/$pkg -name '*.js' | wc -l | tr -d ' '); \
+		size=$(cat target/lykn/dist/$pkg/*.js | wc -c | tr -d ' '); \
+		echo "  @lykn/$pkg: $count file(s), $size bytes"; \
+	done
+"/Users/oubiwann/lab/lykn/mycelium/bin/lykn" test packages/mycl-html/tests/escape_test.lykn packages/mycl-html/tests/void_elements_test.lykn packages/mycl-html/tests/render_test.lykn
+echo "\033[1;32m✓ All tests passed\033[0m"
+echo "\033[1;34mRunning mycl-html tests...\033[0m"
+"/Users/oubiwann/lab/lykn/mycelium/bin/lykn" test packages/mycl-html/tests/
+echo "\033[1;32m✓ mycl-html tests passed\033[0m"
+"/Users/oubiwann/lab/lykn/mycelium/bin/lykn" lint packages/
+"/Users/oubiwann/lab/lykn/mycelium/bin/lykn" check packages/mycl/mod.lykn packages/mycl-html/void-elements.lykn packages/mycl-html/render.lykn packages/mycl-html/mod.lykn packages/mycl-html/escape.lykn packages/mycl-html/tests/escape_test.lykn packages/mycl-html/tests/void_elements_test.lykn packages/mycl-html/tests/render_test.lykn
+"/Users/oubiwann/lab/lykn/mycelium/bin/lykn" fmt -w packages/mycl/mod.lykn packages/mycl-html/void-elements.lykn packages/mycl-html/render.lykn packages/mycl-html/mod.lykn packages/mycl-html/escape.lykn packages/mycl-html/tests/escape_test.lykn packages/mycl-html/tests/void_elements_test.lykn packages/mycl-html/tests/render_test.lykn
+echo ""
+echo "\033[1;32m✓ All checks passed (semantics + source lint + build + test)\033[0m"
+echo ""
+echo "\033[1;34mCleaning target/lykn/ application output...\033[0m"
+rm -rf target/lykn/
+echo "\033[1;32m✓ Clean complete\033[0m"
+echo "\033[1;34mPublishing to JSR...\033[0m"
+"/Users/oubiwann/lab/lykn/mycelium/bin/lykn" publish --jsr
+echo "\033[1;32m✓ Published to JSR\033[0m"
+echo "\033[1;34mPublishing to npm...\033[0m"
+"/Users/oubiwann/lab/lykn/mycelium/bin/lykn" publish --npm
+echo "\033[1;32m✓ Published to npm\033[0m"
+make: Nothing to be done for `publish-jsr'.
+make: Nothing to be done for `publish-npm'.
+echo "\033[1;34mDry run (JSR)...\033[0m"
+"/Users/oubiwann/lab/lykn/mycelium/bin/lykn" publish --jsr --dry-run
+echo ""
+echo "\033[1;34mDry run (npm)...\033[0m"
+"/Users/oubiwann/lab/lykn/mycelium/bin/lykn" publish --npm --dry-run
+echo ""
+echo "\033[1;32m✓ Dry run complete\033[0m"
+echo "\033[1;34mConfiguring git remotes...\033[0m"
+for remote in github codeberg; do \
+		case $remote in \
+			github)   url="git@github.com:oxur/mycelium.git"   ;; \
+			codeberg) url="ssh://git@codeberg.org/oxur/mycelium.git" ;; \
+		esac; \
+		if git remote get-url $remote >/dev/null 2>&1; then \
+			echo "  \033[1;33m⊙\033[0m $remote already exists ($url)"; \
+		else \
+			git remote add $remote $url; \
+			echo "  \033[1;32m✓\033[0m Added $remote → $url"; \
+		fi; \
+	done
+echo "\033[1;32m✓ Remotes configured\033[0m"
+echo "\033[1;34mPushing changes...\033[0m"
+for remote in github codeberg; do \
+		echo "\033[1;36m• $remote:\033[0m"; \
+		git push $remote main && git push $remote --tags; \
+		echo "\033[1;32m✓ Pushed\033[0m"; \
+	done
+if [ -z "" ] || [ -z "" ]; then \
+		echo "\033[1;31mError: PKG and VER variables required\033[0m"; \
+		echo "Usage: make tag PKG=mycl VER=0.0.1"; \
+		echo "       make tag PKG=mycl-html VER=0.1.0"; \
+		exit 1; \
+	fi
+echo "\033[1;34mTagging -v...\033[0m"
+git tag "-v"
+echo "\033[1;32m✓ Tagged -v\033[0m"
+echo "\033[1;36m→ Run 'make push' to push the tag\033[0m"
+echo ""
+echo "\033[1;36m╔══════════════════════════════════════════════════════════╗\033[0m"
+echo "\033[1;36m║\033[0m  \033[1;34mBuild Information\033[0m                                       \033[1;36m║\033[0m"
+echo "\033[1;36m╚══════════════════════════════════════════════════════════╝\033[0m"
+echo ""
+echo "\033[1;32mProject:\033[0m"
+echo "  Name:           Mycelium"
+echo "  Build Time:     2026-12-16T18:46:31Z"
+echo ""
+echo "\033[1;32mPackages:\033[0m"
+for pkg in mycl mycl-html; do \
+		ver=$(grep '"version"' packages/$pkg/deno.json | head -1 | sed 's/.*: *"\(.*\)".*/\1/'); \
+		echo "  @lykn/$pkg      v$ver"; \
+	done
+echo ""
+echo "\033[1;32mGit:\033[0m"
+echo "  Branch:         main"
+echo "  Commit:         e47f09e"
+echo ""
+echo "\033[1;32mTools:\033[0m"
+echo "  lykn:           $("/Users/oubiwann/lab/lykn/mycelium/bin/lykn" --version 2>/dev/null || echo 'not found')"
+echo "  Lykn source:    c12e0da7373079be16b7f06a6cf45687a486242c"
+echo "  Deno:           $("/private/tmp/lykn-p09-s01-tools.ehSZ5Z/deno" --version 2>/dev/null | head -1 || echo 'not found')"
+echo ""
+make: Nothing to be done for `check-tools'.
+echo "c12e0da7373079be16b7f06a6cf45687a486242c"

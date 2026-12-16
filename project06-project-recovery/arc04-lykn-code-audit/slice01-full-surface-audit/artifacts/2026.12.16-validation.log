@@ -1,0 +1,353 @@
+Mycelium Arc 04 CC audit. User/host date 2026-12-16 CST, no discrepancy.
+Source main e47f09e12cfde87594ed41c98645cc7bd3d8248a; initial git status --short empty.
+Planning intake 9dd97c4a5ec6ee7668a02826f83195093236b828.
+Lykn guidance main 7f7da5ab0884b7a981252e0665e2bc699c5973d7; pinned source c12e0da7373079be16b7f06a6cf45687a486242c; both owner statuses clean.
+CLI ./bin/lykn --version: lykn 0.6.0, exit 0.
+CLI SHA256 0330f462df5f6cd4a367f386ef3d619158bb2521e019361489291a449571ffe0.
+Host Makefile.local non-secret paths: CARGO /Users/oubiwann/.cargo/bin/cargo; DENO /private/tmp/lykn-p09-s01-tools.ehSZ5Z/deno.
+Initial inventory git ls-files: 22 tracked text files; wc -l total 1072; 8 Lykn files (5 runtime, 3 tests).
+Reading attempts: initial combined skill read output truncated; recovered framework 280-587, project README/code-auditing entry/01 fully and guides02-05 fully. Initial incorrect skills/lykn/docs/guides glob exited 1; located owning docs/guides and read all 20 files in full contiguous explicit sed ranges. Skill first combined read truncated; recovered 1-400,401-770. No omitted required content remains.
+Caches copied from existing ignored toolchain/cache into target/arc04-audit/cache; originals untouched. All subsequent project commands scope DENO_DIR/XDG_CACHE_HOME there.
+packages/mycl/mod.lykn: ok (1 top-level expressions)
+packages/mycl-html/void-elements.lykn: ok (2 top-level expressions)
+packages/mycl-html/render.lykn: ok (10 top-level expressions)
+packages/mycl-html/mod.lykn: ok (2 top-level expressions)
+packages/mycl-html/escape.lykn: ok (2 top-level expressions)
+packages/mycl-html/tests/escape_test.lykn: ok (13 top-level expressions)
+packages/mycl-html/tests/void_elements_test.lykn: ok (8 top-level expressions)
+packages/mycl-html/tests/render_test.lykn: ok (29 top-level expressions)
+✓ no lint findings (8 file(s))
+@lykn/mycl built in target/lykn/build/mycl/
+@lykn/mycl-html built in target/lykn/build/mycl-html/
+  packages/mycl-html/tests/escape_test.lykn -> target/lykn/test/packages/mycl-html/tests/escape_test.js
+  packages/mycl-html/tests/render_test.lykn -> target/lykn/test/packages/mycl-html/tests/render_test.js
+  packages/mycl-html/tests/void_elements_test.lykn -> target/lykn/test/packages/mycl-html/tests/void_elements_test.js
+Compiled 3 .lykn test file(s) to target/lykn/test.
+running 11 tests from ./target/lykn/test/packages/mycl-html/tests/escape_test.js
+escape-text: ampersand ... ok (312µs)
+escape-text: less-than ... ok (49µs)
+escape-text: greater-than ... ok (28µs)
+escape-text: all characters ... ok (50µs)
+escape-text: no escaping needed ... ok (28µs)
+escape-text: empty string ... ok (29µs)
+escape-attr: ampersand ... ok (50µs)
+escape-attr: double quote ... ok (17µs)
+escape-attr: single quote ... ok (35µs)
+escape-attr: angle brackets ... ok (27µs)
+escape-attr: all characters ... ok (24µs)
+running 27 tests from ./target/lykn/test/packages/mycl-html/tests/render_test.js
+empty element ... ok (400µs)
+children only ... ok (62µs)
+attrs and children ... ok (106µs)
+nested elements ... ok (25µs)
+nil children dropped ... ok (30µs)
+undefined children dropped ... ok (22µs)
+boolean attr true renders bare name ... ok (29µs)
+boolean attr false omits attribute ... ok (23µs)
+null attr value omits attribute ... ok (38µs)
+number as text child ... ok (24µs)
+number zero as text child ... ok (16µs)
+number attribute value ... ok (41µs)
+text content escaping: XSS prevention ... ok (40µs)
+ampersand in text ... ok (18µs)
+attribute value escaping ... ok (40µs)
+invalid tag name throws ... ok (247µs)
+invalid tag name starting with number throws ... ok (40µs)
+invalid attribute name throws ... ok (100µs)
+invalid attribute value type throws ... ok (49µs)
+deeply nested structure (5 levels) ... ok (21µs)
+element with empty attrs ... ok (23µs)
+element with single attr ... ok (25µs)
+element with many attrs ... ok (33µs)
+flat sequence of children ... ok (24µs)
+mixed text and element children ... ok (24µs)
+element with only attrs and no children ... ok (19µs)
+multiple special characters in text ... ok (14µs)
+running 5 tests from ./target/lykn/test/packages/mycl-html/tests/void_elements_test.js
+is-void-element: recognizes all 13 void elements ... ok (216µs)
+is-void-element: returns false for non-void elements ... ok (29µs)
+void element renders without closing tag ... ok (223µs)
+void element with attrs ... ok (103µs)
+void element with children throws ... ok (260µs)
+
+ok | 43 passed | 0 failed (52ms)
+
+\033[1;32m✓ All tests passed\033[0m
+
+\033[1;32m✓ All checks passed (semantics + source lint + build + test)\033[0m
+
+
+make check EXIT 0
+@lykn/mycl built in target/lykn/build/mycl/
+@lykn/mycl-html built in target/lykn/build/mycl-html/
+\033[1;34mStaging packages for publishing...\033[0m
+@lykn/mycl staged in target/lykn/dist/mycl/
+@lykn/mycl-html staged in target/lykn/dist/mycl-html/
+\033[1;32m✓ Dist staging complete\033[0m
+\033[1;36m→ Contents:\033[0m
+  @lykn/mycl: 1 file(s), 43 bytes
+  @lykn/mycl-html: 7 file(s), 5903 bytes
+
+make dist EXIT 0
+
+renderer-probe compile EXIT 0
+{"publicVersion":"0.1.1"}
+{"label":"empty-element","value":"<div></div>"}
+{"label":"top-null","value":""}
+{"label":"top-undefined","value":""}
+{"label":"empty-array","value":""}
+{"label":"false-node","error":"Error","message":"invalid node type: boolean"}
+{"label":"true-child","error":"Error","message":"invalid node type: boolean"}
+{"label":"object-child","error":"Error","message":"invalid node type: object"}
+{"label":"bad-tag","error":"Error","message":"invalid tag name: \"div><script\""}
+{"label":"bad-attr","error":"Error","message":"invalid attribute name: \"x\" onload\""}
+{"label":"bad-attr-object","error":"Error","message":"invalid attribute value for \"class\": expected string, number, boolean, or null"}
+{"label":"zero-empty-attrs","value":"<div value=\"0\" title=\"\"></div>"}
+{"label":"false-null-undefined-attrs","value":"<input>"}
+{"label":"text-escapes","value":"<p>&lt;&amp;&gt;\"'</p>"}
+{"label":"attribute-escapes","value":"<a title=\"&lt;&amp;&gt;&quot;&#39;\"></a>"}
+{"label":"lower-void-child","error":"Error","message":"void element `br` cannot have children"}
+{"label":"upper-void-empty","value":"<BR></BR>"}
+{"label":"upper-void-child","value":"<BR>lost</BR>"}
+{"label":"mixed-void-child","value":"<ImG src=\"/x\">lost</ImG>"}
+{"label":"void-null-child","error":"Error","message":"void element `br` cannot have children"}
+{"label":"element-sequence","value":"<ul><li>a</li><li>b</li></ul>"}
+{"label":"text-sequence","value":"<p><alpha>beta</alpha></p>"}
+{"label":"nested-sequence","value":"<ul><li>a</li></ul>"}
+{"label":"leading-null-sequence","value":"<p>alphabeta</p>"}
+{"label":"bad-numeric-tag","value":"123text"}
+{"label":"lykn-keywords","value":"<input dataId=\"x\" ariaLabel=\"name\">"}
+{"label":"explicit-dashed-keys","value":"<input data-id=\"x\" aria-label=\"name\">"}
+{"label":"script-text","value":"<script>if (a &lt; b) x = '&amp;';</script>"}
+{"label":"style-text","value":"<style>p &gt; a { color: red; }</style>"}
+{"label":"plaintext","value":"<div><plaintext>&lt;&amp;&gt;</plaintext><span>after</span></div>"}
+{"label":"url-value","value":"<a href=\"javascript:alert(1)\">click</a>"}
+{"label":"event-value","value":"<button onclick=\"alert(1)\">click</button>"}
+{"label":"textarea-leading-newline","value":"<textarea>\nfirst</textarea>"}
+{"label":"trailing-newline-tag","error":"Error","message":"invalid tag name: \"div\n\""}
+{"label":"nan-node","value":"<span>NaN</span>"}
+{"label":"infinity-attr","value":"<div value=\"Infinity\"></div>"}
+{"label":"date-attrs","value":"<div></div>"}
+{"label":"frozen-input","value":"<div title=\"x\"><span>ok</span></div>"}
+
+renderer-probe run EXIT 0
+
+make -n explicit-all-targets EXIT 0 (tag variables intentionally absent; -n only)
+@lykn/mycl staged in target/lykn/dist/mycl/
+@lykn/mycl-html staged in target/lykn/dist/mycl-html/
+Publishing to JSR...
+Publishing a workspace...
+Warning Publishing a library with slow types is not recommended. This may lead to poor type checking performance for users of your package, may affect the quality of automatic documentation generation, and your package will not be shipped with a .d.ts file for Node.js users.
+Simulating publish of @lykn/mycl@0.0.2 with files:
+   file:///Users/oubiwann/lab/lykn/mycelium/target/lykn/dist/mycl/.build-stamp (10B)
+   file:///Users/oubiwann/lab/lykn/mycelium/target/lykn/dist/mycl/LICENSE (1.04KB)
+   file:///Users/oubiwann/lab/lykn/mycelium/target/lykn/dist/mycl/README.md (2.49KB)
+   file:///Users/oubiwann/lab/lykn/mycelium/target/lykn/dist/mycl/deno.json (163B)
+   file:///Users/oubiwann/lab/lykn/mycelium/target/lykn/dist/mycl/mod.d.ts (26B)
+   file:///Users/oubiwann/lab/lykn/mycelium/target/lykn/dist/mycl/mod.js (43B)
+   file:///Users/oubiwann/lab/lykn/mycelium/target/lykn/dist/mycl/package.json (510B)
+Simulating publish of @lykn/mycl-html@0.1.1 with files:
+   file:///Users/oubiwann/lab/lykn/mycelium/target/lykn/dist/mycl-html/.build-stamp (10B)
+   file:///Users/oubiwann/lab/lykn/mycelium/target/lykn/dist/mycl-html/LICENSE (1.04KB)
+   file:///Users/oubiwann/lab/lykn/mycelium/target/lykn/dist/mycl-html/README.md (2.49KB)
+   file:///Users/oubiwann/lab/lykn/mycelium/target/lykn/dist/mycl-html/deno.json (168B)
+   file:///Users/oubiwann/lab/lykn/mycelium/target/lykn/dist/mycl-html/escape.d.ts (29B)
+   file:///Users/oubiwann/lab/lykn/mycelium/target/lykn/dist/mycl-html/escape.js (1023B)
+   file:///Users/oubiwann/lab/lykn/mycelium/target/lykn/dist/mycl-html/mod.d.ts (26B)
+   file:///Users/oubiwann/lab/lykn/mycelium/target/lykn/dist/mycl-html/mod.js (77B)
+   file:///Users/oubiwann/lab/lykn/mycelium/target/lykn/dist/mycl-html/package.json (515B)
+   file:///Users/oubiwann/lab/lykn/mycelium/target/lykn/dist/mycl-html/render.d.ts (29B)
+   file:///Users/oubiwann/lab/lykn/mycelium/target/lykn/dist/mycl-html/render.js (4.11KB)
+   file:///Users/oubiwann/lab/lykn/mycelium/target/lykn/dist/mycl-html/tests/escape_test.d.ts (34B)
+   file:///Users/oubiwann/lab/lykn/mycelium/target/lykn/dist/mycl-html/tests/escape_test.js (1.38KB)
+   file:///Users/oubiwann/lab/lykn/mycelium/target/lykn/dist/mycl-html/tests/render_test.d.ts (34B)
+   file:///Users/oubiwann/lab/lykn/mycelium/target/lykn/dist/mycl-html/tests/render_test.js (3.81KB)
+   file:///Users/oubiwann/lab/lykn/mycelium/target/lykn/dist/mycl-html/tests/void_elements_test.d.ts (41B)
+   file:///Users/oubiwann/lab/lykn/mycelium/target/lykn/dist/mycl-html/tests/void_elements_test.js (1.55KB)
+   file:///Users/oubiwann/lab/lykn/mycelium/target/lykn/dist/mycl-html/void-elements.d.ts (36B)
+   file:///Users/oubiwann/lab/lykn/mycelium/target/lykn/dist/mycl-html/void-elements.js (598B)
+Success Dry run complete
+Done.
+
+lykn publish --jsr --dry-run EXIT 0
+@lykn/mycl staged in target/lykn/dist/mycl/
+@lykn/mycl-html staged in target/lykn/dist/mycl-html/
+npm dry run -- checking target/lykn/dist/mycl...
+npm notice
+npm notice 📦  @lykn/mycl@0.0.2
+npm notice Tarball Contents
+npm notice 1.1kB LICENSE
+npm notice 2.6kB README.md
+npm notice 43B mod.js
+npm notice 510B package.json
+npm notice Tarball Details
+npm notice name: @lykn/mycl
+npm notice version: 0.0.2
+npm notice filename: lykn-mycl-0.0.2.tgz
+npm notice package size: 2.3 kB
+npm notice unpacked size: 4.2 kB
+npm notice shasum: 4da11d74675060ce2ad90b8bd4bb9dc1db54a931
+npm notice integrity: sha512-dvjGusgBfRJji[...]ZDOy/NtG0q70Q==
+npm notice total files: 4
+npm notice
+lykn-mycl-0.0.2.tgz
+npm dry run -- checking target/lykn/dist/mycl-html...
+npm notice
+npm notice 📦  @lykn/mycl-html@0.1.1
+npm notice Tarball Contents
+npm notice 1.1kB LICENSE
+npm notice 2.6kB README.md
+npm notice 1.0kB escape.js
+npm notice 77B mod.js
+npm notice 515B package.json
+npm notice 4.2kB render.js
+npm notice 598B void-elements.js
+npm notice Tarball Details
+npm notice name: @lykn/mycl-html
+npm notice version: 0.1.1
+npm notice filename: lykn-mycl-html-0.1.1.tgz
+npm notice package size: 3.8 kB
+npm notice unpacked size: 10.0 kB
+npm notice shasum: c3994a2cd043aec4e8666c5b6e94a89260408673
+npm notice integrity: sha512-08PjIBWSeCE3J[...]BVDXvDVWtbD8w==
+npm notice total files: 7
+npm notice
+lykn-mycl-html-0.1.1.tgz
+Done.
+
+lykn publish --npm --dry-run EXIT 0
+error: Import 'file:///Users/oubiwann/lab/lykn/mycelium/test' failed, not found.
+
+DIRECT lykn test (no selector) EXIT 1
+
+renderer-scale-probe compile EXIT 0
+{"attributes":128,"milliseconds":0.6078749999999999,"outputLength":1053}
+{"attributes":512,"milliseconds":0.6493330000000022,"outputLength":4509}
+{"attributes":2048,"milliseconds":3.202459000000001,"outputLength":19381}
+{"attributes":8192,"milliseconds":32.02529199999999,"outputLength":80821}
+{"depth":32,"length":356}
+{"depth":256,"length":2820}
+{"depth":1024,"length":11268}
+{"depth":4096,"error":"RangeError","message":"Maximum call stack size exceeded"}
+{"cycle":true,"error":"RangeError","message":"Maximum call stack size exceeded"}
+
+renderer-scale-probe run EXIT 0
+Deno is missing; set DENO in Makefile.local
+make: *** [check-tools] Error 1
+
+negative check-tools missing DENO EXIT 2
+\033[1;34mCleaning target/lykn/ application output...\033[0m
+\033[1;32m✓ Clean complete\033[0m
+@lykn/mycl built in target/lykn/build/mycl/
+@lykn/mycl-html built in target/lykn/build/mycl-html/
+\033[1;34mRunning mycl-html tests...\033[0m
+  packages/mycl-html/tests/escape_test.lykn -> target/lykn/test/packages/mycl-html/tests/escape_test.js
+  packages/mycl-html/tests/render_test.lykn -> target/lykn/test/packages/mycl-html/tests/render_test.js
+  packages/mycl-html/tests/void_elements_test.lykn -> target/lykn/test/packages/mycl-html/tests/void_elements_test.js
+Compiled 3 .lykn test file(s) to target/lykn/test.
+running 11 tests from ./target/lykn/test/packages/mycl-html/tests/escape_test.js
+escape-text: ampersand ... ok (379µs)
+escape-text: less-than ... ok (40µs)
+escape-text: greater-than ... ok (22µs)
+escape-text: all characters ... ok (20µs)
+escape-text: no escaping needed ... ok (29µs)
+escape-text: empty string ... ok (19µs)
+escape-attr: ampersand ... ok (31µs)
+escape-attr: double quote ... ok (18µs)
+escape-attr: single quote ... ok (22µs)
+escape-attr: angle brackets ... ok (19µs)
+escape-attr: all characters ... ok (16µs)
+running 27 tests from ./target/lykn/test/packages/mycl-html/tests/render_test.js
+empty element ... ok (453µs)
+children only ... ok (69µs)
+attrs and children ... ok (113µs)
+nested elements ... ok (31µs)
+nil children dropped ... ok (95µs)
+undefined children dropped ... ok (30µs)
+boolean attr true renders bare name ... ok (39µs)
+boolean attr false omits attribute ... ok (28µs)
+null attr value omits attribute ... ok (46µs)
+number as text child ... ok (30µs)
+number zero as text child ... ok (21µs)
+number attribute value ... ok (41µs)
+text content escaping: XSS prevention ... ok (24µs)
+ampersand in text ... ok (28µs)
+attribute value escaping ... ok (20µs)
+invalid tag name throws ... ok (533µs)
+invalid tag name starting with number throws ... ok (31µs)
+invalid attribute name throws ... ok (98µs)
+invalid attribute value type throws ... ok (45µs)
+deeply nested structure (5 levels) ... ok (18µs)
+element with empty attrs ... ok (19µs)
+element with single attr ... ok (19µs)
+element with many attrs ... ok (32µs)
+flat sequence of children ... ok (23µs)
+mixed text and element children ... ok (24µs)
+element with only attrs and no children ... ok (21µs)
+multiple special characters in text ... ok (24µs)
+running 5 tests from ./target/lykn/test/packages/mycl-html/tests/void_elements_test.js
+is-void-element: recognizes all 13 void elements ... ok (206µs)
+is-void-element: returns false for non-void elements ... ok (23µs)
+void element renders without closing tag ... ok (222µs)
+void element with attrs ... ok (112µs)
+void element with children throws ... ok (287µs)
+
+ok | 43 passed | 0 failed (57ms)
+
+\033[1;32m✓ mycl-html tests passed\033[0m
+\033[1;34mStaging packages for publishing...\033[0m
+@lykn/mycl staged in target/lykn/dist/mycl/
+@lykn/mycl-html staged in target/lykn/dist/mycl-html/
+\033[1;32m✓ Dist staging complete\033[0m
+\033[1;36m→ Contents:\033[0m
+  @lykn/mycl: 1 file(s), 43 bytes
+  @lykn/mycl-html: 7 file(s), 5903 bytes
+
+make clean test-html dist EXIT 0
+
+Additional direct inspection evidence (all exits 0 unless stated):
+- git ls-files -s and wc -l over all tracked source: 22 text files /1072 lines, 8 Lykn files /333 lines (5 runtime /122; 3 tests /211).
+- cmp of each staged testing/{deno.json,mod.lykn,macros.js,helpers.js} against pinned Lykn source: all identical; both revision markers equal c12e0da7373079be16b7f06a6cf45687a486242c.
+- deno --version: 2.9.6 stable aarch64-apple-darwin; V8 15.0.245.2-rusty, TypeScript 6.0.3.
+- npm --version: 11.16.0; actual /opt/homebrew/bin/npm used only through real Lykn publish dry-run. Generated package has no scripts. No registry install/authenticated upload attempted.
+- cat generated runtime files and all metadata plus rg --files --hidden target/lykn/dist: 28 generated package files plus workspace config (29 total). HTML stage has 20 files, umbrella 7, workspace 1? See captured dist-evidence tree for authoritative population; exact counts reconciled below.
+- build mycl-html/mod.d.ts contains only export const VERSION: string; render.d.ts has export function html(hiccup: unknown): string. Dist overwrites each with export * from its own .js; npm dry-run includes no .d.ts files.
+- make -n explicit named targets captured unchanged in make-recipes.txt. No bootstrap, format-write, tag, remotes or push recipe executed. The full checks/build/dist/clean/test-html recipes were executed as logged.
+- Missing DENO negative control uses actual make check-tools DENO=/nonexistent/mycelium-audit-deno, prints explicit missing-Deno diagnostic and exits 2; no fake executable or tool bypass.
+- rg source hunt covers every import/export/function, cell mutation, typeof/null check, catches/throws, fetch/await/Deno/Array/Object/Set use across complete packages/. Findings are grounded in full bodies, not only this query.
+- Source preservation observations: git diff --exit-code and git diff --cached --exit-code both 0; status --short empty; deno.lock SHA256 09a930324cdd75fd4d49c78f151ede814db8f094628e6eb8414e0737a4230a98.
+- git stash list retains 54425c81f3d24b3b3fe7af065e5ddd5755dd32c7. Planning status shows protected untracked project07-full-stack/; CC made no planning writes.
+
+staged-consumer-probe compile EXIT 0
+{"htmlVersion":"0.1.1","umbrellaVersion":"0.0.2","rendered":"<p>stage &lt; &amp; &gt;</p>"}
+
+staged-consumer-probe run EXIT 0
+Population correction: direct rg --files --hidden | wc -l counts are dist total 27; HTML 19; umbrella 7; workspace project.json 1. The earlier freehand generated-file-count note above was mistaken; these direct query results and dist-evidence are authoritative.
+packages/mycl-html/tests/escape_test.lykn: not formatted
+1 file(s) not formatted
+
+lykn fmt --check (all 8 files) EXIT 1
+
+Reproduction command catalogue (actual invocations; working directory /Users/oubiwann/lab/lykn/mycelium):
+Common check environment: DENO_DIR="$PWD/target/arc04-audit/cache/deno" XDG_CACHE_HOME="$PWD/target/arc04-audit/cache/xdg".
+Runtime/publish PATH prefix: /private/tmp/lykn-p09-s01-tools.ehSZ5Z (real Deno2.9.6). No additional permission grants, allow-dirty or skip flags supplied.
+1. make check
+2. make dist
+3. ./bin/lykn compile /private/tmp/mycelium-arc04-audit-e47f09e/renderer-probe.lykn -o target/arc04-audit/renderer-probe.js
+4. ./bin/lykn run --frozen --cached-only target/arc04-audit/renderer-probe.js
+5. make -n bootstrap build dist test test-html lint syntax format check clean publish publish-jsr publish-npm publish-dry-run remotes push tag info check-tools lykn-revision > make-recipes.txt (actual destination is return directory)
+6. ./bin/lykn publish --jsr --dry-run
+7. npm_config_cache="$PWD/target/arc04-audit/cache/npm" ./bin/lykn publish --npm --dry-run
+8. ./bin/lykn test (no selector; actual failure preserved)
+9. ./bin/lykn compile /private/tmp/mycelium-arc04-audit-e47f09e/renderer-scale-probe.lykn -o target/arc04-audit/renderer-scale-probe.js
+10. ./bin/lykn run --frozen --cached-only target/arc04-audit/renderer-scale-probe.js
+11. make check-tools DENO=/nonexistent/mycelium-audit-deno (negative control)
+12. make clean test-html dist
+13. ./bin/lykn compile /private/tmp/mycelium-arc04-audit-e47f09e/staged-consumer-probe.lykn -o target/arc04-audit/staged-consumer-probe.js
+14. ./bin/lykn run --frozen --cached-only target/arc04-audit/staged-consumer-probe.js
+15. ./bin/lykn fmt --check packages/mycl/mod.lykn packages/mycl-html/mod.lykn packages/mycl-html/render.lykn packages/mycl-html/escape.lykn packages/mycl-html/void-elements.lykn packages/mycl-html/tests/escape_test.lykn packages/mycl-html/tests/render_test.lykn packages/mycl-html/tests/void_elements_test.lykn
+Read-only CLI help commands: --version, run --help, test --help, publish --help, fmt --help; exits0.
+Actual query: rg -n '^[a-z][a-z-]*:' Makefile ->21targets. Named make -n call expands20targets; help fully read but omitted from that call. Public observe call count rg -c ->37. Final report counters reconciled to these direct queries.
+Generated snapshot captured after final clean test-html dist: dist-evidence/ has27files; build-declarations/ preserves mod/render declaration evidence. Runtime/import metadata unchanged by that clean rebuild; .build-stamp is generated bookkeeping, not source identity.
+Report authoring: one apply_patch failed before writes because a context row differed; corrected in a smaller patch. No source operation or validation was affected.
+Final preservation: source HEAD still e47f09e12cfde87594ed41c98645cc7bd3d8248a; source status/index diffs empty; both Lykn owner statuses empty; stash54425c81f3d24b3b3fe7af065e5ddd5755dd32c7 retained. CC never wrote planning. Generated-output lease released to CDC; no further generated checks by CC.

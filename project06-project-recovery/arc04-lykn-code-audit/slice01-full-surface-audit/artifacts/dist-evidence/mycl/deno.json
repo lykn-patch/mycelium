@@ -1,0 +1,12 @@
+{
+  "exports": "./mod.js",
+  "lint": {
+    "rules": {
+      "exclude": [
+        "no-slow-types"
+      ]
+    }
+  },
+  "name": "@lykn/mycl",
+  "version": "0.0.2"
+}

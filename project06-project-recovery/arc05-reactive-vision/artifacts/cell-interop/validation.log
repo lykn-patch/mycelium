@@ -1,0 +1,56 @@
+Cell interoperability probe; 2026-12-16; CDC self-check
+CLI source c12e0da7373079be16b7f06a6cf45687a486242c
+Initial semantic check from parent arc directory: exit 0, 26 expressions.
+lykn 0.6.0
+exit=0
+packages/probe/mod.lykn: ok (26 top-level expressions)
+exit=0
+✓ no lint findings (1 file(s))
+exit=0
+@mycelium-research/cell-interop built in target/lykn/build/cell-interop/
+exit=0
+error: Module not found "file:///Users/oubiwann/lab/lykn/mycelium/.worktrees/planning/project06-project-recovery/arc05-reactive-vision/artifacts/cell-interop/target/lykn/build/probe/mod.js".
+exit=1
+
+Correcting the run path to the CLI-reported package name cell-interop.
+Command: lykn run target/lykn/build/cell-interop/mod.js
+PASS express invokes library getter
+PASS one read observed
+PASS reset! invokes library setter
+PASS one write observed
+PASS swap! reads and writes the library cell
+PASS swap! adds one read
+PASS swap! adds one write
+PASS plain cell remains usable
+PASS plain cell does not invoke library getter
+PASS plain cell does not invoke library setter
+PASS eager Hiccup stores a snapshot
+PASS source cell changes after eager Hiccup
+13 assertions passed; no dependency graph or DOM tested
+exit=0
+
+Corrected the handwritten summary count from 13 to 12; assertion bodies unchanged.
+packages/probe/mod.lykn: ok (26 top-level expressions)
+check exit=0
+✓ no lint findings (1 file(s))
+lint exit=0
+@mycelium-research/cell-interop built in target/lykn/build/cell-interop/
+build exit=0
+PASS express invokes library getter
+PASS one read observed
+PASS reset! invokes library setter
+PASS one write observed
+PASS swap! reads and writes the library cell
+PASS swap! adds one read
+PASS swap! adds one write
+PASS plain cell remains usable
+PASS plain cell does not invoke library getter
+PASS plain cell does not invoke library setter
+PASS eager Hiccup stores a snapshot
+PASS source cell changes after eager Hiccup
+12 assertions passed; no dependency graph or DOM tested
+run exit=0
+0330f462df5f6cd4a367f386ef3d619158bb2521e019361489291a449571ffe0  /Users/oubiwann/lab/lykn/mycelium/bin/lykn
+deno 2.9.6 (stable, release, aarch64-apple-darwin)
+v8 15.0.245.2-rusty
+typescript 6.0.3

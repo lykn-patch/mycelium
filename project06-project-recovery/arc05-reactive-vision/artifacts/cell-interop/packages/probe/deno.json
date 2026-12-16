@@ -1,0 +1,6 @@
+{
+    "name": "@mycelium-research/cell-interop",
+    "version": "0.0.0",
+    "exports": "./mod.js",
+    "lykn": { "kind": "runtime" }
+}

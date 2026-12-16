@@ -1,0 +1,44 @@
+;; A compatibility probe, not a reactive runtime or proposed public API.
+(func assert-equal
+  :args (:any actual :any expected :string label)
+  :returns :void
+  :body
+  (if (not (Object:is actual expected))
+    (throw (new Error (template label ": expected " expected ", got " actual))))
+  (console:log (template "PASS " label)))
+
+(bind reads (cell 0))
+(bind writes (cell 0))
+(bind backing (cell 1))
+(bind observed (obj))
+(Object:defineProperty observed "value"
+  (obj :enumerable true
+    :get (fn ()
+      (swap! reads (fn (:number n) (+ n 1)))
+      (express backing))
+    :set (fn (:number next)
+      (swap! writes (fn (:number n) (+ n 1)))
+      (reset! backing next))))
+
+(assert-equal (express observed) 1 "express invokes library getter")
+(assert-equal (express reads) 1 "one read observed")
+(reset! observed 4)
+(assert-equal (express backing) 4 "reset! invokes library setter")
+(assert-equal (express writes) 1 "one write observed")
+(swap! observed (fn (:number n) (+ n 3)))
+(assert-equal (express backing) 7 "swap! reads and writes the library cell")
+(assert-equal (express reads) 2 "swap! adds one read")
+(assert-equal (express writes) 2 "swap! adds one write")
+
+(bind ordinary (cell 1))
+(reset! ordinary 4)
+(swap! ordinary (fn (:number n) (+ n 3)))
+(assert-equal (express ordinary) 7 "plain cell remains usable")
+(assert-equal (express reads) 2 "plain cell does not invoke library getter")
+(assert-equal (express writes) 2 "plain cell does not invoke library setter")
+
+(bind eager (array "p" (express observed)))
+(reset! observed 9)
+(assert-equal (get eager 1) 7 "eager Hiccup stores a snapshot")
+(assert-equal (express observed) 9 "source cell changes after eager Hiccup")
+(console:log "12 assertions passed; no dependency graph or DOM tested")
