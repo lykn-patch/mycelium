@@ -1,7 +1,7 @@
 ---
 project: project06-project-recovery
 status: active
-version: "1.4"
+version: "1.5"
 depends-on: []
 blocks: []
 related: [project01-framework-foundations, project02-canopy-conversion, project03-firebase-auth, project04-registry-smoke, project05-build-output-smoke]
@@ -24,7 +24,11 @@ This roadmap records all four requested outcomes. Duncan authorized Arc 02 on
 2026-12-16 after the migration: review all outstanding branches/stash, reconcile
 the smoke-test changes and integrate everything needing preservation into local
 main. Duncan subsequently authorized Arc 03's local toolchain, macro resolution
-and full-check work. The current execution endpoint is Arc 03. No package publication, release
+and full-check work. He then authorized the full diagnosis-only Arc 04 audit
+using CDC+CC and concurrent Arc 05 vision/research planning. The current endpoint
+is audit findings plus a grounded reactive-app roadmap, with findings recorded
+before fixes. Htmx implementation remains with its separate active library;
+Project 07 owns its book chapter, functional demo and feedback. No package publication, release
 or remote push is included. The code audit produces findings and dispositions; its scope
 does not silently include implementing every finding or the Canopy/Firebase
 proposals. Those historical studies have not been adopted for implementation.
@@ -36,7 +40,8 @@ proposals. Those historical studies have not been adopted for implementation.
 | [arc01-planning-migration](arc01-planning-migration/arc-plan.md) | Historical planning lives on orphan `planning`; obsolete source planning/ODM homes retired; future sessions can find the records | Original docs, ignored workbench files and Git history | Implemented and self-checked; formal independent/Operator acceptance not claimed |
 | [arc02-outstanding-work-integration](arc02-outstanding-work-integration/arc-plan.md) | Review every change outside migration-start `main`, reconcile overlapping work, and integrate the requested outstanding source work into local `main` | Preserved refs/stash and the migrated history | Integrated ffd935e; original build/semantic gaps subsequently resolved in Arc 03 e47f09e; independent acceptance not claimed |
 | [arc03-local-lykn-060](arc03-local-lykn-060/arc-plan.md) | Builds, tests and developer entrypoints use an identified local Lykn 0.6.0 build reproducibly | Arc 02 integration result; actual owning Lykn checkout/source/build and relevant guides | Integrated e47f09e: local source bootstrap, native semantics/lint/workspace build and 43 tests pass; clean-output tests/dist pass; independent acceptance not claimed |
-| arc04-lykn-code-audit | Full severity-graded code assessment with reproducible evidence and disposition of every finding | Integrated source and actual local 0.6.0 toolchain; Lykn skill and selected guides | Roadmap only; diagnosis before any separately scoped repairs |
+| [arc04-lykn-code-audit](arc04-lykn-code-audit/arc-plan.md) | Full severity-graded code assessment with reproducible evidence and disposition of every finding | Integrated source and actual local 0.6.0 toolchain; Lykn skill and selected guides | Active CDC+CC diagnosis; findings before source fixes |
+| arc05-reactive-vision | Trace surviving intent, assess Lykn-native reactive-app needs, research remaining design choices and propose ordered implementation/research arcs | Historical docs, actual Lykn/Mycelium source, Arc 04 findings, Project 07 feedback | CDC research/planning authorized; htmx/book/demo implementation excluded |
 
 Arc 02 may need Arc 03's local toolchain to verify an integration candidate. If
 so, detail the shared prerequisite and adjust the execution order openly;
@@ -108,6 +113,12 @@ been issued. Operator scope/decision authority remains with Duncan.
   tests, plus clean-output HTML tests and dist staging. CI/manual setup shares
   the immutable source pin; no external CI/publication was run. Arc 04 remains
   the full audit; source and planning commits now include both co-author trailers.
+
+- 2026-12-16 v1.5: Duncan authorized diagnosis-only Arc 04 with actual CDC+CC
+  contributor work, plus concurrent CDC Arc 05 research/planning. Preserve
+  findings before fixes. Htmx library work remains separate; Project 07 owns
+  the book/demo/feedback deliverables and its active untracked records remain
+  protected from this chat's mutations.
 
 ## Arc 02 findings carried forward
 
