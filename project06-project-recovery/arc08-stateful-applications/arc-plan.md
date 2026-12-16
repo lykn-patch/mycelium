@@ -34,3 +34,11 @@ No auth/database adapters, htmx swaps, broad router/cache/query framework or
 React Suspense compatibility. Reassess app-specific helper promotion against
 more than one consumer need. CDC+CC/independent acceptance apply; Project 07
 retains its own chapter/demo/feedback deliverables and gates.
+
+Received Project07 Field Notes feedback (planning c578864) supplies concrete
+future consumer cases: pending/error/success actions, keyed note identity and
+focus, cancellation/stale responses and optimistic rollback. Its successful
+SSE disconnect/application-disposal checks are server evidence; browser event,
+focus and ownership evidence remains to be supplied here and in its consumer
+arc. Do not infer replay/reconnect semantics or promote app/database adapters
+into core. Generalized helpers need a second consumer and measured size delta.

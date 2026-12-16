@@ -123,6 +123,16 @@ unreviewed framework under the name of research.
 
 ## Project 07 feedback contract
 
+2026-12-16 receipt: Project07 packet at planning c578864 and its linked
+roadmap, evidence/DevX/needs notes and final35-check HTTP log have been read.
+Project06 v1.7 records item-by-item dispositions. Adopt the feedback as planning
+requirements and boundary evidence; constructor/deferred-site/scheduler/owner
+APIs are still decisions before Arc07. The first consumer input is Arc06's
+reviewed SSR package baseline. Browser execution was unrun in Project07;
+HTTP/storage/SSE checks do not substitute for library or browser acceptance.
+Its dependency/config/abrupt-control/diagnostic/native/plugin/book findings
+remain with Lykn and Project07 owners; no competing app/book/htmx work starts.
+
 Project 07's practical outputs remain the new Lykn book chapter, working demo
 and optional improvement feedback. It may proceed with measured platform
 baselines and clearly labelled temporary app code. Mycelium must not claim

@@ -37,3 +37,16 @@ Candidate implementation slices after that decision:
 No live REPL/HMR bridge, bespoke bundler/compiler or router is required absent
 new evidence. CDC+CC, independent acceptance and the normal no-push/no-release
 boundary apply. Operator adoption precedes issued implementation slices.
+
+Received Project07 feedback (planning c578864) sharpens the replacement
+contract: one DOM owner per region; dispose Mycelium subscriptions/listeners/
+timers/network work before htmx removes it; mount a fresh root once after
+replacement. This is a proposed boundary to design/prove, not an installed hook
+or adoption of htmx transport/SSE. Project07's browser assets compile and serve
+but have no browser execution acceptance yet. Its DX01–05 native configuration,
+root-only dependency relocation and abrupt-control/diagnostic repros belong to
+Lykn; keep them explicit prerequisites where relevant, never hide generator
+defects in a plugin. Its app/chapter can first consume Arc06's accepted SSR
+package independently of completion of all reactive arcs. Old size numbers,
+route DSL, custom compiler, broad state framework and HMR remain deferred
+until measured consumer need justifies adoption.

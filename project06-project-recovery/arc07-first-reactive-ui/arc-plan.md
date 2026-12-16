@@ -34,3 +34,13 @@ No React compatibility, VDOM, mandatory compiler changes, router, htmx transport
 database, full demo app or book chapter. Project 07 may supply small friction
 examples and later consume delivered APIs; it owns its own app/book acceptance.
 CDC+CC and independent acceptance apply to substantive implementation.
+
+Project07 feedback received 2026-12-16 (planning c578864): its Field Notes app
+already proves native forms/HTTP/SSR/storage; its eager native-cell control does
+not contradict accessor interop. Consume that concrete application as external
+pressure for dependency propagation, computed/effect scheduling, errors and
+deterministic disposal. Constructor names, deferred-site representation,
+flush/equality/error policy and root ownership remain unadopted decisions.
+First accepted increment must compose state/events/dynamic DOM/lifetime in two
+real browser roots, then Project07 independently integrates one island. Its
+35 HTTP assertions prove no browser behavior and commission no second kernel.

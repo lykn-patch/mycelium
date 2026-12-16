@@ -1,7 +1,7 @@
 ---
 project: project06-project-recovery
 status: active
-version: "1.6"
+version: "1.7"
 depends-on: []
 blocks: []
 related: [project01-framework-foundations, project02-canopy-conversion, project03-firebase-auth, project04-registry-smoke, project05-build-output-smoke]
@@ -42,7 +42,7 @@ proposals. Those historical studies have not been adopted for implementation.
 | [arc03-local-lykn-060](arc03-local-lykn-060/arc-plan.md) | Builds, tests and developer entrypoints use an identified local Lykn 0.6.0 build reproducibly | Arc 02 integration result; actual owning Lykn checkout/source/build and relevant guides | Integrated e47f09e: local source bootstrap, native semantics/lint/workspace build and 43 tests pass; clean-output tests/dist pass; independent acceptance not claimed |
 | [arc04-lykn-code-audit](arc04-lykn-code-audit/arc-plan.md) | Full severity-graded code assessment with reproducible evidence and disposition of every finding | Integrated source and actual local 0.6.0 toolchain; Lykn skill and guides | CDC+CC diagnosis delivered: 11 findings (6 Medium, 5 Low), no source fixes; see original reports and CDC reconciliation |
 | [arc05-reactive-vision](arc05-reactive-vision/arc-plan.md) | Trace surviving intent, assess Lykn-native reactive-app needs, research remaining design choices and propose ordered arcs | Historical docs, actual source, Arc 04 findings, Project 07 context | Research/planning delivered and CDC self-checked; 12-assertion cell probe passes; roadmap proposed, not adopted; htmx/book/demo implementation excluded |
-| [arc06-reliable-contracts](arc06-reliable-contracts/arc-plan.md) | Reliable existing renderer, packaging and developer contracts | Recorded audit dispositions, adopted repair scope and license decision; upstream generator fixes where required | Proposed from Arc 05; no implementation assignment |
+| [arc06-reliable-contracts](arc06-reliable-contracts/arc-plan.md) | Reliable existing renderer, packaging and developer contracts | Recorded audit dispositions, adopted repair scope and license decision; upstream generator fixes where required | Authorized full-arc CDC+CC Autonomous execution; Slice01 issued; Apache restoration selected |
 | [arc07-first-reactive-ui](arc07-first-reactive-ui/arc-plan.md) | Small reactive kernel composed with owned browser mounting, bindings, events and disposal | Reliable package baseline, adopted cell/dynamic-site/scheduler/owner contracts, actual browser harness | Proposed; first useful interactive increment, not a signal-only library |
 | [arc08-stateful-applications](arc08-stateful-applications/arc-plan.md) | Conditional/keyed identity, forms/properties/events and async lifetimes | Accepted Arc 07 ownership/flush semantics and concrete consumer feedback | Proposed; real-browser identity, focus and stale-work tests required |
 | [arc09-server-composition-devex](arc09-server-composition-devex/arc-plan.md) | Minimal SSR/client composition and coherent consumer workflow | Arcs 06–08 contracts, explicit mount/hydration decision and Project 07 feedback | Proposed; htmx remains separate and Project 07 owns chapter/demo |
@@ -93,7 +93,50 @@ independent review. No additional contributor, reviewer verdict or historical
 acceptance has been invented. No implementation assignment for later arcs has
 been issued. Operator scope/decision authority remains with Duncan.
 
+## Arc06 authorization and Project07 coordination
+
+Duncan authorized the full Arc06 on 2026-12-16 in Autonomous Mode with
+CDC gpt-6.1-sol High and CC gpt-6-luna High, then selected restoration of
+Apache-2.0 while retaining `2026 Lykn Patch` attribution. The dedicated
+`codex/project06-arc06-contracts` worktree starts at e47f09e; its arc plan owns
+the preflight, mutation ownership, verification and endpoint contract. The
+earlier diagnosis-only endpoint above is historical scope; this authorization
+extends execution through Arc06 only. No Arc07 implementation is authorized.
+
+At planning baseline c578864, read Project07's feedback packet, roadmap, all
+three linked notes and actual `workflow-disposal.log`. Receipt is now recorded
+here; the sender's frozen wording remains unchanged. We adopt its evidence and
+ownership constraints as planning inputs, not its proposed APIs or app acceptance.
+The 35 explicit HTTP/storage assertions cover migrations, rollback, concurrency,
+SSR/text escaping, form/JSON writes, separately compiled browser assets, SSE
+cancellation and application disposal, and reopen persistence. Actual browser
+execution was unrun there. The native-cell eager-value control complements our
+12-assertion accessor probe; neither establishes a full reactive graph.
+
+| Requested coordination item | Project06 disposition and owning gate |
+| --- | --- |
+| Constructor/dynamic-site/scheduler/owner surface | Still explicit design decisions in proposed Arc07; library-owned accessor cells and deferred sites are starting proposals, not adopted names/APIs. Test dependency propagation, batching/errors and disposal together with browser mounting before consumer use. |
+| Renderer findings and next source | LYKN-001/002 affect void casing and leading LF; LYKN-003/004 improve allocation/formatting. TOOL-001–005 affect licensed/documented/typed package use. Arc06 supplies the reviewed source and immutable compiler pin after actual independent checks; e47f09e remains the existing baseline until then. |
+| Smallest accepted input | Existing SSR html package, repaired and clean-consumer verified in Arc06. Project07 need not wait for all recovery or reactive arcs to consume that bounded input. |
+| htmx DOM boundary | Proposed rule: one owner per region; external replacement disposes Mycelium root and owned effects/listeners/resources before removal, then explicitly mounts a fresh root once. Separate htmx library owns transport/swap hooks; Arc09 must prove no duplicate handlers or stale work in real browsers. |
+| Size/route/compiler/state/HMR breadth | Retain tiny-runtime intent and measured per-entry payload; old numeric targets await ratification. Exact route ADT, mandatory template specialization, broad state APIs and REPL/HMR are deferred pending concrete repeated need; native URL/form/HTTP behavior already serves the first app. Arc08 owns bounded conditional/keyed/form/async behavior; no database/session vendor enters the core. |
+
+Project07 DX01/DX02 config/native-addon dependency scope and relocated app
+staging, DX03/DX04 abrupt-control compiler failures, DX05 member-use diagnostic
+warnings, DX07 native setup, DX08 plugin pins and DX10 book drift remain
+Lykn/Project07 owner follow-ups. Arc06's pure renderer/package fixes do not
+silently absorb that independent compiler/app work. DX06 headers and dashed
+attribute names need literal string-pair recipes rather than changing Lykn
+keyword semantics. DX09's cancellation evidence informs future lifetime tests;
+no SSE replay/reconnect/production security guarantee follows. Project07 owns
+its chapter, app, plugin work and consumer acceptance; htmx remains separate.
+
 ## Version history
+
+- 2026-12-16 v1.7: Duncan authorized entire Arc06 CDC+CC Autonomous execution
+  with selected role settings and Apache restoration. Received Project07 packet
+  and linked evidence; incorporated ownership, runtime/lifetime/DevX requirements
+  and smallest-consumable-output guidance without adopting future API decisions.
 
 - 2026-12-16 v1.0: Opened after reconstructing Projects 01–05. Recorded migration
   as Arc 01 and the three remaining requested outcomes as subsequent arcs.

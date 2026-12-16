@@ -1,40 +1,53 @@
 ---
 arc: arc06-reliable-contracts
-status: proposed
-version: "0.1"
+status: active
+version: "1.0"
 ---
 
 # Reliable renderer and delivery contracts
 
-Proposed by Arc 05 on 2026-12-16. Diagnosis is recorded in Arc 04 before
-repairs. This plan is reviewable future work, not a fix assignment or release.
+Duncan adopted Arc06 for execution on2026-12-16: full arc with CDC+CC in
+Autonomous Mode, audit repairs, owning upstream Lykn fixes, renderer/package/
+types/normal entrypoint verification. Stop at Arc06; Arcs07–09 stay proposed.
+Preserve Arc04 diagnosis before repairs. No package publication/release/push.
 
-Outcome: the existing public renderer and its published shape are dependable
-before a reactive runtime grows on top. Resolve accepted rendering defects,
-public metadata/license/documentation inconsistencies, declaration/export
-failures, unintended package contents and relevant normal-entrypoint gaps.
-Keep upstream CLI-generated defects owned by Lykn; repair authoritative
-inputs or the owning generator, never edit generated files to pass checks.
+Outcome: existing public renderer and delivered package shape are dependable
+before reactive-runtime work. Every accepted audit finding gets a concrete
+fix/deferred/upstream disposition. Never patch generated output to pass checks.
 
-Prerequisites: Arc 04's original CC reports and CDC disposition register;
-Duncan's adoption of repair scope; a decision on intended license before
-changing license declarations/text. Historical Apache intent and current MIT
-text are evidence to reconcile, not permission to choose a license silently.
+## Compact Autonomous preflight
 
-Candidate slice boundaries after adoption:
+- Source codex/project06-arc06-contracts, .worktrees/arc06-contracts, starts
+  e47f09e12cfde87594ed41c98645cc7bd3d8248a. CC exclusively owns source mutation,
+  index and output until review handoff; CDC then owns review/output.
+- Planning existing orphan planning/.worktrees/planning; CDC owns Project06
+  only. Preserve Project07 records and all unrelated work.
+- Explicit selected dispatch: CDC gpt-6.1-sol High; CC gpt-6-luna High with
+  fresh context. Requested settings observable; backend identity not known.
+  One implementer and CDC independent reviewer. Root/Operator higher-scale gate.
+- Native appCLI, upstream contributor Cargo/Deno/Make allowed. No bypass flags,
+  no owner/release mutation/integration, remoteCI, publication, pushes or release.
+- Dedicated upstream candidate may start at c12e0da7; reviewed immutable pin
+  can be consumed locally. Preserve stash54425c81f3d24b3b3fe7af065e5ddd5755dd32c7.
+- License decision from Duncan: restore Apache-2.0 and keep existing attribution
+  2026 Lykn Patch unless later corrected. This resolves TOOL-001 Operator gate.
+- Five numbered repair iterations maximum per slice. Preserve issued prompts.
+  CDC verification/closing report/retrospective at slice close; composition gate
+  and retrospective at arc close. Self checks never independent acceptance.
 
-1. Renderer/public-contract fixes, with focused regression cases grounded in
-   accepted findings. Decide intentional policies separately from defects.
-2. Packaging/declarations/metadata, coordinated with owning Lykn fixes where
-   needed; clean staged-consumer and permitted publication dry-run checks.
-3. Normal check/CI/documentation composition, including format-check coverage
-   if adopted, failure propagation and truthful unrun hosted/auth checks.
+## Sequential slice plan
 
-Do not merge independent fixes blindly, upgrade unrelated language policy,
-publish packages, implement new reactive APIs or take Project 07's chapter/app.
-Each implementation slice requires CDC+CC, source branch `codex/...`, explicit
-path commits and independent verification. No detailed CC prompt is issued yet.
+1. slice01-renderer-contracts: LYKN-001–004; case-insensitive void identity,
+   browser LF preservation, linear attr transformation, real source formatting.
+2. slice02-delivery-contracts: TOOL-002–005 upstream generator/declarations,
+   reviewed Mycelium pin adoption, package source metadata and Apache consistency,
+   clean installed consumers/types and permitted publication dry-runs.
+3. slice03-normal-entrypoints: TOOL-006/007, Make failure propagation, normal
+   format/check/CI coverage, truthful docs and integrated final checks.
 
-Acceptance lives in `ledger.md`; evidence belongs to future owning slices.
-Preserve all accepted findings with a fix/defer/upstream/decision disposition
-and validate any newly pinned toolchain against both build/test and packaging.
+Initial issued prompt: slice01-renderer-contracts/cc-prompt.md. Ledger rows
+R01–R04 retain all original meanings. Artifacts default to owning slices.
+Project07 feedback is received; its 35HTTP assertions and toolchain friction
+inform Project06 plans, never imply browser/library acceptance. Project07 owns
+book/demo/consumer acceptance; separate htmx library owns transport/swaps.
+No reactive API, router/database/auth/htmx implementation in this arc.

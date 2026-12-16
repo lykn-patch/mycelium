@@ -1,4 +1,4 @@
-# Reliable contracts ledger — proposed
+# Reliable contracts ledger — active
 
 | ID | Criterion | Verify | Significance | Origin | Status | Evidence | Notes |
 | --- | --- | --- | --- | --- | --- | --- | --- |
