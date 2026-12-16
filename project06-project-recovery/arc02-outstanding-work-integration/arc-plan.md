@@ -1,6 +1,8 @@
 # Outstanding-work integration
 
-Status: active. Authorized by Duncan on 2026-12-16: review every outstanding
+Status: integrated and self-checked; independent acceptance and the existing
+workspace-build/semantic-check gates remain open. Version: 1.1.
+Authorized by Duncan on 2026-12-16: review every outstanding
 branch and the stash, reconcile smoke changes, and bring everything needing
 preservation into local `main`.
 
@@ -53,3 +55,23 @@ to the slice's `artifacts/`. No unrelated work or historical prompt is activated
 
 - 2026-12-16 v1.0: Opened from the user's Arc 02 instruction after fresh fetch,
   complete distinct-diff/stash inspection and relevant Lykn-guide reading.
+- 2026-12-16 v1.1: Slice 01 integrated ffd935e into local main, with all 43
+  existing tests passing and changed-test lint clean. The original full-build
+  and semantic-check obligations remain open: both baseline and candidate
+  fail on existing local macro-alias resolution. Explicit compilation built
+  all five runtime modules for the focused suite. Record these concrete
+  blockers for Arc 03 rather than silently claiming all build gates passed.
+
+## Delivered state and bubble-up
+
+The single slice's complete review and row accounting are in
+`slice01-reconcile-smoke-and-stash/artifacts/review-and-disposition.md`.
+Every original branch/stash change has a disposition. Local main is
+`ffd935e05e451d507826aec6ce8db2ce2ffd4120`; source refs and stash were retained.
+No runtime module, assertion, migration source path or publishing flow changed.
+
+The arc delivered its integration capability. It is not formally closed or
+independently accepted. Arc 03 must resolve native build/check's local macro
+alias handling and normal build/toolchain entrypoints; its re-entry checks are
+full workspace build, semantic checks and the complete suite through those
+entrypoints. Arc 04 retains the full code audit and observed compiler warnings.

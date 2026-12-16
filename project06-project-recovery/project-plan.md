@@ -1,6 +1,7 @@
 ---
 project: project06-project-recovery
 status: active
+version: "1.2"
 depends-on: []
 blocks: []
 related: [project01-framework-foundations, project02-canopy-conversion, project03-firebase-auth, project04-registry-smoke, project05-build-output-smoke]
@@ -32,8 +33,8 @@ proposals. Those historical studies have not been adopted for implementation.
 | Arc | Delivered capability and destination | Actual prerequisite | Current status |
 | --- | --- | --- | --- |
 | [arc01-planning-migration](arc01-planning-migration/arc-plan.md) | Historical planning lives on orphan `planning`; obsolete source planning/ODM homes retired; future sessions can find the records | Original docs, ignored workbench files and Git history | Implemented and self-checked; formal independent/Operator acceptance not claimed |
-| [arc02-outstanding-work-integration](arc02-outstanding-work-integration/arc-plan.md) | Review every change outside migration-start `main`, reconcile overlapping work, and integrate the requested outstanding source work into local `main` | Preserved refs/stash and the migrated history | Active; freshly fetched refs and complete distinct-diff/stash inspection recorded |
-| arc03-local-lykn-060 | Builds, tests and developer entrypoints use an identified local Lykn 0.6.0 build reproducibly | Arc 02 integration result; actual owning Lykn checkout/source/build and relevant guides | Roadmap only; no binary or package source selected speculatively |
+| [arc02-outstanding-work-integration](arc02-outstanding-work-integration/arc-plan.md) | Review every change outside migration-start `main`, reconcile overlapping work, and integrate the requested outstanding source work into local `main` | Preserved refs/stash and the migrated history | Integrated ffd935e; 43 tests pass and source lint clean; full build/semantic-check gates remain open for Arc 03; independent acceptance not claimed |
+| arc03-local-lykn-060 | Builds, tests and developer entrypoints use an identified local Lykn 0.6.0 build reproducibly | Arc 02 integration result; actual owning Lykn checkout/source/build and relevant guides | Next: adopt reproducible local toolchain and normal entrypoints; resolve the observed local-macro alias blocker, then rerun full build/check/test |
 | arc04-lykn-code-audit | Full severity-graded code assessment with reproducible evidence and disposition of every finding | Integrated source and actual local 0.6.0 toolchain; Lykn skill and selected guides | Roadmap only; diagnosis before any separately scoped repairs |
 
 Arc 02 may need Arc 03's local toolchain to verify an integration candidate. If
@@ -61,8 +62,8 @@ preserve the distinct integration and toolchain outcomes.
   its ignore patterns are older than current main. Preserve the stash and
   review it in Arc 02; do not blindly apply it over the migration.
 
-These observations use refs fetched earlier in the user's checkout, not a new
-remote fetch. Arc 02 must check for subsequent remote work. There was no
+The observations above were recorded before Arc 02. Arc 02 subsequently ran
+`git fetch --all --tags` and found no new commits. There was no
 `crates/` directory and no additional local prompt archive in the inspected
 repository. External lang worktree logs named in commits were not inspected.
 
@@ -89,3 +90,29 @@ been issued. Operator scope/decision authority remains with Duncan.
 - 2026-12-16 v1.1: Duncan authorized Arc 02 execution and local integration.
   Opened one reconciliation slice. Existing local Lykn 0.6.0 is used for focused
   validation; Arc 03's reproducible toolchain/entrypoint adoption remains separate.
+- 2026-12-16 v1.2: Arc 02 Slice 01 integrated the complete useful July fix as
+  ffd935e, retained local aliases, and accounted for all May experiment/stash
+  changes. Final-main tests passed 43/43; changed-test lint is clean. Full
+  workspace build and native semantic check remain blocked by existing local
+  macro-alias resolution; these checks remain explicit Arc 03 obligations.
+  No independent acceptance or full-audit completion is inferred.
+
+## Arc 02 findings carried forward
+
+The local release binary already exists at
+`/Users/oubiwann/lab/lykn/lang/.worktrees/0.6.x/bin/lykn` and reports 0.6.0;
+its clean owner checkout is c12e0da7. Arc 02 used its recorded hash and a real
+Deno 2.9.6 executable for focused validation without changing either owner
+checkout. Existing consumer macro aliases still point at sibling lang/main;
+that mixture is not the completed Arc 03 dependency setup.
+
+`lykn build` and changed-test `lykn check` both fail on the existing local
+testing alias being interpreted relative to the importing source. All five
+runtime modules compiled explicitly through the real CLI; the complete existing
+suite then passed using the preserved self-package key. Arc 03 must establish
+supported local aliases/linking and normal entrypoints, then demonstrate full
+workspace build, semantic checks and tests without that workaround. Existing
+Makefile/CI 0.5.x/output assumptions are still present and belong to that arc.
+Arc 04 should assess the observed unused-binding warnings as part of its full
+code/toolchain review. Details and raw observations are in Arc 02's slice
+artifacts; no unrelated compiler fix or audit was performed.

@@ -1,0 +1,250 @@
+Arc 02 real validation observations — 2026-12-16
+Author evidence: attested, not independent verification.
+Baseline: f9af823eefc9ae9518fd3e4b118ff7323f626fd8
+Integrated candidate/main: ffd935e05e451d507826aec6ce8db2ce2ffd4120
+
+CLI: /Users/oubiwann/lab/lykn/lang/.worktrees/0.6.x/bin/lykn
+CLI --version: lykn 0.6.0
+CLI SHA256: 0330f462df5f6cd4a367f386ef3d619158bb2521e019361489291a449571ffe0
+Owner checkout: release/0.6.x, c12e0da7373079be16b7f06a6cf45687a486242c, clean
+Deno: /private/tmp/lykn-p09-s01-tools.ehSZ5Z/deno
+Deno --version: 2.9.6, V8 15.0.245.2-rusty, TypeScript 6.0.3
+Deno SHA256: b3ac3bd206e48c26026cadd80c1367e96c149f9c66130952382a642b09fa8a71
+No global tools installed or owner source/build outputs modified.
+Existing consumer testing aliases still resolve to sibling lang/main; they were not repinned by this arc.
+
+Common environment after the first attempt, from the Mycelium root:
+PATH="/private/tmp/lykn-p09-s01-tools.ehSZ5Z:$PATH"
+DENO_DIR="$PWD/target/arc02-deno-cache"
+XDG_CACHE_HOME="$PWD/target/arc02-xdg-cache"
+
+Commands (all project operations through the real Lykn CLI):
+lykn build
+lykn test packages/mycl-html/tests/
+lykn lint packages/mycl-html/tests/escape_test.lykn packages/mycl-html/tests/render_test.lykn packages/mycl-html/tests/void_elements_test.lykn
+lykn check packages/mycl-html/tests/escape_test.lykn packages/mycl-html/tests/render_test.lykn packages/mycl-html/tests/void_elements_test.lykn
+For each of packages/mycl/mod.lykn and packages/mycl-html/{mod,escape,render,void-elements}.lykn:
+  lykn compile "$file" -o "target/lykn/build/${relative_package_path%.lykn}.js"
+
+
+## Baseline workspace build; first attempt, before task-owned XDG cache
+Original observation: baseline-build.log
+Observed exit: 1
+error: error at ./packages/mycl-html/tests/escape_test.lykn: I/O error: Operation not permitted (os error 1)
+
+## Baseline workspace build with task-owned caches
+Original observation: baseline-build-owned-cache.log
+Observed exit: 1
+error: error at ./packages/mycl-html/tests/escape_test.lykn: import-macros: package directory not found: ./packages/mycl-html/tests/../lang/packages/testing/
+  specifier: testing at 0:0
+
+## Baseline tests; initial sandbox network failure
+Original observation: baseline-test.log
+Observed exit: 1
+error compiling packages/mycl-html/tests/escape_test.lykn: current-host compiler exited with exit status: 1: Download https://jsr.io/@std/path/meta.json
+Download https://registry.npmjs.org/astring
+Download https://registry.npmjs.org/astring/-/astring-1.9.0.tgz
+error: JSR package manifest for '@std/path' failed to load. Import 'https://jsr.io/@std/path/meta.json' failed.
+    at file:///Users/oubiwann/lab/lykn/mycelium/target/arc02-xdg-cache/lykn/embedded/0.6.0-compiler-split/packages/lang/macro-imports-deno.js:2:29
+
+
+## Baseline tests after permitted dependency fetch; real relative-import failure
+Original observation: baseline-test-network.log
+Observed exit: 1
+  packages/mycl-html/tests/escape_test.lykn -> target/lykn/test/packages/mycl-html/tests/escape_test.js
+  packages/mycl-html/tests/render_test.lykn -> target/lykn/test/packages/mycl-html/tests/render_test.js
+  packages/mycl-html/tests/void_elements_test.lykn -> target/lykn/test/packages/mycl-html/tests/void_elements_test.js
+Compiled 3 .lykn test file(s) to target/lykn/test.
+Download https://jsr.io/@std/assert/meta.json
+Download https://jsr.io/@std/assert/1.0.19_meta.json
+Download https://jsr.io/@std/internal/1.0.14_meta.json
+Download https://jsr.io/@std/assert/1.0.19/mod.ts
+Download https://jsr.io/@std/assert/1.0.19/almost_equals.ts
+Download https://jsr.io/@std/assert/1.0.19/array_includes.ts
+Download https://jsr.io/@std/assert/1.0.19/equals.ts
+Download https://jsr.io/@std/assert/1.0.19/exists.ts
+Download https://jsr.io/@std/assert/1.0.19/false.ts
+Download https://jsr.io/@std/assert/1.0.19/greater_or_equal.ts
+Download https://jsr.io/@std/assert/1.0.19/greater.ts
+Download https://jsr.io/@std/assert/1.0.19/instance_of.ts
+Download https://jsr.io/@std/assert/1.0.19/is_error.ts
+Download https://jsr.io/@std/assert/1.0.19/less_or_equal.ts
+Download https://jsr.io/@std/assert/1.0.19/less.ts
+Download https://jsr.io/@std/assert/1.0.19/match.ts
+Download https://jsr.io/@std/assert/1.0.19/not_equals.ts
+Download https://jsr.io/@std/assert/1.0.19/not_instance_of.ts
+Download https://jsr.io/@std/assert/1.0.19/not_match.ts
+Download https://jsr.io/@std/assert/1.0.19/not_strict_equals.ts
+Download https://jsr.io/@std/assert/1.0.19/object_match.ts
+Download https://jsr.io/@std/assert/1.0.19/rejects.ts
+Download https://jsr.io/@std/assert/1.0.19/strict_equals.ts
+Download https://jsr.io/@std/assert/1.0.19/string_includes.ts
+Download https://jsr.io/@std/assert/1.0.19/throws.ts
+Download https://jsr.io/@std/assert/1.0.19/assert.ts
+Download https://jsr.io/@std/assert/1.0.19/assertion_error.ts
+Download https://jsr.io/@std/assert/1.0.19/equal.ts
+Download https://jsr.io/@std/assert/1.0.19/fail.ts
+Download https://jsr.io/@std/assert/1.0.19/unimplemented.ts
+Download https://jsr.io/@std/assert/1.0.19/unreachable.ts
+Download https://jsr.io/@std/internal/1.0.14/format.ts
+Download https://jsr.io/@std/internal/1.0.14/build_message.ts
+Download https://jsr.io/@std/internal/1.0.14/diff.ts
+Download https://jsr.io/@std/internal/1.0.14/diff_str.ts
+Download https://jsr.io/@std/internal/1.0.14/styles.ts
+error: Module not found "file:///Users/oubiwann/lab/lykn/mycelium/target/lykn/test/packages/mycl-html/escape.js".
+    at file:///Users/oubiwann/lab/lykn/mycelium/target/lykn/test/packages/mycl-html/tests/escape_test.js:2:38
+
+## Explicit CLI compilation of all five runtime source modules into target/lykn/build/
+Original observation: candidate-module-compilation.log
+Observed exit: 0
+6:1: warning: unused binding 'TAG-RE'
+  suggestion: prefix with underscore: _TAG-RE
+58:7: warning: unused binding 'render-element'
+  suggestion: prefix with underscore: _render-element
+7:1: warning: unused binding 'ATTR-RE'
+  suggestion: prefix with underscore: _ATTR-RE
+3:1: warning: unused binding 'VOID-ELEMENTS'
+  suggestion: prefix with underscore: _VOID-ELEMENTS
+
+## Reconciled candidate: complete existing suite
+Original observation: candidate-test.log
+Observed exit: 0
+  packages/mycl-html/tests/escape_test.lykn -> target/lykn/test/packages/mycl-html/tests/escape_test.js
+  packages/mycl-html/tests/render_test.lykn -> target/lykn/test/packages/mycl-html/tests/render_test.js
+  packages/mycl-html/tests/void_elements_test.lykn -> target/lykn/test/packages/mycl-html/tests/void_elements_test.js
+Compiled 3 .lykn test file(s) to target/lykn/test.
+running 11 tests from ./target/lykn/test/packages/mycl-html/tests/escape_test.js
+escape-text: ampersand ... ok (695µs)
+escape-text: less-than ... ok (38µs)
+escape-text: greater-than ... ok (23µs)
+escape-text: all characters ... ok (33µs)
+escape-text: no escaping needed ... ok (34µs)
+escape-text: empty string ... ok (33µs)
+escape-attr: ampersand ... ok (36µs)
+escape-attr: double quote ... ok (19µs)
+escape-attr: single quote ... ok (28µs)
+escape-attr: angle brackets ... ok (22µs)
+escape-attr: all characters ... ok (22µs)
+running 27 tests from ./target/lykn/test/packages/mycl-html/tests/render_test.js
+empty element ... ok (449µs)
+children only ... ok (83µs)
+attrs and children ... ok (106µs)
+nested elements ... ok (30µs)
+nil children dropped ... ok (54µs)
+undefined children dropped ... ok (31µs)
+boolean attr true renders bare name ... ok (47µs)
+boolean attr false omits attribute ... ok (34µs)
+null attr value omits attribute ... ok (41µs)
+number as text child ... ok (31µs)
+number zero as text child ... ok (21µs)
+number attribute value ... ok (60µs)
+text content escaping: XSS prevention ... ok (22µs)
+ampersand in text ... ok (15µs)
+attribute value escaping ... ok (18µs)
+invalid tag name throws ... ok (589µs)
+invalid tag name starting with number throws ... ok (41µs)
+invalid attribute name throws ... ok (126µs)
+invalid attribute value type throws ... ok (42µs)
+deeply nested structure (5 levels) ... ok (22µs)
+element with empty attrs ... ok (16µs)
+element with single attr ... ok (24µs)
+element with many attrs ... ok (36µs)
+flat sequence of children ... ok (23µs)
+mixed text and element children ... ok (21µs)
+element with only attrs and no children ... ok (23µs)
+multiple special characters in text ... ok (18µs)
+running 5 tests from ./target/lykn/test/packages/mycl-html/tests/void_elements_test.js
+is-void-element: recognizes all 13 void elements ... ok (224µs)
+is-void-element: returns false for non-void elements ... ok (24µs)
+void element renders without closing tag ... ok (268µs)
+void element with attrs ... ok (116µs)
+void element with children throws ... ok (274µs)
+
+ok | 43 passed | 0 failed (63ms)
+
+
+## Changed-test source lint; all three files
+Original observation: candidate-lint.log
+Observed exit: 0
+✓ no lint findings (3 file(s))
+
+## Changed-test semantic check: pre-existing local macro alias failure
+Original observation: candidate-check.log
+Observed exit: 1
+packages/mycl-html/tests/escape_test.lykn: error: import-macros: package directory not found: packages/mycl-html/tests/../lang/packages/testing/
+  specifier: testing at 0:0
+
+## Candidate workspace build: same pre-existing local macro alias failure
+Original observation: candidate-full-build.log
+Observed exit: 1
+error: error at ./packages/mycl-html/tests/escape_test.lykn: import-macros: package directory not found: ./packages/mycl-html/tests/../lang/packages/testing/
+  specifier: testing at 0:0
+
+## Final main ffd935e: complete existing suite
+Original observation: main-test.log
+Observed exit: 0
+  packages/mycl-html/tests/escape_test.lykn -> target/lykn/test/packages/mycl-html/tests/escape_test.js
+  packages/mycl-html/tests/render_test.lykn -> target/lykn/test/packages/mycl-html/tests/render_test.js
+  packages/mycl-html/tests/void_elements_test.lykn -> target/lykn/test/packages/mycl-html/tests/void_elements_test.js
+Compiled 3 .lykn test file(s) to target/lykn/test.
+running 11 tests from ./target/lykn/test/packages/mycl-html/tests/escape_test.js
+escape-text: ampersand ... ok (348µs)
+escape-text: less-than ... ok (29µs)
+escape-text: greater-than ... ok (44µs)
+escape-text: all characters ... ok (23µs)
+escape-text: no escaping needed ... ok (57µs)
+escape-text: empty string ... ok (43µs)
+escape-attr: ampersand ... ok (68µs)
+escape-attr: double quote ... ok (22µs)
+escape-attr: single quote ... ok (29µs)
+escape-attr: angle brackets ... ok (36µs)
+escape-attr: all characters ... ok (27µs)
+running 27 tests from ./target/lykn/test/packages/mycl-html/tests/render_test.js
+empty element ... ok (455µs)
+children only ... ok (74µs)
+attrs and children ... ok (104µs)
+nested elements ... ok (43µs)
+nil children dropped ... ok (31µs)
+undefined children dropped ... ok (23µs)
+boolean attr true renders bare name ... ok (40µs)
+boolean attr false omits attribute ... ok (58µs)
+null attr value omits attribute ... ok (62µs)
+number as text child ... ok (30µs)
+number zero as text child ... ok (25µs)
+number attribute value ... ok (44µs)
+text content escaping: XSS prevention ... ok (23µs)
+ampersand in text ... ok (23µs)
+attribute value escaping ... ok (26µs)
+invalid tag name throws ... ok (297µs)
+invalid tag name starting with number throws ... ok (43µs)
+invalid attribute name throws ... ok (112µs)
+invalid attribute value type throws ... ok (66µs)
+deeply nested structure (5 levels) ... ok (24µs)
+element with empty attrs ... ok (23µs)
+element with single attr ... ok (18µs)
+element with many attrs ... ok (37µs)
+flat sequence of children ... ok (31µs)
+mixed text and element children ... ok (22µs)
+element with only attrs and no children ... ok (31µs)
+multiple special characters in text ... ok (15µs)
+running 5 tests from ./target/lykn/test/packages/mycl-html/tests/void_elements_test.js
+is-void-element: recognizes all 13 void elements ... ok (217µs)
+is-void-element: returns false for non-void elements ... ok (29µs)
+void element renders without closing tag ... ok (244µs)
+void element with attrs ... ok (112µs)
+void element with children throws ... ok (287µs)
+
+ok | 43 passed | 0 failed (59ms)
+
+
+## Structural checks (all passed)
+Exact July test changes retained with registry testing specifier changed back to the original bare testing alias.
+All test assertion bodies unchanged; all three complete files compared against original July and baseline transforms.
+project.json changes only by the mycl-html/ build-output key; original aliases and all other JSON values preserved.
+Exactly four authorized source paths changed; git diff --check f9af823 HEAD passed.
+Protected source refs and stash unchanged; stash ODM blob exactly matches the planning archive.
+No pending cherry-pick or merge; main fast-forwarded to the checked task branch.
+Both Lykn owner checkouts remain clean and at their original revisions.
+All 12 migrated source records still reconstruct exactly; all 38 historical output hashes unchanged; all old source inputs remain retired.
+
+Full workspace build and native semantic check did not pass. The baseline and candidate fail on the same existing local-macro import-map resolution. This is an explicit Arc 03 follow-up, not a successful build claim.

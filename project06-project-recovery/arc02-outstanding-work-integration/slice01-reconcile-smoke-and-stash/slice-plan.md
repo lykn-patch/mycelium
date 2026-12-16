@@ -1,6 +1,8 @@
 # Reconcile smoke branches and stash
 
-Status: active. Direct assignment: Duncan's Arc 02 request on 2026-12-16.
+Status: integrated/self-checked; independent acceptance and pre-existing
+workspace-build/semantic-check gates remain open.
+Direct assignment: Duncan's Arc 02 request on 2026-12-16.
 Current source base: `f9af823eefc9ae9518fd3e4b118ff7323f626fd8` on `main`.
 Planning home: orphan `planning` at `.worktrees/planning`. No unrelated changes
 were present. Sofie is the mutation/index owner for both worktrees.
@@ -78,3 +80,9 @@ repair decisions.
 
 - 2026-12-16: Direct Arc 02 assignment; current slice opened after fresh fetch
   and source/guide inspection. No additional model, reviewer or prompt issued.
+- 2026-12-16: ffd935e imported the complete useful July delta, retained local
+  aliases, and was fast-forwarded into main. The existing suite passed 43/43
+  on candidate and main; source lint passed all three changed files. Full
+  workspace build and native semantic checks did not pass, due to the existing
+  relative macro alias. Exact observations, dispositions, source/tool identities
+  and remaining Arc 03 checks are recorded in the artifact report and log.
