@@ -1,7 +1,8 @@
 # Outstanding-work integration
 
-Status: integrated and self-checked; independent acceptance and the existing
-workspace-build/semantic-check gates remain open. Version: 1.1.
+Status: integrated and self-checked; independent acceptance remains open.
+The workspace-build/semantic gaps recorded at Arc 02 were subsequently resolved
+by Arc 03 at e47f09e. Version: 1.2.
 Authorized by Duncan on 2026-12-16: review every outstanding
 branch and the stash, reconcile smoke changes, and bring everything needing
 preservation into local `main`.
@@ -75,3 +76,9 @@ independently accepted. Arc 03 must resolve native build/check's local macro
 alias handling and normal build/toolchain entrypoints; its re-entry checks are
 full workspace build, semantic checks and the complete suite through those
 entrypoints. Arc 04 retains the full code audit and observed compiler warnings.
+
+Subsequent resolution, 2026-12-16 v1.2: Arc 03 Slice 01 delivered e47f09e and
+passed those normal native semantic/build/lint/test checks (eight files,
+43 tests). The previous paragraph records the original handoff; its requested
+toolchain work is now delivered. Original failure observations remain intact.
+Independent acceptance and the full code audit are still separate obligations.

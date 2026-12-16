@@ -1,0 +1,380 @@
+Arc 03 normal-entrypoint validation — 2026-12-16
+Evidence: author-attested; no independent review or hosted CI run claimed.
+Source base: 215dcbc (Arc 02 plus requested attribution instructions)
+Integrated main: e47f09e12cfde87594ed41c98645cc7bd3d8248a
+Local Lykn source: release/0.6.x c12e0da7373079be16b7f06a6cf45687a486242c, clean before and after
+Cargo 1.97.0 (c980f4866 2026-06-30); rustc 1.97.0 (2d8144b78 2026-07-07)
+CLI: Mycelium bin/lykn, built by make bootstrap, version 0.6.0
+CLI SHA256: 0330f462df5f6cd4a367f386ef3d619158bb2521e019361489291a449571ffe0
+Deno: 2.9.6; host executable selected in ignored Makefile.local.
+Build/test/cache output remains under ignored target/ and bin/.
+Four staged macro-package files compared byte-for-byte to the pinned source: deno.json, mod.lykn, macros.js, helpers.js.
+
+
+## make bootstrap (real locked source build)
+Observed exit: 0
+   Compiling proc-macro2 v1.0.106
+   Compiling unicode-ident v1.0.24
+   Compiling quote v1.0.45
+   Compiling stable_deref_trait v1.2.1
+   Compiling utf_types v1.0.0
+   Compiling writeable v0.6.4
+   Compiling libc v0.2.185
+   Compiling litemap v0.8.3
+   Compiling typenum v1.19.0
+   Compiling version_check v0.9.5
+   Compiling icu_properties_data v2.4.0
+   Compiling icu_normalizer_data v2.4.0
+   Compiling serde_core v1.0.228
+   Compiling smallvec v1.16.6
+   Compiling zmij v1.0.21
+   Compiling utf8parse v0.2.2
+   Compiling percent-encoding v2.3.2
+   Compiling anstyle v1.0.14
+   Compiling serde v1.0.228
+   Compiling cfg-if v1.0.4
+   Compiling getrandom v0.4.2
+   Compiling serde_json v1.0.150
+   Compiling anstyle-query v1.1.5
+   Compiling is_terminal_polyfill v1.70.2
+   Compiling anstyle-parse v1.0.0
+   Compiling thiserror v2.0.18
+   Compiling rustix v1.1.4
+   Compiling colorchoice v1.0.5
+   Compiling clap_lex v1.1.0
+   Compiling form_urlencoded v1.2.3
+   Compiling utf8_iter v1.1.0
+   Compiling itoa v1.0.18
+   Compiling strsim v0.11.1
+   Compiling heck v0.5.0
+   Compiling generic-array v0.14.7
+   Compiling memchr v2.8.0
+   Compiling bitflags v2.11.1
+   Compiling anstream v1.0.0
+   Compiling hashbrown v0.17.0
+   Compiling equivalent v1.0.2
+   Compiling fastrand v2.4.1
+   Compiling once_cell v1.21.4
+   Compiling unicode-width v0.2.3
+   Compiling clap_builder v4.6.0
+   Compiling crypto-common v0.1.7
+   Compiling block-buffer v0.10.4
+   Compiling errno v0.3.14
+   Compiling cpufeatures v0.2.17
+   Compiling digest v0.10.7
+   Compiling sha2 v0.10.9
+   Compiling syn v3.0.10
+   Compiling syn v2.0.117
+   Compiling include_dir_macros v0.7.4
+   Compiling tempfile v3.27.0
+   Compiling include_dir v0.7.4
+   Compiling indexmap v2.14.0
+   Compiling synstructure v0.14.0
+   Compiling zerovec-derive v0.11.7
+   Compiling displaydoc v0.2.7
+   Compiling zerofrom-derive v0.1.8
+   Compiling yoke-derive v0.8.4
+   Compiling thiserror-impl v2.0.18
+   Compiling serde_derive v1.0.228
+   Compiling clap_derive v4.6.1
+   Compiling zerofrom v0.1.8
+   Compiling yoke v0.8.4
+   Compiling zerovec v0.11.9
+   Compiling zerotrie v0.2.5
+   Compiling clap v4.6.1
+   Compiling tinystr v0.8.5
+   Compiling potential_utf v0.1.6
+   Compiling icu_collections v2.4.0
+   Compiling icu_locale_core v2.4.0
+   Compiling icu_provider v2.4.0
+   Compiling icu_properties v2.4.0
+   Compiling icu_normalizer v2.4.0
+   Compiling idna_adapter v1.2.2
+   Compiling idna v1.1.0
+   Compiling url v2.5.9
+   Compiling lykn-lang v0.6.0 (/Users/oubiwann/lab/lykn/lang/.worktrees/0.6.x/crates/lykn-lang)
+   Compiling lykn-cli v0.6.0 (/Users/oubiwann/lab/lykn/lang/.worktrees/0.6.x/crates/lykn-cli)
+    Finished `release` profile [optimized] target(s) in 18.09s
+Built local Lykn 0.6.0 from c12e0da7373079be16b7f06a6cf45687a486242c
+
+## make check (eight semantic checks, eight source lint files, two workspace packages and all 43 tests)
+Observed exit: 0
+packages/mycl/mod.lykn: ok (1 top-level expressions)
+packages/mycl-html/void-elements.lykn: ok (2 top-level expressions)
+packages/mycl-html/render.lykn: ok (10 top-level expressions)
+packages/mycl-html/mod.lykn: ok (2 top-level expressions)
+packages/mycl-html/escape.lykn: ok (2 top-level expressions)
+packages/mycl-html/tests/escape_test.lykn: ok (13 top-level expressions)
+packages/mycl-html/tests/void_elements_test.lykn: ok (8 top-level expressions)
+packages/mycl-html/tests/render_test.lykn: ok (29 top-level expressions)
+✓ no lint findings (8 file(s))
+@lykn/mycl built in target/lykn/build/mycl/
+@lykn/mycl-html built in target/lykn/build/mycl-html/
+  packages/mycl-html/tests/escape_test.lykn -> target/lykn/test/packages/mycl-html/tests/escape_test.js
+  packages/mycl-html/tests/render_test.lykn -> target/lykn/test/packages/mycl-html/tests/render_test.js
+  packages/mycl-html/tests/void_elements_test.lykn -> target/lykn/test/packages/mycl-html/tests/void_elements_test.js
+Compiled 3 .lykn test file(s) to target/lykn/test.
+Download https://jsr.io/@std/assert/meta.json
+Download https://jsr.io/@std/assert/1.0.19_meta.json
+Download https://jsr.io/@std/internal/1.0.14_meta.json
+Download https://jsr.io/@std/assert/1.0.19/mod.ts
+Download https://jsr.io/@std/assert/1.0.19/almost_equals.ts
+Download https://jsr.io/@std/assert/1.0.19/array_includes.ts
+Download https://jsr.io/@std/assert/1.0.19/equals.ts
+Download https://jsr.io/@std/assert/1.0.19/exists.ts
+Download https://jsr.io/@std/assert/1.0.19/false.ts
+Download https://jsr.io/@std/assert/1.0.19/greater_or_equal.ts
+Download https://jsr.io/@std/assert/1.0.19/greater.ts
+Download https://jsr.io/@std/assert/1.0.19/instance_of.ts
+Download https://jsr.io/@std/assert/1.0.19/is_error.ts
+Download https://jsr.io/@std/assert/1.0.19/less_or_equal.ts
+Download https://jsr.io/@std/assert/1.0.19/less.ts
+Download https://jsr.io/@std/assert/1.0.19/match.ts
+Download https://jsr.io/@std/assert/1.0.19/not_equals.ts
+Download https://jsr.io/@std/assert/1.0.19/not_instance_of.ts
+Download https://jsr.io/@std/assert/1.0.19/not_match.ts
+Download https://jsr.io/@std/assert/1.0.19/not_strict_equals.ts
+Download https://jsr.io/@std/assert/1.0.19/object_match.ts
+Download https://jsr.io/@std/assert/1.0.19/rejects.ts
+Download https://jsr.io/@std/assert/1.0.19/strict_equals.ts
+Download https://jsr.io/@std/assert/1.0.19/string_includes.ts
+Download https://jsr.io/@std/assert/1.0.19/throws.ts
+Download https://jsr.io/@std/assert/1.0.19/assert.ts
+Download https://jsr.io/@std/assert/1.0.19/assertion_error.ts
+Download https://jsr.io/@std/assert/1.0.19/equal.ts
+Download https://jsr.io/@std/assert/1.0.19/fail.ts
+Download https://jsr.io/@std/assert/1.0.19/unimplemented.ts
+Download https://jsr.io/@std/assert/1.0.19/unreachable.ts
+Download https://jsr.io/@std/internal/1.0.14/format.ts
+Download https://jsr.io/@std/internal/1.0.14/build_message.ts
+Download https://jsr.io/@std/internal/1.0.14/diff.ts
+Download https://jsr.io/@std/internal/1.0.14/diff_str.ts
+Download https://jsr.io/@std/internal/1.0.14/styles.ts
+running 11 tests from ./target/lykn/test/packages/mycl-html/tests/escape_test.js
+escape-text: ampersand ... ok (644µs)
+escape-text: less-than ... ok (33µs)
+escape-text: greater-than ... ok (27µs)
+escape-text: all characters ... ok (33µs)
+escape-text: no escaping needed ... ok (47µs)
+escape-text: empty string ... ok (36µs)
+escape-attr: ampersand ... ok (43µs)
+escape-attr: double quote ... ok (21µs)
+escape-attr: single quote ... ok (23µs)
+escape-attr: angle brackets ... ok (24µs)
+escape-attr: all characters ... ok (51µs)
+running 27 tests from ./target/lykn/test/packages/mycl-html/tests/render_test.js
+empty element ... ok (449µs)
+children only ... ok (79µs)
+attrs and children ... ok (117µs)
+nested elements ... ok (29µs)
+nil children dropped ... ok (44µs)
+undefined children dropped ... ok (62µs)
+boolean attr true renders bare name ... ok (49µs)
+boolean attr false omits attribute ... ok (30µs)
+null attr value omits attribute ... ok (56µs)
+number as text child ... ok (28µs)
+number zero as text child ... ok (16µs)
+number attribute value ... ok (51µs)
+text content escaping: XSS prevention ... ok (30µs)
+ampersand in text ... ok (16µs)
+attribute value escaping ... ok (22µs)
+invalid tag name throws ... ok (666µs)
+invalid tag name starting with number throws ... ok (38µs)
+invalid attribute name throws ... ok (118µs)
+invalid attribute value type throws ... ok (45µs)
+deeply nested structure (5 levels) ... ok (19µs)
+element with empty attrs ... ok (23µs)
+element with single attr ... ok (23µs)
+element with many attrs ... ok (36µs)
+flat sequence of children ... ok (20µs)
+mixed text and element children ... ok (19µs)
+element with only attrs and no children ... ok (35µs)
+multiple special characters in text ... ok (39µs)
+running 5 tests from ./target/lykn/test/packages/mycl-html/tests/void_elements_test.js
+is-void-element: recognizes all 13 void elements ... ok (310µs)
+is-void-element: returns false for non-void elements ... ok (33µs)
+void element renders without closing tag ... ok (333µs)
+void element with attrs ... ok (127µs)
+void element with children throws ... ok (318µs)
+
+ok | 43 passed | 0 failed (60ms)
+
+\033[1;32m✓ All tests passed\033[0m
+
+\033[1;32m✓ All checks passed (semantics + source lint + build + test)\033[0m
+
+
+## make clean (owned application output only)
+Observed exit: 0
+\033[1;34mCleaning target/lykn/ application output...\033[0m
+\033[1;32m✓ Clean complete\033[0m
+
+## make test-html from clean application output
+Observed exit: 0
+@lykn/mycl built in target/lykn/build/mycl/
+@lykn/mycl-html built in target/lykn/build/mycl-html/
+\033[1;34mRunning mycl-html tests...\033[0m
+  packages/mycl-html/tests/escape_test.lykn -> target/lykn/test/packages/mycl-html/tests/escape_test.js
+  packages/mycl-html/tests/render_test.lykn -> target/lykn/test/packages/mycl-html/tests/render_test.js
+  packages/mycl-html/tests/void_elements_test.lykn -> target/lykn/test/packages/mycl-html/tests/void_elements_test.js
+Compiled 3 .lykn test file(s) to target/lykn/test.
+running 11 tests from ./target/lykn/test/packages/mycl-html/tests/escape_test.js
+escape-text: ampersand ... ok (477µs)
+escape-text: less-than ... ok (79µs)
+escape-text: greater-than ... ok (66µs)
+escape-text: all characters ... ok (57µs)
+escape-text: no escaping needed ... ok (42µs)
+escape-text: empty string ... ok (22µs)
+escape-attr: ampersand ... ok (85µs)
+escape-attr: double quote ... ok (39µs)
+escape-attr: single quote ... ok (43µs)
+escape-attr: angle brackets ... ok (30µs)
+escape-attr: all characters ... ok (46µs)
+running 27 tests from ./target/lykn/test/packages/mycl-html/tests/render_test.js
+empty element ... ok (456µs)
+children only ... ok (69µs)
+attrs and children ... ok (107µs)
+nested elements ... ok (46µs)
+nil children dropped ... ok (35µs)
+undefined children dropped ... ok (41µs)
+boolean attr true renders bare name ... ok (53µs)
+boolean attr false omits attribute ... ok (45µs)
+null attr value omits attribute ... ok (45µs)
+number as text child ... ok (34µs)
+number zero as text child ... ok (17µs)
+number attribute value ... ok (55µs)
+text content escaping: XSS prevention ... ok (19µs)
+ampersand in text ... ok (15µs)
+attribute value escaping ... ok (28µs)
+invalid tag name throws ... ok (294µs)
+invalid tag name starting with number throws ... ok (35µs)
+invalid attribute name throws ... ok (95µs)
+invalid attribute value type throws ... ok (34µs)
+deeply nested structure (5 levels) ... ok (24µs)
+element with empty attrs ... ok (37µs)
+element with single attr ... ok (19µs)
+element with many attrs ... ok (33µs)
+flat sequence of children ... ok (28µs)
+mixed text and element children ... ok (25µs)
+element with only attrs and no children ... ok (20µs)
+multiple special characters in text ... ok (16µs)
+running 5 tests from ./target/lykn/test/packages/mycl-html/tests/void_elements_test.js
+is-void-element: recognizes all 13 void elements ... ok (223µs)
+is-void-element: returns false for non-void elements ... ok (59µs)
+void element renders without closing tag ... ok (274µs)
+void element with attrs ... ok (106µs)
+void element with children throws ... ok (283µs)
+
+ok | 43 passed | 0 failed (57ms)
+
+\033[1;32m✓ mycl-html tests passed\033[0m
+
+## make dist (both packages staged through local CLI)
+Observed exit: 0
+@lykn/mycl built in target/lykn/build/mycl/
+@lykn/mycl-html built in target/lykn/build/mycl-html/
+\033[1;34mStaging packages for publishing...\033[0m
+@lykn/mycl staged in target/lykn/dist/mycl/
+@lykn/mycl-html staged in target/lykn/dist/mycl-html/
+\033[1;32m✓ Dist staging complete\033[0m
+\033[1;36m→ Contents:\033[0m
+  @lykn/mycl: 1 file(s), 43 bytes
+  @lykn/mycl-html: 7 file(s), 5903 bytes
+
+## make check DENO=/nonexistent/arc03-deno (expected rejection)
+Observed exit: 2
+Deno is missing; set DENO in Makefile.local
+make: *** [check-tools] Error 1
+
+## make bootstrap LYKN_SOURCE=. (expected rejection before Cargo)
+Observed exit: 2
+Expected Lykn source c12e0da7373079be16b7f06a6cf45687a486242c in /Users/oubiwann/lab/lykn/mycelium
+make: *** [bootstrap] Error 1
+
+## make check LYKN_SRC=target/arc03-validation/invalid.lykn LYKN_TESTS= (expected rejection of actual malformed source)
+Observed exit: 2
+target/arc03-validation/invalid.lykn: error: unterminated list at 1:1
+make: *** [syntax] Error 1
+
+## make check on committed integrated main e47f09e
+Observed exit: 0
+packages/mycl/mod.lykn: ok (1 top-level expressions)
+packages/mycl-html/void-elements.lykn: ok (2 top-level expressions)
+packages/mycl-html/render.lykn: ok (10 top-level expressions)
+packages/mycl-html/mod.lykn: ok (2 top-level expressions)
+packages/mycl-html/escape.lykn: ok (2 top-level expressions)
+packages/mycl-html/tests/escape_test.lykn: ok (13 top-level expressions)
+packages/mycl-html/tests/void_elements_test.lykn: ok (8 top-level expressions)
+packages/mycl-html/tests/render_test.lykn: ok (29 top-level expressions)
+✓ no lint findings (8 file(s))
+@lykn/mycl built in target/lykn/build/mycl/
+@lykn/mycl-html built in target/lykn/build/mycl-html/
+  packages/mycl-html/tests/escape_test.lykn -> target/lykn/test/packages/mycl-html/tests/escape_test.js
+  packages/mycl-html/tests/render_test.lykn -> target/lykn/test/packages/mycl-html/tests/render_test.js
+  packages/mycl-html/tests/void_elements_test.lykn -> target/lykn/test/packages/mycl-html/tests/void_elements_test.js
+Compiled 3 .lykn test file(s) to target/lykn/test.
+running 11 tests from ./target/lykn/test/packages/mycl-html/tests/escape_test.js
+escape-text: ampersand ... ok (453µs)
+escape-text: less-than ... ok (31µs)
+escape-text: greater-than ... ok (40µs)
+escape-text: all characters ... ok (53µs)
+escape-text: no escaping needed ... ok (47µs)
+escape-text: empty string ... ok (32µs)
+escape-attr: ampersand ... ok (71µs)
+escape-attr: double quote ... ok (23µs)
+escape-attr: single quote ... ok (28µs)
+escape-attr: angle brackets ... ok (27µs)
+escape-attr: all characters ... ok (39µs)
+running 27 tests from ./target/lykn/test/packages/mycl-html/tests/render_test.js
+empty element ... ok (538µs)
+children only ... ok (111µs)
+attrs and children ... ok (138µs)
+nested elements ... ok (50µs)
+nil children dropped ... ok (43µs)
+undefined children dropped ... ok (28µs)
+boolean attr true renders bare name ... ok (54µs)
+boolean attr false omits attribute ... ok (133µs)
+null attr value omits attribute ... ok (56µs)
+number as text child ... ok (34µs)
+number zero as text child ... ok (30µs)
+number attribute value ... ok (109µs)
+text content escaping: XSS prevention ... ok (37µs)
+ampersand in text ... ok (21µs)
+attribute value escaping ... ok (66µs)
+invalid tag name throws ... ok (314µs)
+invalid tag name starting with number throws ... ok (48µs)
+invalid attribute name throws ... ok (125µs)
+invalid attribute value type throws ... ok (51µs)
+deeply nested structure (5 levels) ... ok (61µs)
+element with empty attrs ... ok (28µs)
+element with single attr ... ok (32µs)
+element with many attrs ... ok (48µs)
+flat sequence of children ... ok (38µs)
+mixed text and element children ... ok (27µs)
+element with only attrs and no children ... ok (25µs)
+multiple special characters in text ... ok (21µs)
+running 5 tests from ./target/lykn/test/packages/mycl-html/tests/void_elements_test.js
+is-void-element: recognizes all 13 void elements ... ok (251µs)
+is-void-element: returns false for non-void elements ... ok (34µs)
+void element renders without closing tag ... ok (259µs)
+void element with attrs ... ok (125µs)
+void element with children throws ... ok (269µs)
+
+ok | 43 passed | 0 failed (59ms)
+
+\033[1;32m✓ All tests passed\033[0m
+
+\033[1;32m✓ All checks passed (semantics + source lint + build + test)\033[0m
+
+
+## Additional checks
+Both package entrypoints/declarations and generated deno.json/package.json identities were inspected: mycl 0.0.2, mycl-html 0.1.1.
+Generated npm dependency objects are empty; no host absolute paths occur in staged package metadata.
+There are no generated JS/declaration files under packages/.
+All runtime source bytes are unchanged from 215dcbc; each test file differs only by its macro import specifier.
+All three GitHub YAML files parsed successfully. Shared setup reads the single immutable pin from Make; CI invokes normal check/dist.
+GitHub ref codex/adt-typed-boundaries-20 was read with ls-remote: c47022a7dc8c92f9373b2d50b44b0ac799abf9b5, containing c12e0da7 in the inspected local ancestry. No remote job triggered.
+Stash remains 54425c81f3d24b3b3fe7af065e5ddd5755dd32c7.
+All source/planning commits after the attribution instruction contain both exact contiguous co-author trailers.
+The committed generated lockfile no longer records sibling-main 0.6.0-dev compiler/test aliases.
+The final main check left tracked source clean. No push, package publication or release tags.

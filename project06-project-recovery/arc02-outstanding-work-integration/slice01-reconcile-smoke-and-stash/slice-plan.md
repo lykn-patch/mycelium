@@ -1,7 +1,8 @@
 # Reconcile smoke branches and stash
 
-Status: integrated/self-checked; independent acceptance and pre-existing
-workspace-build/semantic-check gates remain open.
+Status: integrated/self-checked; independent acceptance remains open. The
+workspace-build/semantic gaps recorded here were resolved subsequently by
+Arc 03 at e47f09e; its fresh evidence is linked from the project roadmap.
 Direct assignment: Duncan's Arc 02 request on 2026-12-16.
 Current source base: `f9af823eefc9ae9518fd3e4b118ff7323f626fd8` on `main`.
 Planning home: orphan `planning` at `.worktrees/planning`. No unrelated changes

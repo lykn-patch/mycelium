@@ -1,7 +1,7 @@
 ---
 project: project06-project-recovery
 status: active
-version: "1.3"
+version: "1.4"
 depends-on: []
 blocks: []
 related: [project01-framework-foundations, project02-canopy-conversion, project03-firebase-auth, project04-registry-smoke, project05-build-output-smoke]
@@ -34,8 +34,8 @@ proposals. Those historical studies have not been adopted for implementation.
 | Arc | Delivered capability and destination | Actual prerequisite | Current status |
 | --- | --- | --- | --- |
 | [arc01-planning-migration](arc01-planning-migration/arc-plan.md) | Historical planning lives on orphan `planning`; obsolete source planning/ODM homes retired; future sessions can find the records | Original docs, ignored workbench files and Git history | Implemented and self-checked; formal independent/Operator acceptance not claimed |
-| [arc02-outstanding-work-integration](arc02-outstanding-work-integration/arc-plan.md) | Review every change outside migration-start `main`, reconcile overlapping work, and integrate the requested outstanding source work into local `main` | Preserved refs/stash and the migrated history | Integrated ffd935e; 43 tests pass and source lint clean; full build/semantic-check gates remain open for Arc 03; independent acceptance not claimed |
-| [arc03-local-lykn-060](arc03-local-lykn-060/arc-plan.md) | Builds, tests and developer entrypoints use an identified local Lykn 0.6.0 build reproducibly | Arc 02 integration result; actual owning Lykn checkout/source/build and relevant guides | Active: pinned local source bootstrap, matching prefix-resolved macros and normal entrypoint validation |
+| [arc02-outstanding-work-integration](arc02-outstanding-work-integration/arc-plan.md) | Review every change outside migration-start `main`, reconcile overlapping work, and integrate the requested outstanding source work into local `main` | Preserved refs/stash and the migrated history | Integrated ffd935e; original build/semantic gaps subsequently resolved in Arc 03 e47f09e; independent acceptance not claimed |
+| [arc03-local-lykn-060](arc03-local-lykn-060/arc-plan.md) | Builds, tests and developer entrypoints use an identified local Lykn 0.6.0 build reproducibly | Arc 02 integration result; actual owning Lykn checkout/source/build and relevant guides | Integrated e47f09e: local source bootstrap, native semantics/lint/workspace build and 43 tests pass; clean-output tests/dist pass; independent acceptance not claimed |
 | arc04-lykn-code-audit | Full severity-graded code assessment with reproducible evidence and disposition of every finding | Integrated source and actual local 0.6.0 toolchain; Lykn skill and selected guides | Roadmap only; diagnosis before any separately scoped repairs |
 
 Arc 02 may need Arc 03's local toolchain to verify an integration candidate. If
@@ -102,6 +102,12 @@ been issued. Operator scope/decision authority remains with Duncan.
   using immutable 0.6.0 source c12e0da7 and project-root testing prefix imports.
   Applied the requested co-author instructions before new commits. No upstream
   compiler patch is needed for this supported Mycelium configuration.
+- 2026-12-16 v1.4: Arc 03 Slice 01 integrated e47f09e and resolved the Arc 02
+  native build/check gaps through matching local macro-prefix inputs. Actual
+  source bootstrap and full normal checks pass: eight authored files and 43
+  tests, plus clean-output HTML tests and dist staging. CI/manual setup shares
+  the immutable source pin; no external CI/publication was run. Arc 04 remains
+  the full audit; source and planning commits now include both co-author trailers.
 
 ## Arc 02 findings carried forward
 
@@ -112,7 +118,7 @@ Deno 2.9.6 executable for focused validation without changing either owner
 checkout. Existing consumer macro aliases still point at sibling lang/main;
 that mixture is not the completed Arc 03 dependency setup.
 
-`lykn build` and changed-test `lykn check` both fail on the existing local
+At the Arc 02 source state, `lykn build` and changed-test `lykn check` both failed on the existing local
 testing alias being interpreted relative to the importing source. All five
 runtime modules compiled explicitly through the real CLI; the complete existing
 suite then passed using the preserved self-package key. Arc 03 must establish
@@ -121,4 +127,12 @@ workspace build, semantic checks and tests without that workaround. Existing
 Makefile/CI 0.5.x/output assumptions are still present and belong to that arc.
 Arc 04 should assess the observed unused-binding warnings as part of its full
 code/toolchain review. Details and raw observations are in Arc 02's slice
-artifacts; no unrelated compiler fix or audit was performed.
+artifacts; no unrelated compiler fix or audit was performed there.
+
+Arc 03 subsequently resolved these concrete gaps in e47f09e. Both native paths
+and the full test suite pass through normal Make commands. It stages matching
+0.6.0 macros from the same immutable source as the locally built binary and
+uses the project-root prefix resolver. This is a Mycelium configuration fix,
+not an upstream bare-alias compiler patch. New source/CI entrypoints have no
+0.5.x installation fallback. Arc 03's report records external CI/publication
+limits and the dist tree's inclusion of compiled tests for Arc 04 to assess.

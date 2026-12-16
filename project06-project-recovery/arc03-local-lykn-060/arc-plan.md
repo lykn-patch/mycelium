@@ -1,6 +1,7 @@
 # Local Lykn 0.6.0 adoption
 
-Status: active. Version: 1.0. Duncan authorized Arc 03 on 2026-12-16:
+Status: integrated and self-checked; independent acceptance not claimed.
+Version: 1.1. Duncan authorized Arc 03 on 2026-12-16:
 use a local Lykn 0.6.0 build, fix macro-alias resolution and make the normal
 build/test entrypoints pass their full checks. His subsequent attribution
 instruction was applied to source and planning AGENTS.md before further commits.
@@ -55,3 +56,20 @@ Durable evidence belongs in the slice's `artifacts/`.
 
 - 2026-12-16 v1.0: Opened after inspecting the actual release source, resolver,
   overlay/build behavior, source-bootstrap requirements and workflow commands.
+- 2026-12-16 v1.1: Slice 01 delivered e47f09e to local main. Normal full checks
+  pass all eight files and 43 tests, including the formerly blocked native
+  build/check paths. Clean-output tests, dist staging and rejection controls
+  pass. Matching macros are staged from the same pinned source-built CLI input;
+  the owner checkout is unchanged. Workflow/publication boundaries remain
+  unexercised externally, and the full code audit remains Arc 04.
+
+## Delivered composition
+
+The single slice's row walk and exact observations are in
+`slice01-local-toolchain-entrypoints/artifacts/implementation-report.md` and
+its sibling `validation.log`. Real bootstrap plus final-main `make check`
+demonstrate the assembled capability; source presence alone is not the evidence.
+No per-module workaround or registry Lykn fallback is needed. The general
+upstream bare-alias resolver is unchanged; Mycelium now uses its supported
+project-root prefix path. Formal independent/Operator acceptance is distinct
+from these author checks and has not been fabricated.

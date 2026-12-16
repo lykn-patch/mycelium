@@ -10,7 +10,7 @@ This is the orphan `planning` branch, checked out at
 | [03 — Firebase authentication](project03-firebase-auth/project-plan.md) | Firebase/Deno/Lykn integration study | April 22 study; six explicit phases reconstructed as arcs; proposal only |
 | [04 — Registry smoke](project04-registry-smoke/project-plan.md) | Published 0.5.2 downstream smoke test | May 10 commit only; transient branch with an explicit do-not-merge warning |
 | [05 — Build-output smoke](project05-build-output-smoke/project-plan.md) | Test imports against built package output | July 23 scratch acceptance commit only; inherits Project 04 registry pins |
-| [06 — Project recovery](project06-project-recovery/project-plan.md) | Planning migration, outstanding-work integration, local Lykn 0.6.0 and full code audit | Migration and Arc 02 integration delivered/self-checked; local toolchain and full audit remain |
+| [06 — Project recovery](project06-project-recovery/project-plan.md) | Planning migration, outstanding-work integration, local Lykn 0.6.0 and full code audit | Arcs 01–03 delivered/self-checked; local 0.6.0 full checks pass; full audit remains |
 
 The numerical IDs identify reconstructed bodies of work; they are not old ODM
 document numbers, release numbers or a claim of historical project numbering.

@@ -1,6 +1,7 @@
 # Local toolchain and normal entrypoints
 
-Status: active. Direct assignment: Duncan's Arc 03 request, 2026-12-16.
+Status: implemented, integrated and self-checked; independent acceptance open.
+Direct assignment: Duncan's Arc 03 request, 2026-12-16.
 Source base: `215dcbc` (Arc 02 plus the requested attribution governance update).
 Source task branch: `codex/local-lykn-060`. Mutation owner: Sofie in this chat.
 No separate contributor prompt or independent review has been issued.
@@ -51,3 +52,12 @@ reproduction of the actual normal entrypoints after Arc 02's focused workaround.
 Formal acceptance remains distinct from author execution. Source integration is
 the current project workflow's local integration destination. The full code
 audit and unrelated existing compiler warnings remain assigned to Arc 04.
+
+## Delivery history
+
+- 2026-12-16: e47f09e was fast-forwarded into main after real bootstrap,
+  full-check, clean-output test, dist and failure-control checks. Final-main
+  `make check` passed all eight semantic/lint files and 43 tests with the
+  generated lockfile unchanged. All source assertions/runtime modules remain
+  unchanged; both new co-author trailers are present. See the artifact report
+  for complete row accounting, tool identities and unexercised external gates.
