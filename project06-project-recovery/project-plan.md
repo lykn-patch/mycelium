@@ -1,0 +1,87 @@
+---
+project: project06-project-recovery
+status: active
+depends-on: []
+blocks: []
+related: [project01-framework-foundations, project02-canopy-conversion, project03-firebase-auth, project04-registry-smoke, project05-build-output-smoke]
+---
+
+# Mycelium project recovery
+
+## Outcome and boundaries
+
+Resume the Mycelium work with searchable conventional planning, all outstanding
+source work reviewed and integrated into local `main`, a reproducible local build
+of Lykn's current 0.6.0 instead of 0.5.x, and a full evidence-based assessment of
+the Claude-created code against the Lykn skill and guides.
+
+Duncan requested the historical planning reorganization first, with no cleanup
+planning until the old projects were grouped. Projects 01–05 were reconstructed
+and committed before this Project 06 roadmap was written on 2026-12-16.
+
+This roadmap records all four requested outcomes. The current execution endpoint
+is Arc 01 and this roadmap. Integration, dependency changes and the code audit
+are subsequent work; no package publication, release or remote push is included
+in the migration. The code audit produces findings and dispositions; its scope
+does not silently include implementing every finding or the Canopy/Firebase
+proposals. Those historical studies have not been adopted for implementation.
+
+## Arc roadmap
+
+| Arc | Delivered capability and destination | Actual prerequisite | Current status |
+| --- | --- | --- | --- |
+| [arc01-planning-migration](arc01-planning-migration/arc-plan.md) | Historical planning lives on orphan `planning`; obsolete source planning/ODM homes retired; future sessions can find the records | Original docs, ignored workbench files and Git history | Implemented and self-checked; formal independent/Operator acceptance not claimed |
+| arc02-outstanding-work-integration | Review every change outside migration-start `main`, reconcile overlapping work, and integrate the requested outstanding source work into local `main` | Preserved refs/stash and the migrated history | Roadmap only; inspect remote freshness and actual source before detailing slices |
+| arc03-local-lykn-060 | Builds, tests and developer entrypoints use an identified local Lykn 0.6.0 build reproducibly | Arc 02 integration result; actual owning Lykn checkout/source/build and relevant guides | Roadmap only; no binary or package source selected speculatively |
+| arc04-lykn-code-audit | Full severity-graded code assessment with reproducible evidence and disposition of every finding | Integrated source and actual local 0.6.0 toolchain; Lykn skill and selected guides | Roadmap only; diagnosis before any separately scoped repairs |
+
+Arc 02 may need Arc 03's local toolchain to verify an integration candidate. If
+so, detail the shared prerequisite and adjust the execution order openly;
+preserve the distinct integration and toolchain outcomes.
+
+## Evidence already affecting the next work
+
+- Migration-start main: `ce1e6437130acc97820f4a588ae78209d9541bb8`.
+- `1daaa1edb6a1934c970d6baf6d7102c0fa8685a8` replaces local compiler/testing
+  imports with 0.5.2 registry pins. Its message says “Transient branch; do not
+  merge.” Both `origin/audit/0.6.0-reaudit` and
+  `origin/smoke/0.5.2-registry-pinned` point there in the inspected refs.
+- `e60af9dfef679e9aa83fdcd140a3b283ffa04112` descends from that commit and
+  changes test imports to a self-package key targeting build output. It reports
+  43 passing tests and identifies itself as scratch lang acceptance work.
+  `origin/smoke/link-current-testing` and
+  `origin/smoke/0.6-slice05-import-by-specifier` both point there.
+- The current request to review and integrate outstanding work supersedes the
+  old experiment's intent as a task direction. Preserve its warning and evaluate
+  the actual changes; do not mistake branch names for audit evidence or carry
+  0.5.2 pins into the final local-0.6.0 configuration without reconciliation.
+- Stash `54425c8` is a December 16 WIP based on the initial commit; it contains
+  `.gitignore` and `odm.toml` changes. Its ODM config matches the tracked config;
+  its ignore patterns are older than current main. Preserve the stash and
+  review it in Arc 02; do not blindly apply it over the migration.
+
+These observations use refs fetched earlier in the user's checkout, not a new
+remote fetch. Arc 02 must check for subsequent remote work. There was no
+`crates/` directory and no additional local prompt archive in the inspected
+repository. External lang worktree logs named in commits were not inspected.
+
+## Validation, workflow and authority
+
+The sibling `ledger.md` records the project outcomes. Each future arc will be
+detailed when next, using actual source evidence and the framework's open set.
+For the audit, load `/Users/oubiwann/lab/lykn/lang/skills/lykn/SKILL.md` plus its
+applicable guides and the code-auditing skill. Audit the complete owned surface,
+including `.lykn` modules/tests, workspace/package configuration, Makefile,
+workflows, public contracts, packaging and their system interactions.
+
+The default future workflow is Two-Contributor (CDC + CC), with real independent
+acceptance. Current author Sofie performed the requested documentation migration
+and its structural self-checks in this chat; those checks are attested, not an
+independent review. No additional contributor, reviewer verdict or historical
+acceptance has been invented. No implementation assignment for later arcs has
+been issued. Operator scope/decision authority remains with Duncan.
+
+## Version history
+
+- 2026-12-16 v1.0: Opened after reconstructing Projects 01–05. Recorded migration
+  as Arc 01 and the three remaining requested outcomes as subsequent arcs.

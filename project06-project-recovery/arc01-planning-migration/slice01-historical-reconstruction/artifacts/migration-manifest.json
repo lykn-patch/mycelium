@@ -1,0 +1,693 @@
+{
+  "reconstructed_on": "2026-12-16",
+  "source_main": "ce1e6437130acc97820f4a588ae78209d9541bb8",
+  "source_refs": "02ae964961365fc1daf9b40b3b08339e8a38dbeb refs/codex/turn-diffs/captures/1797443038739/1b929f5c-78ec-4954-ae3c-b0136bdc3fc1/base\n02ae964961365fc1daf9b40b3b08339e8a38dbeb refs/codex/turn-diffs/checkpoints/9618fda161bb78555b89a422d259f19f/38ae8f4cace73e245ef11325e483f305/1797441480314/19d81111-4ced-4e16-ba68-771dfd432891\nce1e6437130acc97820f4a588ae78209d9541bb8 refs/heads/main\nce1e6437130acc97820f4a588ae78209d9541bb8 refs/remotes/origin/HEAD\n1daaa1edb6a1934c970d6baf6d7102c0fa8685a8 refs/remotes/origin/audit/0.6.0-reaudit\nce1e6437130acc97820f4a588ae78209d9541bb8 refs/remotes/origin/main\n1daaa1edb6a1934c970d6baf6d7102c0fa8685a8 refs/remotes/origin/smoke/0.5.2-registry-pinned\ne60af9dfef679e9aa83fdcd140a3b283ffa04112 refs/remotes/origin/smoke/0.6-slice05-import-by-specifier\ne60af9dfef679e9aa83fdcd140a3b283ffa04112 refs/remotes/origin/smoke/link-current-testing\n54425c81f3d24b3b3fe7af065e5ddd5755dd32c7 refs/stash",
+  "sources": [
+    {
+      "path": "docs/design/01-draft/0001-mycelium-framework-architecture.md",
+      "kind": "git-tracked",
+      "sha256": "da1d022f24b7e51fd3719f5ba2d07126e93b316be3a4d42bd657741e11bc6fce",
+      "line_count": 427,
+      "date": "2026-04-24T00:14:41-05:00",
+      "commit": "d5b946e48d71039dd66c91e58db7e9710e248e8e",
+      "author_date": "2026-04-24T00:14:41-05:00",
+      "committer_date": "2026-04-24T00:14:41-05:00",
+      "blob": "27434a274ddeea4dea6a073789572099adb4450c",
+      "fragments": [
+        {
+          "source_start": 1,
+          "source_end": 427,
+          "target": "project01-framework-foundations/framework-design.md",
+          "target_start": 1,
+          "target_end": 427,
+          "sha256": "da1d022f24b7e51fd3719f5ba2d07126e93b316be3a4d42bd657741e11bc6fce"
+        }
+      ]
+    },
+    {
+      "path": "docs/dev/0001-mycelium-initial-workspaces-lyknmycl-lyknmycl-html.md",
+      "kind": "git-tracked",
+      "sha256": "1d8b3920a4f9773867acdb71de1a352d2ffa43a8f2caf11d007d9ed3fd719322",
+      "line_count": 437,
+      "date": "2026-04-24T00:14:41-05:00",
+      "commit": "d5b946e48d71039dd66c91e58db7e9710e248e8e",
+      "author_date": "2026-04-24T00:14:41-05:00",
+      "committer_date": "2026-04-24T00:14:41-05:00",
+      "blob": "78d8a7ebc0fbdfb60446bfea1e4bde090a96bc35",
+      "fragments": [
+        {
+          "source_start": 1,
+          "source_end": 437,
+          "target": "project01-framework-foundations/arc01-package-bootstrap/slice01-initial-workspaces/cc-prompt.md",
+          "target_start": 1,
+          "target_end": 437,
+          "sha256": "1d8b3920a4f9773867acdb71de1a352d2ffa43a8f2caf11d007d9ed3fd719322"
+        }
+      ]
+    },
+    {
+      "path": "docs/design/index.md",
+      "kind": "git-tracked",
+      "sha256": "b39c0b21671e7311ee83f9d8c5181bfa803d6cfa9301cb84eeb17ae9741e1dbf",
+      "line_count": 15,
+      "date": "2026-04-24T00:14:41-05:00",
+      "commit": "d5b946e48d71039dd66c91e58db7e9710e248e8e",
+      "author_date": "2026-04-24T00:14:41-05:00",
+      "committer_date": "2026-04-24T00:14:41-05:00",
+      "blob": "62ed83b21c60b85c760d198cac1fc644fa80c6d2",
+      "fragments": [
+        {
+          "source_start": 1,
+          "source_end": 15,
+          "target": "project01-framework-foundations/legacy-odm-index.md",
+          "target_start": 1,
+          "target_end": 15,
+          "sha256": "b39c0b21671e7311ee83f9d8c5181bfa803d6cfa9301cb84eeb17ae9741e1dbf"
+        }
+      ]
+    },
+    {
+      "path": "odm.toml",
+      "kind": "git-tracked",
+      "sha256": "2b6a9fa6bc9675c74419e4593a15665c0d5ea12d569b51cacd483095e791bd93",
+      "line_count": 14,
+      "date": "2026-04-24T00:14:41-05:00",
+      "commit": "d5b946e48d71039dd66c91e58db7e9710e248e8e",
+      "author_date": "2026-04-24T00:14:41-05:00",
+      "committer_date": "2026-04-24T00:14:41-05:00",
+      "blob": "c47b13188998c6318a55465740a3f9429a308434",
+      "fragments": [
+        {
+          "source_start": 1,
+          "source_end": 14,
+          "target": "project01-framework-foundations/legacy-odm-config.toml",
+          "target_start": 1,
+          "target_end": 14,
+          "sha256": "2b6a9fa6bc9675c74419e4593a15665c0d5ea12d569b51cacd483095e791bd93"
+        }
+      ]
+    },
+    {
+      "path": "workbench/DD-25-mycelium-framework-architecture.md",
+      "kind": "ignored-workbench",
+      "sha256": "fb5eb9889b817435853b515208743774bbb844e8f68c11e4b9ba5e742ebd6225",
+      "line_count": 413,
+      "date": "2026-04-22T13:59:18-05:00",
+      "mtime_ns": 1776884358328305831,
+      "mtime_iso": "2026-04-22T13:59:18.328306-05:00",
+      "warning": "mtime is a grouping hint, not proof of authorship or execution date; Git stores whole seconds",
+      "fragments": [
+        {
+          "source_start": 1,
+          "source_end": 413,
+          "target": "project01-framework-foundations/architecture-precursor.md",
+          "target_start": 1,
+          "target_end": 413,
+          "sha256": "fb5eb9889b817435853b515208743774bbb844e8f68c11e4b9ba5e742ebd6225"
+        }
+      ]
+    },
+    {
+      "path": "workbench/mycelium-framework-architecture.md",
+      "kind": "ignored-workbench",
+      "sha256": "4a75a696986c7c92db8f06f6d59f21d32f43d8c1e2aa6cc5e64192c81128ba23",
+      "line_count": 413,
+      "date": "2026-12-16T11:01:09-06:00",
+      "mtime_ns": 1797440469386833626,
+      "mtime_iso": "2026-12-16T11:01:09.386834-06:00",
+      "warning": "mtime is a grouping hint, not proof of authorship or execution date; Git stores whole seconds",
+      "fragments": [
+        {
+          "source_start": 1,
+          "source_end": 413,
+          "target": "project01-framework-foundations/framework-design.md",
+          "target_start": 15,
+          "target_end": 427,
+          "sha256": "4a75a696986c7c92db8f06f6d59f21d32f43d8c1e2aa6cc5e64192c81128ba23"
+        }
+      ],
+      "coalesced_into_higher_precedence_source": "docs/design/01-draft/0001-mycelium-framework-architecture.md"
+    },
+    {
+      "path": "workbench/cc-prompt-mycelium-initial-publish.md",
+      "kind": "ignored-workbench",
+      "sha256": "1d8b3920a4f9773867acdb71de1a352d2ffa43a8f2caf11d007d9ed3fd719322",
+      "line_count": 437,
+      "date": "2026-12-16T11:01:09-06:00",
+      "mtime_ns": 1797440469337833539,
+      "mtime_iso": "2026-12-16T11:01:09.337834-06:00",
+      "warning": "mtime is a grouping hint, not proof of authorship or execution date; Git stores whole seconds",
+      "fragments": [
+        {
+          "source_start": 1,
+          "source_end": 437,
+          "target": "project01-framework-foundations/arc01-package-bootstrap/slice01-initial-workspaces/cc-prompt.md",
+          "target_start": 1,
+          "target_end": 437,
+          "sha256": "1d8b3920a4f9773867acdb71de1a352d2ffa43a8f2caf11d007d9ed3fd719322"
+        }
+      ],
+      "coalesced_into_higher_precedence_source": "docs/dev/0001-mycelium-initial-workspaces-lyknmycl-lyknmycl-html.md"
+    },
+    {
+      "path": "workbench/bug-import-macros-jsr-resolution.md",
+      "kind": "ignored-workbench",
+      "sha256": "ca9a0636374031a34e8b5d5d7dc4b91f999f739005371365da23927f9a304b13",
+      "line_count": 169,
+      "date": "2026-12-16T11:01:09-06:00",
+      "mtime_ns": 1797440469285204400,
+      "mtime_iso": "2026-12-16T11:01:09.285204-06:00",
+      "warning": "mtime is a grouping hint, not proof of authorship or execution date; Git stores whole seconds",
+      "fragments": [
+        {
+          "source_start": 1,
+          "source_end": 169,
+          "target": "project01-framework-foundations/arc01-package-bootstrap/slice02-publishing-corrections/artifacts/bug-import-macros-jsr-resolution.md",
+          "target_start": 1,
+          "target_end": 169,
+          "sha256": "ca9a0636374031a34e8b5d5d7dc4b91f999f739005371365da23927f9a304b13"
+        }
+      ]
+    },
+    {
+      "path": "workbench/report-mycelium-bootstrap-issues.md",
+      "kind": "ignored-workbench",
+      "sha256": "952e0a87cb97b83af5658fe800edfcc2ca9e4971385cf288df8195199445f6e9",
+      "line_count": 535,
+      "date": "2026-12-16T11:01:09-06:00",
+      "mtime_ns": 1797440469492636899,
+      "mtime_iso": "2026-12-16T11:01:09.492637-06:00",
+      "warning": "mtime is a grouping hint, not proof of authorship or execution date; Git stores whole seconds",
+      "fragments": [
+        {
+          "source_start": 1,
+          "source_end": 535,
+          "target": "project01-framework-foundations/arc01-package-bootstrap/slice02-publishing-corrections/artifacts/report-mycelium-bootstrap-issues.md",
+          "target_start": 1,
+          "target_end": 535,
+          "sha256": "952e0a87cb97b83af5658fe800edfcc2ca9e4971385cf288df8195199445f6e9"
+        }
+      ]
+    },
+    {
+      "path": "workbench/proposed-skill-and-guide-additions.md",
+      "kind": "ignored-workbench",
+      "sha256": "54c9eed5dfe6332f61e2099f6eb115a5d6faaf3df74f48ac4a1798a8c0c706cc",
+      "line_count": 346,
+      "date": "2026-12-16T11:01:09-06:00",
+      "mtime_ns": 1797440469448939643,
+      "mtime_iso": "2026-12-16T11:01:09.448940-06:00",
+      "warning": "mtime is a grouping hint, not proof of authorship or execution date; Git stores whole seconds",
+      "fragments": [
+        {
+          "source_start": 1,
+          "source_end": 346,
+          "target": "project01-framework-foundations/arc01-package-bootstrap/slice02-publishing-corrections/artifacts/proposed-skill-and-guide-additions.md",
+          "target_start": 1,
+          "target_end": 346,
+          "sha256": "54c9eed5dfe6332f61e2099f6eb115a5d6faaf3df74f48ac4a1798a8c0c706cc"
+        }
+      ]
+    },
+    {
+      "path": "workbench/canopy-to-mycelium-conversion-analysis.md",
+      "kind": "ignored-workbench",
+      "sha256": "9fa448e820ea7b419d3d21d37cb5a2f1789eb24fbbefdd8b8217a4eeb8055d59",
+      "line_count": 544,
+      "date": "2026-04-22T14:39:26-05:00",
+      "mtime_ns": 1776886766432607594,
+      "mtime_iso": "2026-04-22T14:39:26.432608-05:00",
+      "warning": "mtime is a grouping hint, not proof of authorship or execution date; Git stores whole seconds",
+      "fragments": [
+        {
+          "source_start": 1,
+          "source_end": 47,
+          "target": "project02-canopy-conversion/project-plan.md",
+          "target_start": 29,
+          "target_end": 75,
+          "sha256": "7bee94a8959c990ee110b540b2f0dd2dff3f5eefd13ed4a281e98e5e7b710ba3"
+        },
+        {
+          "source_start": 477,
+          "source_end": 544,
+          "target": "project02-canopy-conversion/project-plan.md",
+          "target_start": 77,
+          "target_end": 144,
+          "sha256": "a869b1be53deb49340c7e0542bd7a13415138a9b04590182ea9abd1f1ff6b445"
+        },
+        {
+          "source_start": 323,
+          "source_end": 373,
+          "target": "project02-canopy-conversion/arc01-framework-prerequisites/arc-plan.md",
+          "target_start": 7,
+          "target_end": 57,
+          "sha256": "060c111a978702c837a6aab8c802030bf34c6b4bdd39d3875751ea1f2b27fdd9"
+        },
+        {
+          "source_start": 48,
+          "source_end": 63,
+          "target": "project02-canopy-conversion/arc02-foundation/arc-plan.md",
+          "target_start": 7,
+          "target_end": 22,
+          "sha256": "c4ab42ff90bf7a3a699d38e4b97b9d13eec9f8af25f874334e9f3c376f0ca9d5"
+        },
+        {
+          "source_start": 117,
+          "source_end": 152,
+          "target": "project02-canopy-conversion/arc02-foundation/arc-plan.md",
+          "target_start": 24,
+          "target_end": 59,
+          "sha256": "4c953b202c049a65e21a8013b7003dfcbefd0dc870a66bdede185ad58e07d136"
+        },
+        {
+          "source_start": 374,
+          "source_end": 386,
+          "target": "project02-canopy-conversion/arc02-foundation/arc-plan.md",
+          "target_start": 61,
+          "target_end": 73,
+          "sha256": "b42a7c2dca7baafc6e242c3f8484ad020e307ab51e2c32c0b6d8cdc528fa12e1"
+        },
+        {
+          "source_start": 387,
+          "source_end": 401,
+          "target": "project02-canopy-conversion/arc03-domain-models/arc-plan.md",
+          "target_start": 7,
+          "target_end": 21,
+          "sha256": "538d3b83b0328f6ed58d2b1feb3f1f417a42b38f2d101f20aa416bed5ad43590"
+        },
+        {
+          "source_start": 402,
+          "source_end": 410,
+          "target": "project02-canopy-conversion/arc04-domain-adts/arc-plan.md",
+          "target_start": 7,
+          "target_end": 15,
+          "sha256": "ee10346566ec434ff025f7145ab27bd30a9969b7277114e8810613f5f75edf74"
+        },
+        {
+          "source_start": 64,
+          "source_end": 116,
+          "target": "project02-canopy-conversion/arc05-route-tree/arc-plan.md",
+          "target_start": 7,
+          "target_end": 59,
+          "sha256": "b5f8a442475e019d836736571ab3d12f01f9b7bbb8cbeed776782c8de1d5336c"
+        },
+        {
+          "source_start": 411,
+          "source_end": 422,
+          "target": "project02-canopy-conversion/arc05-route-tree/arc-plan.md",
+          "target_start": 61,
+          "target_end": 72,
+          "sha256": "42c946f71c73a8cc43f277b0282277a0e6a56f9c3fe401a7efa2fd10da2b1d5f"
+        },
+        {
+          "source_start": 153,
+          "source_end": 239,
+          "target": "project02-canopy-conversion/arc06-components/arc-plan.md",
+          "target_start": 7,
+          "target_end": 93,
+          "sha256": "427b057f7a292ea4cf9b69c3f073ae624276f5405565a03d69e5e68c8764ce34"
+        },
+        {
+          "source_start": 268,
+          "source_end": 293,
+          "target": "project02-canopy-conversion/arc06-components/arc-plan.md",
+          "target_start": 95,
+          "target_end": 120,
+          "sha256": "a5389adfe27296defea783bd975314fdebc1ec10c2515234f2ff10ec14956a88"
+        },
+        {
+          "source_start": 423,
+          "source_end": 444,
+          "target": "project02-canopy-conversion/arc06-components/arc-plan.md",
+          "target_start": 122,
+          "target_end": 143,
+          "sha256": "1dcb02578d53f24125d872e911b8a681d31bd610c3544c2e1ee3546f36808c31"
+        },
+        {
+          "source_start": 240,
+          "source_end": 252,
+          "target": "project02-canopy-conversion/arc07-styling-assets/arc-plan.md",
+          "target_start": 7,
+          "target_end": 19,
+          "sha256": "91e0505745262d003bd18c14bb79f68e604a75c1af1c9f0041a298d8b68e7c23"
+        },
+        {
+          "source_start": 445,
+          "source_end": 453,
+          "target": "project02-canopy-conversion/arc07-styling-assets/arc-plan.md",
+          "target_start": 21,
+          "target_end": 29,
+          "sha256": "f0e51dd53e46f169db989b60c6e582ff7e071c54cac0b6d520c54b2b44df0fc8"
+        },
+        {
+          "source_start": 294,
+          "source_end": 322,
+          "target": "project02-canopy-conversion/arc08-build-test-deploy/arc-plan.md",
+          "target_start": 7,
+          "target_end": 35,
+          "sha256": "aefdad02f04f7e6f09c72d368f09dc2d4d1953676368ce98a7b232de80e88c92"
+        },
+        {
+          "source_start": 454,
+          "source_end": 465,
+          "target": "project02-canopy-conversion/arc08-build-test-deploy/arc-plan.md",
+          "target_start": 37,
+          "target_end": 48,
+          "sha256": "b6ba366b72a7abe88403b6f5d68b604a77dd912ba947fc2e2e3d1d21dbc37deb"
+        },
+        {
+          "source_start": 253,
+          "source_end": 267,
+          "target": "project02-canopy-conversion/arc09-verification-hardening/arc-plan.md",
+          "target_start": 7,
+          "target_end": 21,
+          "sha256": "6488217ea17fa9233297e44831dcd8bad53c8f2fa467a12f6e60e839345223e0"
+        },
+        {
+          "source_start": 466,
+          "source_end": 476,
+          "target": "project02-canopy-conversion/arc09-verification-hardening/arc-plan.md",
+          "target_start": 23,
+          "target_end": 33,
+          "sha256": "74e4dea3200b26df10a82b9000f5b1c816e1473b5c1c391668116dc9a7e910e1"
+        }
+      ]
+    },
+    {
+      "path": "workbench/firebase-deno-lykn-analysis.md",
+      "kind": "ignored-workbench",
+      "sha256": "54109362dcddd4002c25dc6edd0ec471e4fbd4ad3879cee44279279d9bfa8c10",
+      "line_count": 507,
+      "date": "2026-04-22T14:59:09-05:00",
+      "mtime_ns": 1776887949010408624,
+      "mtime_iso": "2026-04-22T14:59:09.010409-05:00",
+      "warning": "mtime is a grouping hint, not proof of authorship or execution date; Git stores whole seconds",
+      "fragments": [
+        {
+          "source_start": 1,
+          "source_end": 92,
+          "target": "project03-firebase-auth/project-plan.md",
+          "target_start": 26,
+          "target_end": 117,
+          "sha256": "f51a643ce65594560d264a1c8f1fce380a9a5b07366227eaa48448b78bd2833c"
+        },
+        {
+          "source_start": 471,
+          "source_end": 507,
+          "target": "project03-firebase-auth/project-plan.md",
+          "target_start": 119,
+          "target_end": 155,
+          "sha256": "2004cd6831ec58a7ae92d93f8967f1874185a172a8839d16be2816edfaa207b0"
+        },
+        {
+          "source_start": 93,
+          "source_end": 136,
+          "target": "project03-firebase-auth/arc01-research-validation/arc-plan.md",
+          "target_start": 7,
+          "target_end": 50,
+          "sha256": "46bb9832c4ee5af02b57131bc107501e9381a8eea8f1259a59c8ce7fe1901645"
+        },
+        {
+          "source_start": 373,
+          "source_end": 418,
+          "target": "project03-firebase-auth/arc01-research-validation/arc-plan.md",
+          "target_start": 52,
+          "target_end": 97,
+          "sha256": "54d730812067d2e8e23ab8cb5cd7f07f4ea290a843364d1d2905ab51d8fd2047"
+        },
+        {
+          "source_start": 208,
+          "source_end": 310,
+          "target": "project03-firebase-auth/arc02-core-auth/arc-plan.md",
+          "target_start": 7,
+          "target_end": 109,
+          "sha256": "ceb8d46ad99799d7cd54f770e837ba10011c0ce3bd4bc383c5481eb1794aca35"
+        },
+        {
+          "source_start": 330,
+          "source_end": 372,
+          "target": "project03-firebase-auth/arc02-core-auth/arc-plan.md",
+          "target_start": 111,
+          "target_end": 153,
+          "sha256": "a3d418b33efb3d2fc7a1ad1bf52be1524c0c7c443ce444a05fcbac36de949b8a"
+        },
+        {
+          "source_start": 419,
+          "source_end": 430,
+          "target": "project03-firebase-auth/arc02-core-auth/arc-plan.md",
+          "target_start": 155,
+          "target_end": 166,
+          "sha256": "b599a2264081f9dfac04e359c4e7f5df7219d2b8e8bb1e3e227eef152651d618"
+        },
+        {
+          "source_start": 311,
+          "source_end": 325,
+          "target": "project03-firebase-auth/arc03-user-management/arc-plan.md",
+          "target_start": 7,
+          "target_end": 21,
+          "sha256": "b17d578f5cfa190ea80f93a53c42c3f6470990cf6514d2f2e75f79b2e4e21eb1"
+        },
+        {
+          "source_start": 431,
+          "source_end": 441,
+          "target": "project03-firebase-auth/arc03-user-management/arc-plan.md",
+          "target_start": 23,
+          "target_end": 33,
+          "sha256": "2b028304b852142134ad19be6d5c111a87e1360f51b204ab4d9dd72cc32e5988"
+        },
+        {
+          "source_start": 326,
+          "source_end": 329,
+          "target": "project03-firebase-auth/arc04-supporting-infrastructure/arc-plan.md",
+          "target_start": 7,
+          "target_end": 10,
+          "sha256": "e62eda3a2deb9e352a85484be93f70a3720a4c5f66dcec86cf9c8063bfb31a62"
+        },
+        {
+          "source_start": 442,
+          "source_end": 450,
+          "target": "project03-firebase-auth/arc04-supporting-infrastructure/arc-plan.md",
+          "target_start": 12,
+          "target_end": 20,
+          "sha256": "363451bbd8be87c919ac5a6dbaa3e47611e0b3f252c52170ba61dc14e111581e"
+        },
+        {
+          "source_start": 451,
+          "source_end": 460,
+          "target": "project03-firebase-auth/arc05-testing-validation/arc-plan.md",
+          "target_start": 7,
+          "target_end": 16,
+          "sha256": "f5a0a113278924db7d163e038c74319c304ed49e22a7746f4eafed69dca5c72a"
+        },
+        {
+          "source_start": 137,
+          "source_end": 207,
+          "target": "project03-firebase-auth/arc06-lykn-adts/arc-plan.md",
+          "target_start": 7,
+          "target_end": 77,
+          "sha256": "527719ec1b89413f87520dd99bea47dc7d83745bfeae1b5ec38c76593945666e"
+        },
+        {
+          "source_start": 461,
+          "source_end": 470,
+          "target": "project03-firebase-auth/arc06-lykn-adts/arc-plan.md",
+          "target_start": 79,
+          "target_end": 88,
+          "sha256": "0110252415dcd79fa39d2b15282de23991c2eae1fa41524f8073979cce11edcd"
+        }
+      ]
+    }
+  ],
+  "outputs": {
+    "project01-framework-foundations/framework-design.md": {
+      "sha256": "da1d022f24b7e51fd3719f5ba2d07126e93b316be3a4d42bd657741e11bc6fce",
+      "date": "2026-04-24T00:14:41-05:00",
+      "author_date": "2026-04-24T00:14:41-05:00"
+    },
+    "project01-framework-foundations/arc01-package-bootstrap/slice01-initial-workspaces/cc-prompt.md": {
+      "sha256": "1d8b3920a4f9773867acdb71de1a352d2ffa43a8f2caf11d007d9ed3fd719322",
+      "date": "2026-04-24T00:14:41-05:00",
+      "author_date": "2026-04-24T00:14:41-05:00"
+    },
+    "project01-framework-foundations/legacy-odm-index.md": {
+      "sha256": "b39c0b21671e7311ee83f9d8c5181bfa803d6cfa9301cb84eeb17ae9741e1dbf",
+      "date": "2026-04-24T00:14:41-05:00",
+      "author_date": "2026-04-24T00:14:41-05:00"
+    },
+    "project01-framework-foundations/legacy-odm-config.toml": {
+      "sha256": "2b6a9fa6bc9675c74419e4593a15665c0d5ea12d569b51cacd483095e791bd93",
+      "date": "2026-04-24T00:14:41-05:00",
+      "author_date": "2026-04-24T00:14:41-05:00"
+    },
+    "project01-framework-foundations/architecture-precursor.md": {
+      "sha256": "fb5eb9889b817435853b515208743774bbb844e8f68c11e4b9ba5e742ebd6225",
+      "date": "2026-04-22T13:59:18-05:00",
+      "author_date": "2026-04-22T13:59:18-05:00"
+    },
+    "project01-framework-foundations/arc01-package-bootstrap/slice02-publishing-corrections/artifacts/bug-import-macros-jsr-resolution.md": {
+      "sha256": "ca9a0636374031a34e8b5d5d7dc4b91f999f739005371365da23927f9a304b13",
+      "date": "2026-12-16T11:01:09-06:00",
+      "author_date": "2026-12-16T11:01:09-06:00"
+    },
+    "project01-framework-foundations/arc01-package-bootstrap/slice02-publishing-corrections/artifacts/report-mycelium-bootstrap-issues.md": {
+      "sha256": "952e0a87cb97b83af5658fe800edfcc2ca9e4971385cf288df8195199445f6e9",
+      "date": "2026-12-16T11:01:09-06:00",
+      "author_date": "2026-12-16T11:01:09-06:00"
+    },
+    "project01-framework-foundations/arc01-package-bootstrap/slice02-publishing-corrections/artifacts/proposed-skill-and-guide-additions.md": {
+      "sha256": "54c9eed5dfe6332f61e2099f6eb115a5d6faaf3df74f48ac4a1798a8c0c706cc",
+      "date": "2026-12-16T11:01:09-06:00",
+      "author_date": "2026-12-16T11:01:09-06:00"
+    },
+    "project01-framework-foundations/project-plan.md": {
+      "sha256": "0801d5912ed26cbdbcbedbceea1e8bdc4915f11b2a031d8152b924c344167f0e",
+      "date": "2026-04-24T00:14:41-05:00",
+      "author_date": "2026-04-24T00:14:41-05:00"
+    },
+    "project01-framework-foundations/arc01-package-bootstrap/arc-plan.md": {
+      "sha256": "246c78df4cbf017f13ad1f8b9f087bc1844dd9c533cf6dcea6524988b053a32b",
+      "date": "2026-04-24T00:14:41-05:00",
+      "author_date": "2026-04-24T00:14:41-05:00"
+    },
+    "project01-framework-foundations/arc01-package-bootstrap/slice01-initial-workspaces/slice-plan.md": {
+      "sha256": "2c67be1ba52896409c8dae6694574f902d6e78cf00733db8dd970fbd0d3156ed",
+      "date": "2026-04-24T00:14:41-05:00",
+      "author_date": "2026-04-24T00:14:41-05:00"
+    },
+    "project01-framework-foundations/arc01-package-bootstrap/slice01-initial-workspaces/ledger.md": {
+      "sha256": "29e7e18cd457115d6bd719e740f18f7b454785a978d377e55e3261842815b49e",
+      "date": "2026-04-24T00:14:41-05:00",
+      "author_date": "2026-04-24T00:14:41-05:00"
+    },
+    "project02-canopy-conversion/project-plan.md": {
+      "sha256": "b633245554962bd2ba2338d2004eea49a90d731d6dde013adad337022d8fadc0",
+      "date": "2026-04-22T14:39:26-05:00",
+      "author_date": "2026-04-22T14:39:26-05:00"
+    },
+    "project02-canopy-conversion/arc01-framework-prerequisites/arc-plan.md": {
+      "sha256": "92b06458348964b79a4cf0116ca1bf14e25f3c45838f12dab41ffb7ef6384f77",
+      "date": "2026-04-22T14:39:26-05:00",
+      "author_date": "2026-04-22T14:39:26-05:00"
+    },
+    "project02-canopy-conversion/arc02-foundation/arc-plan.md": {
+      "sha256": "f5ecf8d48876ce1cf99b4c30c0b3403913be34b0300a0e3a30af6a24a7d3e042",
+      "date": "2026-04-22T14:39:26-05:00",
+      "author_date": "2026-04-22T14:39:26-05:00"
+    },
+    "project02-canopy-conversion/arc03-domain-models/arc-plan.md": {
+      "sha256": "f93d887c68f2db3dcae2fa1f4bfd8db9efbb7b2ce1f1c541d1a5bbe8fd9703af",
+      "date": "2026-04-22T14:39:26-05:00",
+      "author_date": "2026-04-22T14:39:26-05:00"
+    },
+    "project02-canopy-conversion/arc04-domain-adts/arc-plan.md": {
+      "sha256": "5bf2feb635e3cff5ae6eb50e65be6a4f7ad918798dbc26379f3d5b95ece53668",
+      "date": "2026-04-22T14:39:26-05:00",
+      "author_date": "2026-04-22T14:39:26-05:00"
+    },
+    "project02-canopy-conversion/arc05-route-tree/arc-plan.md": {
+      "sha256": "0e43d3ee2b101ef8d5fbf516473106f65d7185ca202de93872a72598c2fdce88",
+      "date": "2026-04-22T14:39:26-05:00",
+      "author_date": "2026-04-22T14:39:26-05:00"
+    },
+    "project02-canopy-conversion/arc06-components/arc-plan.md": {
+      "sha256": "a8b522edf7a56b3b4e42df285b0729d0906dbd03d23631145f17cfd6d7185c5b",
+      "date": "2026-04-22T14:39:26-05:00",
+      "author_date": "2026-04-22T14:39:26-05:00"
+    },
+    "project02-canopy-conversion/arc07-styling-assets/arc-plan.md": {
+      "sha256": "486867a0370fe52cd65bcf9fda657a56949780123fef992a8bb9adc806b7a079",
+      "date": "2026-04-22T14:39:26-05:00",
+      "author_date": "2026-04-22T14:39:26-05:00"
+    },
+    "project02-canopy-conversion/arc08-build-test-deploy/arc-plan.md": {
+      "sha256": "ac35a6e19a1040c9369fd0d014dd9f3e4cbc1422f0e9f99d022bd80bdfc972a2",
+      "date": "2026-04-22T14:39:26-05:00",
+      "author_date": "2026-04-22T14:39:26-05:00"
+    },
+    "project02-canopy-conversion/arc09-verification-hardening/arc-plan.md": {
+      "sha256": "4565af7784bf177df7439878f34292b5aaef1b2b6507bd4682a7e37258bda8ea",
+      "date": "2026-04-22T14:39:26-05:00",
+      "author_date": "2026-04-22T14:39:26-05:00"
+    },
+    "project03-firebase-auth/project-plan.md": {
+      "sha256": "b41e493ce00064ebf7781bd2404630a7f127c1eee754eef882c8ca33a5642816",
+      "date": "2026-04-22T14:59:09-05:00",
+      "author_date": "2026-04-22T14:59:09-05:00"
+    },
+    "project03-firebase-auth/arc01-research-validation/arc-plan.md": {
+      "sha256": "5009cabbe5a43b28c7cec2605382ba71afcb0f037d214245a0a2148d3cb82938",
+      "date": "2026-04-22T14:59:09-05:00",
+      "author_date": "2026-04-22T14:59:09-05:00"
+    },
+    "project03-firebase-auth/arc02-core-auth/arc-plan.md": {
+      "sha256": "e5c8d1cd45191871de45949505b2edeb729f074b970c29977d94f62f4b079cde",
+      "date": "2026-04-22T14:59:09-05:00",
+      "author_date": "2026-04-22T14:59:09-05:00"
+    },
+    "project03-firebase-auth/arc03-user-management/arc-plan.md": {
+      "sha256": "23f737b7483a76e3cf5a9e5cfc52825d08942901647eda979e471a97d903932a",
+      "date": "2026-04-22T14:59:09-05:00",
+      "author_date": "2026-04-22T14:59:09-05:00"
+    },
+    "project03-firebase-auth/arc04-supporting-infrastructure/arc-plan.md": {
+      "sha256": "f29b109f9f402a4abce5c5d028989130ec6b21468d51d11e5fd443bc07ffcfb6",
+      "date": "2026-04-22T14:59:09-05:00",
+      "author_date": "2026-04-22T14:59:09-05:00"
+    },
+    "project03-firebase-auth/arc05-testing-validation/arc-plan.md": {
+      "sha256": "c5146bd8567f604019d96f9fd18fccec6bc72a44898d5736e94048a88ecbf581",
+      "date": "2026-04-22T14:59:09-05:00",
+      "author_date": "2026-04-22T14:59:09-05:00"
+    },
+    "project03-firebase-auth/arc06-lykn-adts/arc-plan.md": {
+      "sha256": "c953d0643163f1354135229f04cb657d672d4c8f894d5188eeb7b0712a8fc1fb",
+      "date": "2026-04-22T14:59:09-05:00",
+      "author_date": "2026-04-22T14:59:09-05:00"
+    },
+    "project01-framework-foundations/arc01-package-bootstrap/slice01-initial-workspaces/artifacts/5af0d3c-commit.md": {
+      "sha256": "bd4b9488af9dee4e06589029e81ac42ea39c3e4363943b1ca78386b3fc35f4cb",
+      "date": "2026-04-23T23:53:28-05:00",
+      "author_date": "2026-04-23T23:53:28-05:00"
+    },
+    "project01-framework-foundations/arc01-package-bootstrap/slice01-initial-workspaces/artifacts/5007b09-commit.md": {
+      "sha256": "a7cba8373ede2c49fb112e63a8f6a56efd60ba28bbd90cc963cf9da354bdcba1",
+      "date": "2026-04-24T01:06:26-05:00",
+      "author_date": "2026-04-24T01:06:26-05:00"
+    },
+    "project01-framework-foundations/arc01-package-bootstrap/slice02-publishing-corrections/artifacts/31dcb9b-commit.md": {
+      "sha256": "5503d60c713241fc1c334a4d2258cdf75bc43c42396af21a2940c7d2dd7f7314",
+      "date": "2026-04-24T01:14:07-05:00",
+      "author_date": "2026-04-24T01:14:07-05:00"
+    },
+    "project01-framework-foundations/arc01-package-bootstrap/slice02-publishing-corrections/artifacts/9b5bc64-commit.md": {
+      "sha256": "2dabf871848bd66bd648f9d569713538d4de801a19d782f9395d3eb574a6a6c8",
+      "date": "2026-04-24T01:25:52-05:00",
+      "author_date": "2026-04-24T01:25:52-05:00"
+    },
+    "project01-framework-foundations/arc01-package-bootstrap/slice02-publishing-corrections/artifacts/80d3ebd-commit.md": {
+      "sha256": "59a9eb4da2b22fb5f1f08999e5137c71951e8544adf3622e84c9e688687f8a67",
+      "date": "2026-04-24T03:14:14-05:00",
+      "author_date": "2026-04-24T03:13:53-05:00"
+    },
+    "project01-framework-foundations/arc01-package-bootstrap/slice02-publishing-corrections/artifacts/ce1e643-commit.md": {
+      "sha256": "6b2acece7e6a81a6adc26710248411fdabb78266ec495efc68d200a05a9f18e7",
+      "date": "2026-04-24T03:30:45-05:00",
+      "author_date": "2026-04-24T03:30:45-05:00"
+    },
+    "project01-framework-foundations/arc01-package-bootstrap/slice02-publishing-corrections/slice-plan.md": {
+      "sha256": "77d3a893ca3db601daa0b7bad456888f30e3c7de82567dde4bdf0a00e6690884",
+      "date": "2026-04-24T03:30:45-05:00",
+      "author_date": "2026-04-24T03:30:45-05:00"
+    },
+    "project04-registry-smoke/project-plan.md": {
+      "sha256": "2e9f1f30caba945ebe00a3593d1913f1a75b0fe068fea218997f98c724cdc03a",
+      "date": "2026-05-10T21:35:26-05:00",
+      "author_date": "2026-05-10T21:35:26-05:00"
+    },
+    "project05-build-output-smoke/project-plan.md": {
+      "sha256": "5a1ebc6b167e8037fc7a5cc29db51f36729feafb4be8c61f7dcdcbcd3ce23b4d",
+      "date": "2026-07-23T21:25:02-05:00",
+      "author_date": "2026-07-23T21:25:02-05:00"
+    }
+  }
+}
