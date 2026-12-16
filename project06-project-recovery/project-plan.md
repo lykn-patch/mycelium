@@ -19,10 +19,11 @@ Duncan requested the historical planning reorganization first, with no cleanup
 planning until the old projects were grouped. Projects 01–05 were reconstructed
 and committed before this Project 06 roadmap was written on 2026-12-16.
 
-This roadmap records all four requested outcomes. The current execution endpoint
-is Arc 01 and this roadmap. Integration, dependency changes and the code audit
-are subsequent work; no package publication, release or remote push is included
-in the migration. The code audit produces findings and dispositions; its scope
+This roadmap records all four requested outcomes. Duncan authorized Arc 02 on
+2026-12-16 after the migration: review all outstanding branches/stash, reconcile
+the smoke-test changes and integrate everything needing preservation into local
+main. The current execution endpoint is Arc 02. No package publication, release
+or remote push is included. The code audit produces findings and dispositions; its scope
 does not silently include implementing every finding or the Canopy/Firebase
 proposals. Those historical studies have not been adopted for implementation.
 
@@ -31,7 +32,7 @@ proposals. Those historical studies have not been adopted for implementation.
 | Arc | Delivered capability and destination | Actual prerequisite | Current status |
 | --- | --- | --- | --- |
 | [arc01-planning-migration](arc01-planning-migration/arc-plan.md) | Historical planning lives on orphan `planning`; obsolete source planning/ODM homes retired; future sessions can find the records | Original docs, ignored workbench files and Git history | Implemented and self-checked; formal independent/Operator acceptance not claimed |
-| arc02-outstanding-work-integration | Review every change outside migration-start `main`, reconcile overlapping work, and integrate the requested outstanding source work into local `main` | Preserved refs/stash and the migrated history | Roadmap only; inspect remote freshness and actual source before detailing slices |
+| [arc02-outstanding-work-integration](arc02-outstanding-work-integration/arc-plan.md) | Review every change outside migration-start `main`, reconcile overlapping work, and integrate the requested outstanding source work into local `main` | Preserved refs/stash and the migrated history | Active; freshly fetched refs and complete distinct-diff/stash inspection recorded |
 | arc03-local-lykn-060 | Builds, tests and developer entrypoints use an identified local Lykn 0.6.0 build reproducibly | Arc 02 integration result; actual owning Lykn checkout/source/build and relevant guides | Roadmap only; no binary or package source selected speculatively |
 | arc04-lykn-code-audit | Full severity-graded code assessment with reproducible evidence and disposition of every finding | Integrated source and actual local 0.6.0 toolchain; Lykn skill and selected guides | Roadmap only; diagnosis before any separately scoped repairs |
 
@@ -85,3 +86,6 @@ been issued. Operator scope/decision authority remains with Duncan.
 
 - 2026-12-16 v1.0: Opened after reconstructing Projects 01–05. Recorded migration
   as Arc 01 and the three remaining requested outcomes as subsequent arcs.
+- 2026-12-16 v1.1: Duncan authorized Arc 02 execution and local integration.
+  Opened one reconciliation slice. Existing local Lykn 0.6.0 is used for focused
+  validation; Arc 03's reproducible toolchain/entrypoint adoption remains separate.
