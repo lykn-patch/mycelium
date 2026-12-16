@@ -1,7 +1,7 @@
 ---
 project: project06-project-recovery
 status: active
-version: "1.2"
+version: "1.3"
 depends-on: []
 blocks: []
 related: [project01-framework-foundations, project02-canopy-conversion, project03-firebase-auth, project04-registry-smoke, project05-build-output-smoke]
@@ -23,7 +23,8 @@ and committed before this Project 06 roadmap was written on 2026-12-16.
 This roadmap records all four requested outcomes. Duncan authorized Arc 02 on
 2026-12-16 after the migration: review all outstanding branches/stash, reconcile
 the smoke-test changes and integrate everything needing preservation into local
-main. The current execution endpoint is Arc 02. No package publication, release
+main. Duncan subsequently authorized Arc 03's local toolchain, macro resolution
+and full-check work. The current execution endpoint is Arc 03. No package publication, release
 or remote push is included. The code audit produces findings and dispositions; its scope
 does not silently include implementing every finding or the Canopy/Firebase
 proposals. Those historical studies have not been adopted for implementation.
@@ -34,7 +35,7 @@ proposals. Those historical studies have not been adopted for implementation.
 | --- | --- | --- | --- |
 | [arc01-planning-migration](arc01-planning-migration/arc-plan.md) | Historical planning lives on orphan `planning`; obsolete source planning/ODM homes retired; future sessions can find the records | Original docs, ignored workbench files and Git history | Implemented and self-checked; formal independent/Operator acceptance not claimed |
 | [arc02-outstanding-work-integration](arc02-outstanding-work-integration/arc-plan.md) | Review every change outside migration-start `main`, reconcile overlapping work, and integrate the requested outstanding source work into local `main` | Preserved refs/stash and the migrated history | Integrated ffd935e; 43 tests pass and source lint clean; full build/semantic-check gates remain open for Arc 03; independent acceptance not claimed |
-| arc03-local-lykn-060 | Builds, tests and developer entrypoints use an identified local Lykn 0.6.0 build reproducibly | Arc 02 integration result; actual owning Lykn checkout/source/build and relevant guides | Next: adopt reproducible local toolchain and normal entrypoints; resolve the observed local-macro alias blocker, then rerun full build/check/test |
+| [arc03-local-lykn-060](arc03-local-lykn-060/arc-plan.md) | Builds, tests and developer entrypoints use an identified local Lykn 0.6.0 build reproducibly | Arc 02 integration result; actual owning Lykn checkout/source/build and relevant guides | Active: pinned local source bootstrap, matching prefix-resolved macros and normal entrypoint validation |
 | arc04-lykn-code-audit | Full severity-graded code assessment with reproducible evidence and disposition of every finding | Integrated source and actual local 0.6.0 toolchain; Lykn skill and selected guides | Roadmap only; diagnosis before any separately scoped repairs |
 
 Arc 02 may need Arc 03's local toolchain to verify an integration candidate. If
@@ -96,6 +97,11 @@ been issued. Operator scope/decision authority remains with Duncan.
   workspace build and native semantic check remain blocked by existing local
   macro-alias resolution; these checks remain explicit Arc 03 obligations.
   No independent acceptance or full-audit completion is inferred.
+
+- 2026-12-16 v1.3: Duncan authorized Arc 03. Opened the local toolchain slice
+  using immutable 0.6.0 source c12e0da7 and project-root testing prefix imports.
+  Applied the requested co-author instructions before new commits. No upstream
+  compiler patch is needed for this supported Mycelium configuration.
 
 ## Arc 02 findings carried forward
 
