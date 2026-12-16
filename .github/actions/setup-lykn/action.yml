@@ -1,0 +1,22 @@
+name: Build local Lykn
+description: Build the pinned 0.6.0 CLI and stage its matching local testing macros
+runs:
+  using: composite
+  steps:
+    - uses: dtolnay/rust-toolchain@1.97.0
+    - uses: denoland/setup-deno@v2
+      with:
+        deno-version: v2.x
+    - name: Read pinned source revision
+      id: source
+      shell: bash
+      run: echo "revision=$(make --no-print-directory -s lykn-revision)" >> "$GITHUB_OUTPUT"
+    - name: Checkout pinned Lykn source
+      uses: actions/checkout@v4
+      with:
+        repository: lykn-lang/lykn
+        ref: ${{ steps.source.outputs.revision }}
+        path: .lykn-source
+    - name: Build local CLI and stage matching macros
+      shell: bash
+      run: make bootstrap LYKN_SOURCE="$GITHUB_WORKSPACE/.lykn-source"

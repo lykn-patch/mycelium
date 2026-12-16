@@ -1,4 +1,4 @@
-(import-macros "testing" (test is is-equal is-thrown))
+(import-macros "testing/mod.lykn" (test is is-equal is-thrown))
 (import "mycl-html/void-elements.js" (is-void-element))
 (import "mycl-html/render.js" (html))
 

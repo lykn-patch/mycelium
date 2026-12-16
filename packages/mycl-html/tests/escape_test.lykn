@@ -1,4 +1,4 @@
-(import-macros "testing" (test is-equal))
+(import-macros "testing/mod.lykn" (test is-equal))
 (import "mycl-html/escape.js" (escape-text escape-attr))
 
 (test "escape-text: ampersand"

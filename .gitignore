@@ -4,16 +4,15 @@ node_modules/
 target/
 *.js.map
 /bin
+/Makefile.local
+/.lykn-source/
 /workbench
 /.claude
 /assets/images/logo/drafts
 /assets/ai/ai-*
 dist
 /.npmrc
-deno.lock
 
-# Compiled JS output (in-place alongside .lykn source)
-# Gitignored because we publish via lykn publish (which runs
-# lykn build --dist), not deno publish from the source tree.
+# Legacy in-place output remains ignored. Normal builds use target/lykn/.
 packages/*/*.js
 packages/*/*.d.ts

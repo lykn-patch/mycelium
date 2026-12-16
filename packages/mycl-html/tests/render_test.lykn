@@ -1,4 +1,4 @@
-(import-macros "testing" (test is-equal is-thrown))
+(import-macros "testing/mod.lykn" (test is-equal is-thrown))
 (import "mycl-html/render.js" (html))
 
 ;; --- Basic elements ---

@@ -13,37 +13,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Setup Rust toolchain
-        uses: dtolnay/rust-toolchain@stable
+      - uses: ./.github/actions/setup-lykn
 
-      - name: Install Deno
-        uses: denoland/setup-deno@v2
-        with:
-          deno-version: v2.x
-
-      - name: Install lykn
-        run: cargo install lykn@0.5.0 --locked
-
-      # lykn test requires the JS compiler (lang/) and testing macros
-      # (testing/) at paths matching project.json imports. Clone the
-      # lykn repo as a sibling so ../lang/packages/{lang,testing}/ resolve.
-      # This is a workaround for the import-macros JSR resolution bug
-      # (see workbench/bug-import-macros-jsr-resolution.md).
-      - name: Checkout lykn (for lang/ and testing/ imports)
-        uses: actions/checkout@v4
-        with:
-          repository: oxur/lykn
-          ref: main
-          path: ../lang
-
-      - name: Lint
-        run: make lint
-
-      - name: Build
-        run: make build
-
-      - name: Test
-        run: make test-html
+      - name: Full checks
+        run: make check
 
       - name: Verify dist staging
         run: make dist

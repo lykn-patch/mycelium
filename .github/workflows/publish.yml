@@ -1,97 +1,47 @@
-# IMPORTANT: The NPM_TOKEN must be an Automation token scoped to the entire
-# @lykn org, NOT a single package. A token scoped to @lykn/lykn (or any
-# individual package) will return 404 when publishing other @lykn/* packages.
-
+# Manual workspace publication through the local Lykn CLI. Versions come from
+# package deno.json files; this workflow does not bump versions or create tags.
+# NPM_TOKEN must cover both @lykn workspace packages, not just a single package.
 name: Publish
 
 on:
   workflow_dispatch:
     inputs:
-      package:
-        description: "Package to publish (mycl or mycl-html)"
+      registry:
+        description: Registry for the workspace packages
         required: true
         type: choice
         options:
-          - mycl
-          - mycl-html
-      version:
-        description: "Version to publish (e.g. 0.0.1 or 0.1.0-alpha.0)"
+          - jsr
+          - npm
+      dry_run:
+        description: Validate without publishing
         required: true
-        type: string
+        type: boolean
+        default: true
 
 jobs:
-  npm-publish:
+  publish:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-
-      - name: Setup Rust toolchain
-        uses: dtolnay/rust-toolchain@stable
-
-      - name: Install Deno
-        uses: denoland/setup-deno@v2
-        with:
-          deno-version: v2.x
-
-      - name: Install lykn
-        run: cargo install lykn@0.5.0 --locked
-
-      - name: Build
-        run: make build
-
-      - name: Stage dist
-        run: make dist
-
-      - name: Setup Node.js
+      - uses: ./.github/actions/setup-lykn
+      - name: Full checks
+        run: make check
+      - name: Configure npm authentication for the CLI publisher
+        if: inputs.registry == 'npm'
         uses: actions/setup-node@v4
         with:
           node-version: "20"
-          registry-url: "https://registry.npmjs.org"
-
-      - name: Publish to npm
-        run: |
-          cd packages/${{ inputs.package }}
-          npm publish --access public
+          registry-url: https://registry.npmjs.org
+      - name: Publish workspace or validate publication
         env:
+          REGISTRY: ${{ inputs.registry }}
+          DRY_RUN: ${{ inputs.dry_run }}
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
-
-      - name: Tag commit
+          JSR_TOKEN: ${{ secrets.JSR_TOKEN }}
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git tag "${{ inputs.package }}-v${{ inputs.version }}"
-          git push origin "${{ inputs.package }}-v${{ inputs.version }}"
-
-  jsr-publish:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-
-      - name: Setup Rust toolchain
-        uses: dtolnay/rust-toolchain@stable
-
-      - name: Install Deno
-        uses: denoland/setup-deno@v2
-        with:
-          deno-version: v2.x
-
-      - name: Install lykn
-        run: cargo install lykn@0.5.0 --locked
-
-      - name: Build
-        run: make build
-
-      - name: Stage dist
-        run: make dist
-
-      - name: Publish to JSR
-        run: |
-          cd packages/${{ inputs.package }}
-          deno publish --token ${{ secrets.JSR_TOKEN }}
-
-      - name: Tag commit
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git tag "${{ inputs.package }}-v${{ inputs.version }}-jsr" || true
-          git push origin "${{ inputs.package }}-v${{ inputs.version }}-jsr" || true
+          args=("--$REGISTRY")
+          if [[ "$DRY_RUN" == true ]]; then
+            args+=(--dry-run)
+          fi
+          ./bin/lykn publish "${args[@]}"

@@ -1,5 +1,25 @@
 # Makefile for the Mycelium Project
 
+SHELL := /bin/bash
+.NOTPARALLEL:
+
+# Optional host paths (for example CARGO, DENO or LYKN_SOURCE); never committed.
+-include Makefile.local
+
+# Build the CLI and stage its macros from one immutable local source checkout.
+LYKN_VERSION := 0.6.0
+LYKN_REVISION := c12e0da7373079be16b7f06a6cf45687a486242c
+LYKN_SOURCE ?= ../lang/.worktrees/0.6.x
+CARGO ?= cargo
+DENO ?= deno
+LYKN := $(CURDIR)/bin/lykn
+DENO_BIN := $(shell command -v "$(DENO)" 2>/dev/null)
+ifneq ($(DENO_BIN),)
+export PATH := $(dir $(DENO_BIN)):$(CURDIR)/bin:$(PATH)
+endif
+export DENO_DIR ?= $(CURDIR)/target/toolchain/cache/deno
+export XDG_CACHE_HOME ?= $(CURDIR)/target/toolchain/cache/xdg
+
 # ANSI color codes
 BLUE := \033[1;34m
 GREEN := \033[1;32m
@@ -11,7 +31,6 @@ RESET := \033[0m
 # Variables
 PROJECT_NAME := Mycelium
 CODE_NAME := mycelium
-LYKN := lykn
 GIT_COMMIT := $(shell git rev-parse --short HEAD 2>/dev/null || echo "unknown")
 GIT_BRANCH := $(shell git rev-parse --abbrev-ref HEAD 2>/dev/null || echo "unknown")
 BUILD_TIME := $(shell date -u '+%Y-%m-%dT%H:%M:%SZ')
@@ -41,18 +60,20 @@ help:
 	@echo "$(CYAN)╚══════════════════════════════════════════════════════════╝$(RESET)"
 	@echo ""
 	@echo "$(GREEN)Building:$(RESET)"
-	@echo "  $(YELLOW)make build$(RESET)            - Compile all .lykn source to .js (in-place)"
-	@echo "  $(YELLOW)make dist$(RESET)             - Stage packages into dist/ for publishing"
+	@echo "  $(YELLOW)make bootstrap$(RESET)        - Build pinned local Lykn and stage matching macros"
+	@echo "  $(YELLOW)make build$(RESET)            - Build workspace under target/lykn/build/"
+	@echo "  $(YELLOW)make dist$(RESET)             - Stage packages under target/lykn/dist/"
 	@echo ""
 	@echo "$(GREEN)Testing & Quality:$(RESET)"
 	@echo "  $(YELLOW)make test$(RESET)             - Run all tests"
 	@echo "  $(YELLOW)make test-html$(RESET)        - Run mycl-html tests only"
-	@echo "  $(YELLOW)make lint$(RESET)             - Check lykn syntax for all source files"
+	@echo "  $(YELLOW)make syntax$(RESET)           - Check semantics of all source and test files"
+	@echo "  $(YELLOW)make lint$(RESET)             - Lint Lykn source and tests"
 	@echo "  $(YELLOW)make format$(RESET)           - Format all .lykn source files"
-	@echo "  $(YELLOW)make check$(RESET)            - Build + lint + test"
+	@echo "  $(YELLOW)make check$(RESET)            - Semantic checks + source lint + build + tests"
 	@echo ""
 	@echo "$(GREEN)Cleaning:$(RESET)"
-	@echo "  $(YELLOW)make clean$(RESET)            - Remove compiled .js output and dist/"
+	@echo "  $(YELLOW)make clean$(RESET)            - Remove only target/lykn/ application output"
 	@echo ""
 	@echo "$(GREEN)Publishing (via lykn publish):$(RESET)"
 	@echo "  $(YELLOW)make publish$(RESET)          - Publish all packages to JSR and npm"
@@ -91,44 +112,60 @@ info:
 	@echo "  Commit:         $(GIT_COMMIT)"
 	@echo ""
 	@echo "$(GREEN)Tools:$(RESET)"
-	@echo "  lykn:           $$($(LYKN) --version 2>/dev/null || echo 'not found')"
-	@echo "  Deno:           $$(deno --version 2>/dev/null | head -1 || echo 'not found')"
+	@echo "  lykn:           $$("$(LYKN)" --version 2>/dev/null || echo 'not found')"
+	@echo "  Lykn source:    $(LYKN_REVISION)"
+	@echo "  Deno:           $$("$(DENO)" --version 2>/dev/null | head -1 || echo 'not found')"
 	@echo ""
 
 # Check tools target
 .PHONY: check-tools
 check-tools:
-	@echo "$(BLUE)Checking for required tools...$(RESET)"
-	@command -v $(LYKN) >/dev/null 2>&1 && echo "$(GREEN)✓ lykn found ($$($(LYKN) --version))$(RESET)" || echo "$(RED)✗ lykn not found$(RESET)"
-	@command -v deno >/dev/null 2>&1 && echo "$(GREEN)✓ deno found ($$(deno --version | head -1))$(RESET)" || echo "$(RED)✗ deno not found$(RESET)"
-	@command -v git >/dev/null 2>&1 && echo "$(GREEN)✓ git found$(RESET)" || echo "$(RED)✗ git not found$(RESET)"
-	@test -f project.json && echo "$(GREEN)✓ project.json found$(RESET)" || echo "$(RED)✗ project.json not found$(RESET)"
+	@set -eu; \
+	command -v "$(DENO)" >/dev/null || { echo "Deno is missing; set DENO in Makefile.local" >&2; exit 1; }; \
+	test -x "$(LYKN)" || { echo "Local Lykn is missing; run make bootstrap" >&2; exit 1; }; \
+	test "$$("$(LYKN)" --version)" = "lykn $(LYKN_VERSION)" || { echo "Expected Lykn $(LYKN_VERSION); run make bootstrap" >&2; exit 1; }; \
+	test "$$(cat bin/lykn-revision 2>/dev/null)" = "$(LYKN_REVISION)" || { echo "Local CLI revision mismatch; run make bootstrap" >&2; exit 1; }; \
+	test "$$(cat target/toolchain/testing/.lykn-revision 2>/dev/null)" = "$(LYKN_REVISION)" || { echo "Local macro revision mismatch; run make bootstrap" >&2; exit 1; }; \
+	test -f target/toolchain/testing/mod.lykn; \
+	test -f target/toolchain/testing/macros.js
+
+.PHONY: bootstrap lykn-revision
+lykn-revision:
+	@echo "$(LYKN_REVISION)"
+
+bootstrap:
+	@set -eu; \
+	source=$$(cd "$(LYKN_SOURCE)" && pwd -P); \
+	test "$$(git -C "$$source" rev-parse HEAD)" = "$(LYKN_REVISION)" || { echo "Expected Lykn source $(LYKN_REVISION) in $$source" >&2; exit 1; }; \
+	test -z "$$(git -C "$$source" status --porcelain --untracked-files=no)" || { echo "Lykn source has tracked changes; use a clean pinned checkout" >&2; exit 1; }; \
+	(cd "$$source" && "$(CARGO)" build --locked --release --bin lykn --target-dir "$(CURDIR)/target/toolchain/cargo"); \
+	test "$$("$(CURDIR)/target/toolchain/cargo/release/lykn" --version)" = "lykn $(LYKN_VERSION)"; \
+	mkdir -p bin target/toolchain/testing; \
+	cp "$(CURDIR)/target/toolchain/cargo/release/lykn" bin/lykn; \
+	for file in deno.json mod.lykn macros.js helpers.js; do cp "$$source/packages/testing/$$file" "target/toolchain/testing/$$file"; done; \
+	printf '%s\n' "$(LYKN_REVISION)" > bin/lykn-revision; \
+	printf '%s\n' "$(LYKN_REVISION)" > target/toolchain/testing/.lykn-revision; \
+	echo "Built local Lykn $(LYKN_VERSION) from $(LYKN_REVISION)"
 
 # ─────────────────────────────────────────────────────────
 # Building
 # ─────────────────────────────────────────────────────────
 
-# Compile all .lykn to .js in-place (for development and testing)
+# Use the native workspace build; never generate files alongside source.
 .PHONY: build
-build:
-	@echo "$(BLUE)Compiling all packages...$(RESET)"
-	@for f in $(LYKN_SRC); do \
-		out=$${f%.lykn}.js; \
-		$(LYKN) compile $$f -o $$out; \
-		echo "  $(GREEN)✓$(RESET) $$(basename $$out)"; \
-	done
-	@echo "$(GREEN)✓ All packages compiled$(RESET)"
+build: check-tools
+	@"$(LYKN)" build
 
-# Stage packages into dist/ for publishing (uses lykn build --dist)
+# Stage publishable packages through the CLI without publishing them.
 .PHONY: dist
 dist: build
 	@echo "$(BLUE)Staging packages for publishing...$(RESET)"
-	@$(LYKN) build --dist
+	@"$(LYKN)" dist
 	@echo "$(GREEN)✓ Dist staging complete$(RESET)"
 	@echo "$(CYAN)→ Contents:$(RESET)"
-	@for pkg in $(PACKAGES); do \
-		count=$$(find dist/$$pkg -name '*.js' 2>/dev/null | wc -l | tr -d ' '); \
-		size=$$(cat dist/$$pkg/*.js 2>/dev/null | wc -c | tr -d ' '); \
+	@set -eu; for pkg in $(PACKAGES); do \
+		count=$$(find target/lykn/dist/$$pkg -name '*.js' | wc -l | tr -d ' '); \
+		size=$$(cat target/lykn/dist/$$pkg/*.js | wc -c | tr -d ' '); \
 		echo "  @lykn/$$pkg: $$count file(s), $$size bytes"; \
 	done
 
@@ -137,36 +174,32 @@ dist: build
 # ─────────────────────────────────────────────────────────
 
 .PHONY: test
-test: build test-html
+test: build
+	@"$(LYKN)" test $(LYKN_TESTS)
 	@echo "$(GREEN)✓ All tests passed$(RESET)"
 
 .PHONY: test-html
-test-html:
+test-html: build
 	@echo "$(BLUE)Running mycl-html tests...$(RESET)"
-	@$(LYKN) test packages/mycl-html/tests/
+	@"$(LYKN)" test packages/mycl-html/tests/
 	@echo "$(GREEN)✓ mycl-html tests passed$(RESET)"
 
 .PHONY: lint
-lint:
-	@echo "$(BLUE)Checking lykn syntax...$(RESET)"
-	@for f in $(LYKN_SRC); do \
-		$(LYKN) check $$f; \
-		echo "  $(GREEN)✓$(RESET) $$f"; \
-	done
-	@echo "$(GREEN)✓ All syntax checks passed$(RESET)"
+lint: check-tools
+	@"$(LYKN)" lint packages/
+
+.PHONY: syntax
+syntax: check-tools
+	@"$(LYKN)" check $(LYKN_SRC) $(LYKN_TESTS)
 
 .PHONY: format
-format:
-	@echo "$(BLUE)Formatting lykn source...$(RESET)"
-	@for f in $(LYKN_SRC) $(LYKN_TESTS); do \
-		$(LYKN) fmt -w $$f; \
-	done
-	@echo "$(GREEN)✓ All files formatted$(RESET)"
+format: check-tools
+	@"$(LYKN)" fmt -w $(LYKN_SRC) $(LYKN_TESTS)
 
 .PHONY: check
-check: lint build test
+check: syntax lint test
 	@echo ""
-	@echo "$(GREEN)✓ All checks passed (lint + build + test)$(RESET)"
+	@echo "$(GREEN)✓ All checks passed (semantics + source lint + build + test)$(RESET)"
 	@echo ""
 
 # ─────────────────────────────────────────────────────────
@@ -175,9 +208,8 @@ check: lint build test
 
 .PHONY: clean
 clean:
-	@echo "$(BLUE)Cleaning compiled output...$(RESET)"
-	@find packages -name '*.js' -not -path '*/node_modules/*' -delete
-	@rm -rf dist/
+	@echo "$(BLUE)Cleaning target/lykn/ application output...$(RESET)"
+	@rm -rf target/lykn/
 	@echo "$(GREEN)✓ Clean complete$(RESET)"
 
 # ─────────────────────────────────────────────────────────
@@ -188,24 +220,24 @@ clean:
 publish: publish-jsr publish-npm
 
 .PHONY: publish-jsr
-publish-jsr:
+publish-jsr: check-tools
 	@echo "$(BLUE)Publishing to JSR...$(RESET)"
-	@$(LYKN) publish --jsr
+	@"$(LYKN)" publish --jsr
 	@echo "$(GREEN)✓ Published to JSR$(RESET)"
 
 .PHONY: publish-npm
-publish-npm:
+publish-npm: check-tools
 	@echo "$(BLUE)Publishing to npm...$(RESET)"
-	@$(LYKN) publish --npm
+	@"$(LYKN)" publish --npm
 	@echo "$(GREEN)✓ Published to npm$(RESET)"
 
 .PHONY: publish-dry-run
-publish-dry-run:
+publish-dry-run: check-tools
 	@echo "$(BLUE)Dry run (JSR)...$(RESET)"
-	@$(LYKN) publish --jsr --dry-run
+	@"$(LYKN)" publish --jsr --dry-run
 	@echo ""
 	@echo "$(BLUE)Dry run (npm)...$(RESET)"
-	@$(LYKN) publish --npm --dry-run
+	@"$(LYKN)" publish --npm --dry-run
 	@echo ""
 	@echo "$(GREEN)✓ Dry run complete$(RESET)"
 
