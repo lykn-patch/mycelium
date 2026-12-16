@@ -45,6 +45,7 @@ for source in data['sources']:
         require(digest(original.read_bytes()) == source['sha256'], f'Original drift: {original}')
         if source['kind'] == 'ignored-workbench':
             require(original.stat().st_mtime_ns == source['mtime_ns'], f'Original mtime drift: {original}')
+    require(not original.exists(), f'Old planning source has not been retired: {original}')
 
 for path, expected in data['outputs'].items():
     require(digest((PLANNING / path).read_bytes()) == expected['sha256'], f'Changed historical output: {path}')
@@ -65,7 +66,15 @@ changed = set(git(SOURCE, 'diff', '--name-only', data['source_main']).splitlines
 require(changed <= allowed, f'Unexpected source changes: {changed - allowed}')
 for path in sorted(changed - {'AGENTS.md', '.gitignore'}):
     require(not (SOURCE / path).exists(), f'Old planning source still present: {path}')
+before_refs = {line.split()[1]: line.split()[0] for line in data['source_refs'].splitlines()}
+after_refs = {line.split()[1]: line.split()[0] for line in git(SOURCE, 'show-ref').splitlines()}
+for ref, revision in before_refs.items():
+    # Codex owns transient checkpoint refs; they are not user branches/stashes.
+    protected = ref.startswith(('refs/heads/', 'refs/remotes/', 'refs/tags/')) or ref == 'refs/stash'
+    if protected and ref != 'refs/heads/main':
+        require(after_refs.get(ref) == revision, f'Protected ref changed: {ref}')
 print(f'PASS: {len(data["sources"])} source records reconstruct byte-for-byte with complete, non-overlapping coverage')
 print(f'PASS: {len(data["outputs"])} historical outputs have exact content and original author/committer dates')
 print('PASS: orphan planning branch; source changes limited to migration paths and planning routing')
+print('PASS: all old input files retired; pre-existing branches/remotes/tags/stash preserved except intentionally advanced main')
 print('LIMIT: structural self-checks do not establish historical implementation acceptance or current Lykn behavior')
