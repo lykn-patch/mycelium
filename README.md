@@ -11,6 +11,7 @@ This is the orphan `planning` branch, checked out at
 | [04 — Registry smoke](project04-registry-smoke/project-plan.md) | Published 0.5.2 downstream smoke test | May 10 commit only; transient branch with an explicit do-not-merge warning |
 | [05 — Build-output smoke](project05-build-output-smoke/project-plan.md) | Test imports against built package output | July 23 scratch acceptance commit only; inherits Project 04 registry pins |
 | [06 — Project recovery](project06-project-recovery/project-plan.md) | Planning migration, integration, local Lykn 0.6.0, full audit and reactive-app direction | Arcs 01–03 delivered/self-checked; Arc 04 CDC+CC diagnosis recorded; Arc 05 vision research and proposed Arcs 06–09; no audit fixes or reactive runtime yet |
+| [07 — Full stack](project07-full-stack/project-plan.md) | Lykn/Turso app, Chapter39, developer tooling and Mycelium consumer feedback | Original evidence preserved;35-check HTTP/storage PoC and local plugin dispatch pass; nine-arc roadmap and chapter draft; browser/deployment/source acceptance open |
 
 The numerical IDs identify reconstructed bodies of work; they are not old ODM
 document numbers, release numbers or a claim of historical project numbering.

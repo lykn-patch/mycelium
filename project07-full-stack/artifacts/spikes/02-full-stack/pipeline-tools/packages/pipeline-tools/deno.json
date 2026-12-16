@@ -1,0 +1,17 @@
+{
+  "name": "@your-scope/pipeline-tools",
+  "version": "0.1.0",
+  "exports": {
+    ".": "./mod.lykn",
+    "./cli": "./cli.lykn"
+  },
+  "lykn": {
+    "kind": "tooling",
+    "plugin": {
+      "version": 2,
+      "entrypoints": ["./cli"],
+      "assets": ["templates/greeting.txt"],
+      "commands": [{"name":"pipeline-tools","entrypoint":"./cli","summary":"Greet a person"}]
+    }
+  }
+}

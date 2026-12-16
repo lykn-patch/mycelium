@@ -1,0 +1,13 @@
+Runtime: { deno: "2.9.6", v8: "15.0.245.2-rusty", typescript: "6.0.3" } Database: target/workflow-d6f5f877-32ba-45a6-8499-b735eddfc98d.db
+PASS two migrations applied once each
+PASS schema upgrade preserves existing data and adds its default
+Expected transaction error: step failed: UNIQUE constraint failed: notes.id
+PASS duplicate key aborts the transaction
+PASS rollback removes the preceding write
+error: Uncaught (in promise) PermissionDenied: Operation not permitted (os error 1)
+const server = Deno.serve({ hostname: "127.0.0.1", port: 0, onListen: address => {
+                    ^
+    at listen (ext:deno_net/01_net.js:1:7011)
+    at serveInner (ext:deno_http/00_serve.ts:1:16735)
+    at Object.serve (ext:deno_http/00_serve.ts:1:15205)
+    at file:///Users/oubiwann/lab/lykn/mycelium/.worktrees/planning/project07-full-stack/artifacts/spikes/02-full-stack/full-stack-spike/target/lykn/build/full-stack-spike/workflow-checks.js:63:21

@@ -1,0 +1,30 @@
+Would add local plugin registration:
+  provider package: @your-scope/pipeline-tools
+  entrypoint: ./cli
+  command: pipeline-tools
+  selected provider declaration: "pipeline-tools"
+  summary: "Greet a person"
+  runtime grants: '--no-prompt' '--allow-env=LYKN,LYKN_PLUGIN_CONTEXT' '--allow-read=../pipeline-tools/target/lykn/build/pipeline-tools/templates/greeting.txt'
+  --allow-read= consumer-root interpretation: ../pipeline-tools/target/lykn/build/pipeline-tools/templates/greeting.txt => /Users/oubiwann/lab/lykn/mycelium/.worktrees/planning/project07-full-stack/artifacts/spikes/02-full-stack/full-stack-spike/../pipeline-tools/target/lykn/build/pipeline-tools/templates/greeting.txt
+  manifest: /Users/oubiwann/lab/lykn/mycelium/.worktrees/planning/project07-full-stack/artifacts/spikes/02-full-stack/full-stack-spike/project.json
+  before lykn.plugins.commands: []
+  after lykn.plugins.commands: [
+  {
+    "name": "pipeline-tools",
+    "summary": "Greet a person",
+    "provider": {
+      "kind": "lykn-project",
+      "project": "../pipeline-tools",
+      "package": "@your-scope/pipeline-tools",
+      "entrypoint": "./cli",
+      "runtimeArgs": [
+        "--no-prompt",
+        "--allow-env=LYKN,LYKN_PLUGIN_CONTEXT",
+        "--allow-read=../pipeline-tools/target/lykn/build/pipeline-tools/templates/greeting.txt"
+      ],
+      "buildPolicy": "existing"
+    }
+  }
+]
+  formatting: commit normalizes the complete JSON document to two-space indentation; object key order and supported integer values are preserved
+  safe-editing numeric support: exact i64/u64 only; decimal, exponent, negative-zero and out-of-range numbers are refused unchanged

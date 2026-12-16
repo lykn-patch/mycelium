@@ -1,0 +1,22 @@
+{
+  "imports": {
+    "@tursodatabase/database": "npm:@tursodatabase/database@0.8.4",
+    "@tursodatabase/database/": "npm:@tursodatabase/database@0.8.4/",
+    "testing": "/Users/oubiwann/lab/lykn/lang/.worktrees/0.6.x/packages/testing/",
+    "testing/": "/Users/oubiwann/lab/lykn/lang/.worktrees/0.6.x/packages/testing/",
+    "turso-smoke/": "/Users/oubiwann/lab/lykn/mycelium/workbench/turso-smoke/./target/lykn/build/turso-smoke/"
+  },
+  "lint": {
+    "rules": {
+      "exclude": [
+        "no-slow-types"
+      ]
+    }
+  },
+  "nodeModulesDir": "auto",
+  "tasks": {
+    "build": "./bin/lykn build",
+    "check": "./bin/lykn check packages/turso-smoke/mod.lykn && ./bin/lykn lint packages/turso-smoke",
+    "lint": "./bin/lykn lint packages/turso-smoke"
+  }
+}

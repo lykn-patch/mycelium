@@ -1,0 +1,68 @@
+(bind root (get Deno:args 0))
+(bind documents (cell 0))
+(bind links (cell 0))
+(bind failures (cell #a()))
+(bind ignored #a("target" "node_modules" "bin" ".git"))
+
+(async
+  (func check-document
+    :args (:string path)
+    :returns :void
+    :body
+      (swap! documents (fn (:number n) (+ n 1)))
+      (bind text (await (Deno:read-text-file path)))
+      (bind pattern (regex "\\[[^\\]]*\\]\\(([^)]+)\\)" "g"))
+      (for-of
+        match
+        (text:match-all pattern)
+        (bind target (get match 1))
+        (if
+          (not
+            (or
+              (target:starts-with "http:")
+              (target:starts-with "https:")
+              (target:starts-with "#")
+              (target:starts-with "mailto:")))
+          (block
+            (bind pieces (target:split "#"))
+            (bind plain (get pieces 0))
+            (swap! links (fn (:number n) (+ n 1)))
+            (try
+              (await (Deno:stat (new URL plain (template "file://" path))))
+              (catch
+                error
+                (swap!
+                  failures
+                  (fn
+                    (:array rows)
+                    (conj
+                      rows
+                      (obj :source path :target target :error error:message)))))))))))
+
+(async
+  (func walk
+    :args (:string directory)
+    :returns :void
+    :body
+      (for-await-of
+        entry
+        (Deno:read-dir directory)
+        (if (ignored:includes entry:name) (continue))
+        (bind path (template directory "/" entry:name))
+        (if entry:is-directory (await (walk path)))
+        (if
+          (and entry:is-file (entry:name:ends-with ".md"))
+          (await (check-document path))))))
+
+(await (walk root))
+(bind errors (express failures))
+(if (> errors:length 0)
+  (block
+    (console:error (JSON:stringify errors null 2))
+    (Deno:exit 1)))
+(console:log
+  "PASS document links:"
+  (express documents)
+  "documents,"
+  (express links)
+  "local links")

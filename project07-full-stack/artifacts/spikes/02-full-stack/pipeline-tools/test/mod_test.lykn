@@ -1,0 +1,14 @@
+(import-macros "testing" (test is-equal))
+(import "@your-scope/pipeline-tools" (greet))
+
+(test "pipeline-tools: greeting"
+  (is-equal (greet "Hello," "Ada") "Hello, Ada!"))
+
+(test "pipeline-tools: default-name greeting"
+  (is-equal (greet "Hello," "World") "Hello, World!"))
+
+(test "pipeline-tools: Unicode greeting"
+  (is-equal (greet "Hello," "雪") "Hello, 雪!"))
+
+(test "pipeline-tools: empty-name greeting"
+  (is-equal (greet "Hello," "") "Hello, !"))

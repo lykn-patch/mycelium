@@ -1,0 +1,135 @@
+{
+  "date": "2026-12-16",
+  "author": "Sofie / Codex",
+  "evidenceStrength": "attested; not independent acceptance",
+  "myceliumSource": "e47f09e12cfde87594ed41c98645cc7bd3d8248a",
+  "myceliumPlanningBaseline": "4616a53",
+  "lyknSource": "c12e0da7373079be16b7f06a6cf45687a486242c",
+  "configurationSymlink": "project.json",
+  "copies": [
+    {
+      "source": "/Users/oubiwann/lab/lykn/mycelium/workbench/turso-smoke/project.json",
+      "preserved": "/Users/oubiwann/lab/lykn/mycelium/.worktrees/planning/project07-full-stack/artifacts/spikes/01-turso-persistence/app/project.json",
+      "sha256": "d3ecc9dc4b1a6978345c7bf39ff92fb68602e4489c77fe8d097a42d74d258c5a"
+    },
+    {
+      "source": "/Users/oubiwann/lab/lykn/mycelium/workbench/turso-smoke/deno.lock",
+      "preserved": "/Users/oubiwann/lab/lykn/mycelium/.worktrees/planning/project07-full-stack/artifacts/spikes/01-turso-persistence/app/deno.lock",
+      "sha256": "fcc477e96b58ddf9a10d2d1c5d571c3f4db1a0b809b17e0415f2dd0665d1287d"
+    },
+    {
+      "source": "/Users/oubiwann/lab/lykn/mycelium/workbench/turso-smoke/.gitignore",
+      "preserved": "/Users/oubiwann/lab/lykn/mycelium/.worktrees/planning/project07-full-stack/artifacts/spikes/01-turso-persistence/app/.gitignore",
+      "sha256": "dd9ecc964233ccf65a8d34ab591b4502044c73d36b9cb22e26dd510338bf6c08"
+    },
+    {
+      "source": "/Users/oubiwann/lab/lykn/mycelium/workbench/turso-smoke/LICENSE",
+      "preserved": "/Users/oubiwann/lab/lykn/mycelium/.worktrees/planning/project07-full-stack/artifacts/spikes/01-turso-persistence/app/LICENSE",
+      "sha256": "fcf2ba3b037b079a89bebadcedcd8021baf8f41fd63aca68d6a400d16ca7cf69"
+    },
+    {
+      "source": "/Users/oubiwann/lab/lykn/mycelium/workbench/turso-smoke/README.md",
+      "preserved": "/Users/oubiwann/lab/lykn/mycelium/.worktrees/planning/project07-full-stack/artifacts/spikes/01-turso-persistence/app/README.md",
+      "sha256": "bcdf7f21ebd470c86f007dc1f302f07abfdced409255395e71dfc4fe1b03f7aa"
+    },
+    {
+      "source": "/Users/oubiwann/lab/lykn/mycelium/workbench/turso-smoke/packages/turso-smoke/mod.lykn",
+      "preserved": "/Users/oubiwann/lab/lykn/mycelium/.worktrees/planning/project07-full-stack/artifacts/spikes/01-turso-persistence/app/packages/turso-smoke/mod.lykn",
+      "sha256": "e0c5c9a1bac554260266a5a5c1b275841a0726303ba90f04a7f09d7ff36d7c07"
+    },
+    {
+      "source": "/Users/oubiwann/lab/lykn/mycelium/workbench/turso-smoke/packages/turso-smoke/deno.json",
+      "preserved": "/Users/oubiwann/lab/lykn/mycelium/.worktrees/planning/project07-full-stack/artifacts/spikes/01-turso-persistence/app/packages/turso-smoke/deno.json",
+      "sha256": "5f05b9f9669ecb71f26419100656c61dc9821bf341e1e6546ab204a9cb7db21d"
+    },
+    {
+      "source": "/Users/oubiwann/lab/lykn/mycelium/workbench/turso-smoke/target/add.log",
+      "preserved": "/Users/oubiwann/lab/lykn/mycelium/.worktrees/planning/project07-full-stack/artifacts/spikes/01-turso-persistence/evidence/add.log",
+      "sha256": "e8181cc28b2d34fa3ac27448885644f8f66422dc8954c49a6752b2679528412a"
+    },
+    {
+      "source": "/Users/oubiwann/lab/lykn/mycelium/workbench/turso-smoke/target/check.log",
+      "preserved": "/Users/oubiwann/lab/lykn/mycelium/.worktrees/planning/project07-full-stack/artifacts/spikes/01-turso-persistence/evidence/check.log",
+      "sha256": "3a9154a122a34bc309cf43172f184d6c7e4eddb5ec7f154d8e919436beb3386f"
+    },
+    {
+      "source": "/Users/oubiwann/lab/lykn/mycelium/workbench/turso-smoke/target/lint.log",
+      "preserved": "/Users/oubiwann/lab/lykn/mycelium/.worktrees/planning/project07-full-stack/artifacts/spikes/01-turso-persistence/evidence/lint.log",
+      "sha256": "75c8793eca1a1530a843c07e80685556060d68a2b98791dcc64f5dc8ebbd76c5"
+    },
+    {
+      "source": "/Users/oubiwann/lab/lykn/mycelium/workbench/turso-smoke/target/smoke.log",
+      "preserved": "/Users/oubiwann/lab/lykn/mycelium/.worktrees/planning/project07-full-stack/artifacts/spikes/01-turso-persistence/evidence/smoke.log",
+      "sha256": "49ae9a74599ba9bd445fe08e8cb0b6952cd142fd96521d73a410a56240461e7a"
+    },
+    {
+      "source": "/Users/oubiwann/lab/lykn/mycelium/workbench/turso-smoke/target/verify.log",
+      "preserved": "/Users/oubiwann/lab/lykn/mycelium/.worktrees/planning/project07-full-stack/artifacts/spikes/01-turso-persistence/evidence/verify.log",
+      "sha256": "5fcaeb326a60e93f7bad6d6b385d6df98c3f8d4365793fabd38baba3e44f7f37"
+    },
+    {
+      "source": "/Users/oubiwann/lab/lykn/mycelium/workbench/turso-smoke/target/missing-control.log",
+      "preserved": "/Users/oubiwann/lab/lykn/mycelium/.worktrees/planning/project07-full-stack/artifacts/spikes/01-turso-persistence/evidence/missing-control.log",
+      "sha256": "7b355dc51b8b0c26ce795bbeacb1b2d11ec1f9dbc7973d52911581887c0f6fe3"
+    },
+    {
+      "source": "/Users/oubiwann/lab/lykn/mycelium/workbench/turso-smoke/target/turso-smoke.db",
+      "preserved": "/Users/oubiwann/lab/lykn/mycelium/.worktrees/planning/project07-full-stack/artifacts/spikes/01-turso-persistence/evidence/database/turso-smoke.db",
+      "sha256": "2bcfad6941602bb75efb40a0f81a310d59075336378cf4cf9bc0bb0522629134"
+    },
+    {
+      "source": "/Users/oubiwann/lab/lykn/mycelium/workbench/turso-smoke/target/turso-smoke.db-wal",
+      "preserved": "/Users/oubiwann/lab/lykn/mycelium/.worktrees/planning/project07-full-stack/artifacts/spikes/01-turso-persistence/evidence/database/turso-smoke.db-wal",
+      "sha256": "ae25aff58931d3674ce6d3054cf7b517809a846e52ea3d693ae786d595d1d75e"
+    },
+    {
+      "source": "/Users/oubiwann/lab/lykn/mycelium/workbench/turso-smoke/target/lykn/build/turso-smoke/mod.js",
+      "preserved": "/Users/oubiwann/lab/lykn/mycelium/.worktrees/planning/project07-full-stack/artifacts/spikes/01-turso-persistence/evidence/generated/mod.js",
+      "sha256": "bb0e5e8cfbc85401782dede92862a1cdb7bb76f75448aadc8452a9c2717950d8"
+    },
+    {
+      "source": "/Users/oubiwann/lab/lykn/mycelium/workbench/turso-smoke/target/lykn/project.effective.json",
+      "preserved": "/Users/oubiwann/lab/lykn/mycelium/.worktrees/planning/project07-full-stack/artifacts/spikes/01-turso-persistence/evidence/generated/project.effective.json",
+      "sha256": "0e3a147d4ee69a65a10f4b0a9ef6d259bd5e928eaf8251d38231af90e4d75dd0"
+    },
+    {
+      "source": "/Users/oubiwann/lab/lykn/mycelium/workbench/turso-smoke/target/lykn/deno.lock",
+      "preserved": "/Users/oubiwann/lab/lykn/mycelium/.worktrees/planning/project07-full-stack/artifacts/spikes/01-turso-persistence/evidence/generated/deno.lock",
+      "sha256": "c5a660c4a818ff29ea31f24216c257886bd342902742c16cf1aed08e0f3ee66c"
+    },
+    {
+      "source": "/Users/oubiwann/lab/lykn/mycelium/packages/mycl-html/mod.lykn",
+      "preserved": "/Users/oubiwann/lab/lykn/mycelium/.worktrees/planning/project07-full-stack/artifacts/spikes/02-full-stack/full-stack-spike/packages/full-stack-spike/renderer/mod.lykn",
+      "sha256": "94a32169dcc87ee0ba265b7dd6b3fffdfdc5d31e14d496a5e3f99eb8a86f5158"
+    },
+    {
+      "source": "/Users/oubiwann/lab/lykn/mycelium/packages/mycl-html/render.lykn",
+      "preserved": "/Users/oubiwann/lab/lykn/mycelium/.worktrees/planning/project07-full-stack/artifacts/spikes/02-full-stack/full-stack-spike/packages/full-stack-spike/renderer/render.lykn",
+      "sha256": "9ca324b1ddeddd8284318c03acf8e3e7930ced368f6e9c76f08cfcf1ff958c46"
+    },
+    {
+      "source": "/Users/oubiwann/lab/lykn/mycelium/packages/mycl-html/escape.lykn",
+      "preserved": "/Users/oubiwann/lab/lykn/mycelium/.worktrees/planning/project07-full-stack/artifacts/spikes/02-full-stack/full-stack-spike/packages/full-stack-spike/renderer/escape.lykn",
+      "sha256": "caa86714e39db5394c4fb242a265ecbdaf040d99d622a69c767e0152060d477e"
+    },
+    {
+      "source": "/Users/oubiwann/lab/lykn/mycelium/packages/mycl-html/void-elements.lykn",
+      "preserved": "/Users/oubiwann/lab/lykn/mycelium/.worktrees/planning/project07-full-stack/artifacts/spikes/02-full-stack/full-stack-spike/packages/full-stack-spike/renderer/void-elements.lykn",
+      "sha256": "55920ae1cd2d29141ec5fdc667d08387e7d5dcdb6a268203b34a78e923a38411"
+    }
+  ],
+  "toolchains": [
+    {
+      "path": "/Users/oubiwann/lab/lykn/mycelium/bin/lykn",
+      "sha256": "0330f462df5f6cd4a367f386ef3d619158bb2521e019361489291a449571ffe0"
+    },
+    {
+      "path": "/Users/oubiwann/lab/lykn/mycelium/workbench/turso-smoke/bin/lykn",
+      "sha256": "0330f462df5f6cd4a367f386ef3d619158bb2521e019361489291a449571ffe0"
+    },
+    {
+      "path": "/private/tmp/lykn-music-theory-toolchain-99a09c7f/runtime/deno",
+      "sha256": "b3ac3bd206e48c26026cadd80c1367e96c149f9c66130952382a642b09fa8a71"
+    }
+  ]
+}

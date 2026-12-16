@@ -1,0 +1,94 @@
+;; Verify the preserved experiment against its original bytes, using Lykn only.
+(bind root (get Deno:args 0))
+(bind original "/Users/oubiwann/lab/lykn/mycelium/workbench/turso-smoke")
+(bind preserved (template root "/artifacts/spikes/01-turso-persistence"))
+(bind entries (cell #a()))
+
+(async
+  (func digest-file
+    :args (:string path)
+    :returns :string
+    :body
+      (bind bytes (await (Deno:read-file path)))
+      (bind digest (new Uint8Array (await (crypto:subtle:digest "SHA-256" bytes))))
+      (bind
+        hex
+        (Array:from
+          digest
+          (fn (:number n) (bind digits (n:to-string 16)) (digits:pad-start 2 "0"))))
+      (hex:join "")))
+
+(async
+  (func compare-copy
+    :args (:string source :string destination)
+    :returns :boolean
+    :body
+      (bind source-hash (await (digest-file source)))
+      (bind copy-hash (await (digest-file destination)))
+      (if
+        (not (= source-hash copy-hash))
+        (throw (new Error (template "Preservation mismatch: " source))))
+      (swap!
+        entries
+        (fn
+          (:array rows)
+          (conj rows (obj :source source :preserved destination :sha256 copy-hash))))
+      true))
+
+(for-of path #a("project.json" "deno.lock" ".gitignore" "LICENSE" "README.md"
+                "packages/turso-smoke/mod.lykn" "packages/turso-smoke/deno.json")
+  (await (compare-copy (template original "/" path) (template preserved "/app/" path))))
+(bind symlink (await (Deno:read-link (template preserved "/app/deno.json"))))
+(if (not (= symlink "project.json"))
+  (throw (new Error "Configuration symlink was not preserved")))
+
+(for-of
+  path
+  #a("add.log" "check.log" "lint.log" "smoke.log" "verify.log" "missing-control.log")
+  (await
+    (compare-copy
+      (template original "/target/" path)
+      (template preserved "/evidence/" path))))
+(for-of path #a("turso-smoke.db" "turso-smoke.db-wal")
+  (await (compare-copy (template original "/target/" path)
+    (template preserved "/evidence/database/" path))))
+(await (compare-copy (template original "/target/lykn/build/turso-smoke/mod.js")
+  (template preserved "/evidence/generated/mod.js")))
+(for-of path #a("project.effective.json" "deno.lock")
+  (await (compare-copy (template original "/target/lykn/" path)
+    (template preserved "/evidence/generated/" path))))
+
+(for-of
+  path
+  #a("mod.lykn" "render.lykn" "escape.lykn" "void-elements.lykn")
+  (await
+    (compare-copy
+      (template "/Users/oubiwann/lab/lykn/mycelium/packages/mycl-html/" path)
+      (template
+        root
+        "/artifacts/spikes/02-full-stack/full-stack-spike/packages/full-stack-spike/renderer/"
+        path))))
+
+(bind tools (cell #a()))
+(for-of path #a("/Users/oubiwann/lab/lykn/mycelium/bin/lykn"
+                "/Users/oubiwann/lab/lykn/mycelium/workbench/turso-smoke/bin/lykn"
+                "/private/tmp/lykn-music-theory-toolchain-99a09c7f/runtime/deno")
+  (bind hash (await (digest-file path)))
+  (swap! tools (fn (:array rows) (conj rows (obj :path path :sha256 hash)))))
+(bind manifest
+      (obj :date "2026-12-16"
+           :author "Sofie / Codex"
+           :evidenceStrength "attested; not independent acceptance"
+           :myceliumSource "e47f09e12cfde87594ed41c98645cc7bd3d8248a"
+           :myceliumPlanningBaseline "4616a53"
+           :lyknSource "c12e0da7373079be16b7f06a6cf45687a486242c"
+           :configurationSymlink symlink
+           :copies (express entries)
+           :toolchains (express tools)))
+(await (Deno:write-text-file (template root "/artifacts/preservation-manifest.json")
+  (template (JSON:stringify manifest null 2) "\n")))
+(bind copies (express entries))
+(console:log
+  "PASS preservation:"
+  copies:length
+  "matching files and configuration symlink")

@@ -1,0 +1,5 @@
+error: SyntaxError: Expression expected
+    |
+104 |   const result__gensym6 = throw error;
+    |                           ~~~~~
+    at file:///Users/oubiwann/lab/lykn/mycelium/.worktrees/planning/project07-full-stack/artifacts/spikes/02-full-stack/full-stack-spike/target/lykn/build/full-stack-spike/app.js:104:27

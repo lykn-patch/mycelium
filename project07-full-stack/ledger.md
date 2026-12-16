@@ -1,0 +1,17 @@
+# Full-stack project ledger
+
+All evidence in this pass is **attested by the author**. Rows remain open until
+their required delivery and independent/Operator acceptance occur. Planning
+readiness is recorded in Notes, separately from implementation completion.
+
+| ID | Criterion | Verify | Significance | Origin | Status | Evidence | Notes |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| P01 | Original Turso work and useful session decisions survive in durable project artifacts with provenance | Compare original source/config/log/database files and manifest | correctness-grade | Duncan preservation request | open | artifacts/preservation-manifest.json and preservation-check.log, attested | Author delivery complete:22 file comparisons plus symlink; independent/Operator acceptance open |
+| P02 | Additional full-stack questions have bounded, runnable evidence and explicit limits | Execute artifact apps through Lykn and inspect real outcomes | correctness-grade | Duncan research request | open | artifacts/spikes/02-full-stack/evidence/workflow-disposal.log and plugin/relocation logs, attested |35 actual native-storage/HTTP assertions; browser execution unrun; relocation failure preserved |
+| P03 | A full-stack reference app is integrated in a supported source home with reproducible setup | Clean-room replay, real browser acceptance, source integration | correctness-grade | Community full-stack request | open | | Artifact PoC is not source integration |
+| P04 | Part VIII contains an integrated, tested full-stack chapter with current examples | Chapter39 navigation, fences, book build and reader walkthrough | correctness-grade | Duncan chapter request | open | artifacts/book/chapter39/, draft | Chapter text and integration plan prepared; actual book integration/fence/browser/reader gates remain |
+| P05 | Lykn DevX findings have concrete owners, dispositions and useful plugin scope | Reproductions, CLI/plugin boundary analysis and owning-source fixes | correctness-grade | Duncan DevX request | open | artifacts/notes/devex-and-plugin-proposals.md, attested | DX01–10 and real plugin host evidence; upstream intake/fixes are future work |
+| P06 | Project06's current work and surviving vision are assessed, with a concrete coordination packet | Compare pinned Project06/source records and handoff questions | correctness-grade | Duncan coordination request | open | artifacts/notes/mycelium-needs-and-vision.md and coordination/project06-feedback.md, attested | Read live v1.6 diagnosis/12-assertion interop/roadmap; receipt/adoption of our packet not asserted |
+| P07 | Mycelium delivers reactive-app behavior needed by the reference app with meaningful browser tests | Public runtime APIs, lifecycle/async/DOM tests, accepted integration | correctness-grade | Duncan reactive-app outcome | open | | Renderer alone does not establish reactivity |
+| P08 | Roadmap covers all requested outcomes, real prerequisites and composition gates | Scope-to-arc crosswalk and dependency walk | correctness-grade | Duncan full project plan | open | project-plan.md v1.0 and first arc plan, author-checked | Nine arcs, bounded Project06 dependencies and request crosswalk prepared; adoption/review pending |
+| P09 | Packaging, local deployment, data recovery and authenticated use have explicit evidence or owned future work | Final app acceptance and unresolved-gap accounting | serious | Full-stack product readiness | open | | No production/security/deployment claim from a local PoC |

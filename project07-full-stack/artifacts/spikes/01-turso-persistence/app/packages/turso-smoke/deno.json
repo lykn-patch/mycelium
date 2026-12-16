@@ -1,0 +1,8 @@
+{
+    "name": "@turso-smoke/turso-smoke",
+    "version": "0.1.0",
+    "exports": "./mod.js",
+    "lykn": {
+        "kind": "runtime"
+    }
+}
